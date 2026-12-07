@@ -37,7 +37,7 @@
     X-Permitted-Cross-Domain-Policies = "none"
     Cross-Origin-Opener-Policy = "same-origin"
     Cross-Origin-Resource-Policy = "same-origin"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-eYSUFaAhTxG4ViXhXychdKdNYkHwCwwAAjt6dVXcG44=' 'sha256-ERSiwBtLT3vcJ78YqPlGSHwFQS/7tI0Sa7CVuSULVLI=' 'sha256-NPUKiFYpXqU0vM8N/AESgDWrssfDollHinweLxAgAFo=' 'sha256-9uH6lxIMkZ9BbH/KGU7cX3qG7DCarU5zjDI96iEvyQA=' 'sha256-1pKwVQSPbS2izSj7W8RJQl/x0MTPVnKFEhIT8MQvmPE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://img.shields.io; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; frame-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-eYSUFaAhTxG4ViXhXychdKdNYkHwCwwAAjt6dVXcG44=' 'sha256-ERSiwBtLT3vcJ78YqPlGSHwFQS/7tI0Sa7CVuSULVLI=' 'sha256-NPUKiFYpXqU0vM8N/AESgDWrssfDollHinweLxAgAFo=' 'sha256-9uH6lxIMkZ9BbH/KGU7cX3qG7DCarU5zjDI96iEvyQA=' 'sha256-1pKwVQSPbS2izSj7W8RJQl/x0MTPVnKFEhIT8MQvmPE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; frame-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
 
 # /datenschutz lleva a la sección Datenschutz de /impressum.html (mismo dominio, no es un 301 cross-domain).
 # Por qué (06.11.2026): la Datenschutzerklärung vive como sección de impressum.html; quien la busca en su

@@ -86,7 +86,7 @@ This audit was performed before the v2.1.0 public release on 2026-04-06 and re-c
 
 ### Component content analysis
 
-All 158 components contain only:
+All 158 components at the v2.1.0 release (expanded to 183 components across 18 categories in v4.x) contain only:
 
 - Generic, reusable UI/UX code
 - Design token references (CSS custom properties)
@@ -212,7 +212,7 @@ The historical documents (`CHANGELOG.md` entries before 4.2.0, `docs/MIGRATION-*
 
 ---
 
-## Component inventory (158 components)
+## Component inventory (158 components at v2.1.0; 183 components in v4.x)
 
 ### By category
 

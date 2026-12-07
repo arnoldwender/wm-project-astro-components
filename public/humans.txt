@@ -16,7 +16,7 @@
 # TECHNOLOGY COLOPHON
 
     ## Frontend
-    Astro 5
+    Astro 6 & 7
     TypeScript
     Tailwind CSS
     Modern CSS Grid & Flexbox
@@ -48,8 +48,8 @@
 
 # SITE
 
-    Last update: 2026/02/05
-    Language: German / Deutsch
+    Last update: 2026/12/07
+    Language: English / Deutsch
     Doctype: HTML5
     IDE: VS Code
 

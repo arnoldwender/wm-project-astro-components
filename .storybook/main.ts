@@ -1,7 +1,7 @@
 /**
  * Storybook Main Configuration - WenderMedia Astro Components
  *
- * @copyright 2007-2026 Wender Media - Arnold Wender. Wender Media Source License v1.0.
+ * @copyright 2007-2026 Arnold Wender · Wender Media. License: MIT
  */
 
 import type { StorybookConfig } from '@storybook/web-components-vite';

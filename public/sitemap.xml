@@ -4,11 +4,14 @@
        index.html, so they are not listed; tests/static-site.test.ts checks that every entry is served. -->
   <url>
     <loc>https://astro.wendermedia.com/</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://astro.wendermedia.com/impressum.html</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://astro.wendermedia.com/colophon.html</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
 </urlset>

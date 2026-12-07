@@ -137,7 +137,7 @@ npx @wendermedia/astro-components list
 ---
 import { SEO } from '@wendermedia/astro-components/seo';
 import { Header, Footer } from '@wendermedia/astro-components/layout';
-import { CookieConsent } from '@wendermedia/astro-components/accessibility';
+import { CookieManager } from '@wendermedia/astro-components/legal';
 ---
 
 <!DOCTYPE html>
@@ -163,7 +163,7 @@ import { CookieConsent } from '@wendermedia/astro-components/accessibility';
     </main>
 
     <Footer siteName="My Site" />
-    <CookieConsent />
+    <CookieManager />
   </body>
 </html>
 ```
@@ -177,7 +177,8 @@ import { CookieConsent } from '@wendermedia/astro-components/accessibility';
 | **Layout** | Header, Footer, Container, Grid, Section | `@wendermedia/astro-components/layout` |
 | **Layouts** | Bento, Magazine, Dashboard, Portfolio, Newspaper, Split, Landing, Article, Docs, HeroLayout, ProductGrid | `@wendermedia/astro-components/layouts` |
 | **SEO** | SEOHead, SchemaOrg/JsonLD, OpenGraph, TwitterCard, Canonical, RichSnippets, HreflangTags, Breadcrumbs | `@wendermedia/astro-components/seo` |
-| **Accessibility** | CookieConsent, SkipLinks, FontResizer, ThemeToggle, BackToTop, FocusTrap, LanguageSwitcher, TextToSpeech, ScreenReaderOnly, LiveRegion, ReducedMotion, AccessibilityToolbar | `@wendermedia/astro-components/accessibility` |
+| **Accessibility** | SkipLinks, FontResizer, ThemeToggle, BackToTop, FocusTrap, LanguageSwitcher, TextToSpeech, ScreenReaderOnly, LiveRegion, ReducedMotion, AccessibilityToolbar | `@wendermedia/astro-components/accessibility` |
+| **Legal** | CookieManager | `@wendermedia/astro-components/legal` |
 | **Navigation** | Breadcrumbs, Pagination, MobileNav, Sidebar | `@wendermedia/astro-components/navigation` |
 | **UI** | Accordion, Alert, Avatar, Badge, CommandPalette, Drawer, Dropdown, Modal, NewsTicker, Progress, Skeleton, Tabs, Toast, Tooltip | `@wendermedia/astro-components/ui` |
 | **Sections** | Hero, CTA, Pricing, Team, Testimonials, FAQ, Features, Stats, Blog, Gallery, Contact, Timeline, Awards, Careers, CaseStudy, Comparison, Integrations, LogoCloud, Maintenance, Newsletter, Search, Video, and more | `@wendermedia/astro-components/sections` |
@@ -254,19 +255,17 @@ import { Breadcrumbs } from '@wendermedia/astro-components/navigation';
 />
 ```
 
-#### Cookie Consent (GDPR)
+#### Cookie Manager (GDPR)
 
 ```astro
 ---
-import { CookieConsent } from '@wendermedia/astro-components/accessibility';
+import { CookieManager } from '@wendermedia/astro-components/legal';
 ---
 
-<CookieConsent
-  showSettings={true}
-  analyticsEnabled={false}
-  marketingEnabled={false}
+<CookieManager
   privacyUrl="/datenschutz"
-  position="bottom"
+  imprintUrl="/impressum"
+  position="bottom-left"
 />
 ```
 
@@ -286,7 +285,7 @@ npm run tokens:build
 
 .button {
   background: var(--color-brand-primary);
-  padding: var(--space-4) var(--space-8);
+  padding: var(--spacing-4) var(--spacing-8);
   border-radius: var(--border-radius-lg);
 }
 ```

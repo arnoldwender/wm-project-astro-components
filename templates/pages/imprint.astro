@@ -41,7 +41,6 @@ export interface Props {
     regulations?: string;
   };
   disputeResolution?: {
-    euPlatform?: boolean;
     participates?: boolean;
   };
 }
@@ -56,7 +55,7 @@ const {
   taxId,
   responsibleForContent,
   professionalRegulations,
-  disputeResolution = { euPlatform: true, participates: false },
+  disputeResolution = { participates: false },
 } = Astro.props;
 ---
 
@@ -195,24 +194,13 @@ const {
 
       {responsibleForContent && (
         <>
-          <h2>Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV</h2>
+          <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
           <p>
             {responsibleForContent.name}
             {responsibleForContent.address && <><br />{responsibleForContent.address}</>}
           </p>
         </>
       )}
-
-      <h2>EU-Streitschlichtung</h2>
-      {disputeResolution?.euPlatform && (
-        <p>
-          Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:{' '}
-          <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener noreferrer">
-            https://ec.europa.eu/consumers/odr/
-          </a>
-        </p>
-      )}
-      <p>Unsere E-Mail-Adresse finden Sie oben im Impressum.</p>
 
       <h2>Verbraucherstreitbeilegung / Universalschlichtungsstelle</h2>
       {disputeResolution?.participates ? (

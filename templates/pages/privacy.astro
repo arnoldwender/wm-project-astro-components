@@ -279,8 +279,8 @@ const formattedDate = lastUpdated.toLocaleDateString('de-DE', {
         <h2>5. Bereitstellung des Onlineangebotes und Webhosting</h2>
         <p>Wir verarbeiten die Daten der Nutzer, um ihnen unsere Online-Dienste zur Verfügung stellen zu können. Zu diesem Zweck verarbeiten wir die IP-Adresse des Nutzers, die notwendig ist, um die Inhalte und Funktionen unserer Online-Dienste an den Browser oder das Endgerät der Nutzer zu übermitteln.</p>
 
-        <h3>Hosting-Anbieter</h3>
-        <p>Unser Hosting-Anbieter ist {hostingProvider}. Die Server befinden sich in der EU oder in Ländern mit angemessenem Datenschutzniveau.</p>
+        <h3>Hosting-Anbieter &amp; Drittlandübermittlung</h3>
+        <p>Unser Hosting-Anbieter ist {hostingProvider}. Soweit personenbezogene Daten in die USA übermittelt werden, erfolgt dies auf Grundlage des EU-US Data Privacy Frameworks (DPF) sowie EU-Standardvertragsklauseln (Art. 45, 46 DSGVO).</p>
 
         <h3>Erhebung von Zugriffsdaten und Logfiles</h3>
         <p>Bei jedem Zugriff auf unser Angebot werden folgende Daten erfasst:</p>
@@ -307,7 +307,7 @@ const formattedDate = lastUpdated.toLocaleDateString('de-DE', {
       {analyticsTools.length > 0 && (
         <section id="analytics">
           <h2>7. Webanalyse und Optimierung</h2>
-          <p>Wir setzen Webanalyse-Dienste ein, um die Nutzung unserer Website zu analysieren und zu verbessern. Diese werden nur mit Ihrer ausdrücklichen Einwilligung aktiviert.</p>
+          <p>Wir setzen Webanalyse-Dienste und nicht technisch notwendige Endgerätezugriffe ausschließlich mit Ihrer ausdrücklichen Einwilligung ein (Art. 6 Abs. 1 lit. a DSGVO i.V.m. § 25 Abs. 1 TDDDG).</p>
 
           {analyticsTools.map((tool) => (
             <h3>{tool}</h3>
