@@ -53,7 +53,7 @@ const renderContact = (args: Record<string, unknown>) => html`
         </div>
       ` : ''}
 
-      <form style="display: flex; flex-direction: column; gap: 1.5rem;" onsubmit="event.preventDefault();">
+      <form style="display: flex; flex-direction: column; gap: 1.5rem;" @submit=${(e: Event) => e.preventDefault()}>
         <div style="display: none;" aria-hidden="true">
           <input type="text" name="website" tabindex="-1" autocomplete="off" />
         </div>

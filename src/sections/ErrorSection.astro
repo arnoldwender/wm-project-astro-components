@@ -113,7 +113,7 @@ const defaultIllustration = `
 
       <div class="error-actions">
         {showBackButton && (
-          <button type="button" class="btn btn--secondary" onclick="history.back()">
+          <button type="button" class="btn btn--secondary" data-error-go-back>
             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
             </svg>
@@ -172,7 +172,7 @@ const defaultIllustration = `
 
         <div class="error-actions">
           {showBackButton && (
-            <button type="button" class="btn btn--secondary" onclick="history.back()">
+            <button type="button" class="btn btn--secondary" data-error-go-back>
               {backLabel}
             </button>
           )}
@@ -235,7 +235,7 @@ const defaultIllustration = `
 
         <div class="error-actions">
           {showBackButton && (
-            <button type="button" class="btn btn--secondary" onclick="history.back()">
+            <button type="button" class="btn btn--secondary" data-error-go-back>
               <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
               </svg>
@@ -712,3 +712,17 @@ const defaultIllustration = `
     }
   }
 </style>
+
+<script>
+  function initErrorBackButtons(): void {
+    document.querySelectorAll<HTMLButtonElement>('[data-error-go-back]').forEach((btn) => {
+      if (btn.dataset.wmInit === 'true') return;
+      btn.dataset.wmInit = 'true';
+      btn.addEventListener('click', () => {
+        window.history.back();
+      });
+    });
+  }
+  initErrorBackButtons();
+  document.addEventListener('astro:page-load', initErrorBackButtons);
+</script>

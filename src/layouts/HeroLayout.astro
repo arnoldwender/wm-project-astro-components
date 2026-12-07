@@ -201,7 +201,7 @@ const bgStyle = [
         type="button"
         class="flex flex-col items-center gap-2 text-current opacity-70 hover:opacity-100 transition-opacity"
         aria-label="Scroll down"
-        onclick="window.scrollBy({ top: window.innerHeight, behavior: 'smooth' })"
+        data-hero-scroll-down
       >
         <span class="text-xs uppercase tracking-wider">Scroll</span>
         <svg class="w-6 h-6 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -211,6 +211,20 @@ const bgStyle = [
     </div>
   )}
 </section>
+
+<script>
+  function initHeroScrollButtons(): void {
+    document.querySelectorAll<HTMLButtonElement>('[data-hero-scroll-down]').forEach((btn) => {
+      if (btn.dataset.wmInit === 'true') return;
+      btn.dataset.wmInit = 'true';
+      btn.addEventListener('click', () => {
+        window.scrollBy({ top: window.innerHeight, behavior: 'smooth' });
+      });
+    });
+  }
+  initHeroScrollButtons();
+  document.addEventListener('astro:page-load', initHeroScrollButtons);
+</script>
 
 <style>
   .hero-layout {

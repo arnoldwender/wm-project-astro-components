@@ -37,7 +37,7 @@ export default meta;
 type Story = StoryObj;
 
 const renderContactForm = (args: Record<string, unknown>) => html`
-  <form style="max-width: 500px; margin: 2rem auto; font-family: system-ui, sans-serif; display: flex; flex-direction: column; gap: 1.5rem;" onsubmit="event.preventDefault();">
+  <form style="max-width: 500px; margin: 2rem auto; font-family: system-ui, sans-serif; display: flex; flex-direction: column; gap: 1.5rem;" @submit=${(e: Event) => e.preventDefault()}>
     <div>
       <label style="display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.5rem;">
         ${args.nameLabel} *

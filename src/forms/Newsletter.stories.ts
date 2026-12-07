@@ -50,7 +50,7 @@ const renderNewsletter = (args: Record<string, unknown>) => html`
         <p style="color: #6b7280; margin: 0;">${args.description}</p>
       </div>
 
-      <form style="display: flex; flex-direction: column; gap: 1rem;" onsubmit="event.preventDefault();">
+      <form style="display: flex; flex-direction: column; gap: 1rem;" @submit=${(e: Event) => e.preventDefault()}>
         <div style="display: none;" aria-hidden="true">
           <input type="text" name="website" tabindex="-1" autocomplete="off" />
         </div>

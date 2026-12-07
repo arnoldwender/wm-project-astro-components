@@ -19,6 +19,7 @@
  */
 
 import { ClientRouter } from 'astro:transitions';
+import { serializeJsonLd } from '../../src/lib/jsonld';
 
 export interface Author {
   name: string;
@@ -182,8 +183,8 @@ const localeMap: Record<string, string> = {
     <ClientRouter />
 
     <!-- Structured Data -->
-    <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
-    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+    <script type="application/ld+json" set:html={serializeJsonLd(articleSchema)} />
+    <script type="application/ld+json" set:html={serializeJsonLd(breadcrumbSchema)} />
 
     <script is:inline>
       (function() {

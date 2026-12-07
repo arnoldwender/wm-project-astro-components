@@ -6,6 +6,8 @@
  * Usage: <SEOHead title="Page Title" description="..." />
  */
 
+import { serializeJsonLd } from '../../src/lib/jsonld';
+
 interface Props {
   // Required
   title: string;
@@ -164,4 +166,4 @@ const jsonLD = schema || defaultSchema;
 {twitterHandle && <meta name="twitter:creator" content={`@${twitterHandle}`} />}
 
 <!-- JSON-LD Structured Data -->
-<script type="application/ld+json" set:html={JSON.stringify(jsonLD)} />
+<script type="application/ld+json" set:html={serializeJsonLd(jsonLD)} />

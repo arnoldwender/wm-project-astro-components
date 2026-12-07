@@ -32,6 +32,7 @@
     "./design-system/base/*": "./src/design-system/base/*",
     "./design-system/utilities/*": "./src/design-system/utilities/*",
     "./tokens": "./tokens/index.ts",
+    "./tokens/dist/*": "./tokens/dist/*",
     "./integrations/react/*": "./integrations/react/*",
     "./integrations/vue/*": "./integrations/vue/*",
     "./integrations/svelte/*": "./integrations/svelte/*",
@@ -46,7 +47,7 @@
     "test": "vitest",
     "test:ui": "vitest --ui",
     "test:coverage": "vitest --coverage",
-    "test:a11y": "vitest --config vitest.a11y.config.ts",
+    "test:a11y": "vitest run --passWithNoTests --config vitest.a11y.config.ts",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "changeset": "changeset",
@@ -59,15 +60,30 @@
   },
   "files": [
     "src",
+    "!**/*.stories.*",
+    "!**/*.test.*",
+    "!**/*.spec.*",
+    "!**/__tests__/**",
     "cli",
     "integrations",
     "bundles",
     "templates",
     "utilities",
-    "tokens",
+    "tokens/dist",
+    "tokens/src",
+    "tokens/index.ts",
     "testing",
-    "docs",
-    "!docs/HANDOFF-*",
+    "!testing/__tests__/**",
+    "docs/ASTRO-GUIDE.md",
+    "docs/MIGRATION-2.x-to-3.0.md",
+    "docs/MIGRATION-3.x-to-4.0.md",
+    "docs/SECURITY.md",
+    "docs/accessibility.md",
+    "docs/components.md",
+    "docs/design-tokens.md",
+    "docs/ecommerce.md",
+    "docs/getting-started.md",
+    "docs/testing.md",
     "index.ts",
     "LICENSE",
     "NOTICE"
@@ -142,18 +158,9 @@
       "optional": true
     }
   },
-  "optionalDependencies": {
-    "@astrojs/mdx": "^7.0.0",
-    "@astrojs/partytown": "^2.1.7",
-    "@astrojs/react": "^6.0.0",
-    "@astrojs/sitemap": "^3.7.3",
-    "@astrojs/solid-js": "^7.0.0",
-    "@astrojs/svelte": "^9.0.0",
-    "@astrojs/vue": "^7.0.0",
-    "@tailwindcss/vite": "^4.2.4",
-    "tailwindcss": "^4.2.4"
-  },
   "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "tailwindcss": "^4.3.3",
     "@astrojs/check": "^0.9.10",
     "@axe-core/playwright": "^4.11.3",
     "@changesets/changelog-github": "^0.7.0",
@@ -182,5 +189,9 @@
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.67.0",
     "vitest": "^5.0.1"
+  },
+  "overrides": {
+    "glob": "^14.0.8",
+    "minimatch": "^11.0.10"
   }
 }

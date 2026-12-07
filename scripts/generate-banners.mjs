@@ -4,9 +4,8 @@
  *
  * Renders three cohesive banners with Playwright (headless Chromium) at
  * 2540x1520 (viewport 1270x760 @ deviceScaleFactor 2) — the size the README
- * <img> tags expect. Same idiom as wm-brand-wendermedia-info's OG generator:
- * no design tool, no external assets, everything inline HTML/CSS/SVG so the
- * banners always reflect the CURRENT package state (version + counts read live).
+ * <img> tags expect. No design tool, no external assets, everything inline HTML/CSS/SVG
+ * so the banners always reflect the CURRENT package state (version + counts read live).
  *
  * Design system: "Developer / real code" — deep-slate developer surface, a raised
  * editor card showing a real .astro import, authentic Wender Media brand blues
