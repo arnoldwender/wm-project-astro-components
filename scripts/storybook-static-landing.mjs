@@ -134,7 +134,7 @@ export function injectLanding(html, { components, categories }) {
     .join('');
   const body = [
     '<noscript><main id="playbook">',
-    '<h1>@wendermedia/astro-components · Storybook</h1>',
+    '<h1>@wendermedia/astro-components</h1>',
     `<p>This is the Storybook of @wendermedia/astro-components, a component library for Astro 6 and 7 by Wender Media in Halle (Saale), Germany: ${summary}, each with live previews, props and usage examples. The Storybook needs JavaScript; without it, this page lists what the library contains.</p>`,
     '<p>Install it with <code>npm install @wendermedia/astro-components</code>. The code is released under the MIT License.</p>',
     `<h2>Categories</h2><ul>${items}</ul>`,

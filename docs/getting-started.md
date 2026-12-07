@@ -4,8 +4,8 @@ This guide will help you set up @wendermedia/astro-components in your project.
 
 ## Prerequisites
 
-- Node.js 18 or higher
-- Astro 4.x or 5.x project
+- Node.js 22.12 or higher
+- Astro 6.x or 7.x project
 - npm, yarn, or pnpm
 
 ## Installation Methods
@@ -59,7 +59,8 @@ Create `src/layouts/BaseLayout.astro`:
 ---
 import { SEOHead, SchemaOrg } from '@wendermedia/astro-components/seo';
 import { Header, Footer } from '@wendermedia/astro-components/layout';
-import { CookieConsent, SkipToContent } from '@wendermedia/astro-components/accessibility';
+import { CookieManager } from '@wendermedia/astro-components/legal';
+import { SkipToContent } from '@wendermedia/astro-components/accessibility';
 
 interface Props {
   title: string;
@@ -105,7 +106,7 @@ const { title, description = '' } = Astro.props;
       ]}
     />
 
-    <CookieConsent privacyUrl="/privacy" />
+    <CookieManager privacyUrl="/privacy" />
   </body>
 </html>
 ```

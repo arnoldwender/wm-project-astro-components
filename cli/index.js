@@ -207,7 +207,8 @@ export async function addComponent(componentName, flags) {
     'cart': '@wendermedia/astro-components/ecommerce',
     'wishlist': '@wendermedia/astro-components/ecommerce',
     'breadcrumbs': '@wendermedia/astro-components/navigation',
-    'cookie-consent': '@wendermedia/astro-components/accessibility',
+    'cookie-manager': '@wendermedia/astro-components/legal',
+    'cookie-consent': '@wendermedia/astro-components/legal',
     'seo-head': '@wendermedia/astro-components/seo',
     'schema-org': '@wendermedia/astro-components/seo',
     'contact-form': '@wendermedia/astro-components/forms',
@@ -320,13 +321,13 @@ async function generateConfigFiles(targetDir, projectName, template) {
       'build-storybook': 'storybook build',
     },
     dependencies: {
-      astro: '^5.0.0',
-      '@wendermedia/astro-components': '^2.0.0',
+      astro: '^7.3.3',
+      '@wendermedia/astro-components': '^4.2.0',
     },
     devDependencies: {
-      '@astrojs/check': '^0.9.0',
-      typescript: '^5.0.0',
-      vitest: '^2.0.0',
+      '@astrojs/check': '^0.9.10',
+      typescript: '^6.0.0',
+      vitest: '^5.0.0',
     },
   };
 
@@ -341,15 +342,6 @@ async function generateConfigFiles(targetDir, projectName, template) {
 export default defineConfig({
   site: 'https://example.com',
   integrations: [],
-  vite: {
-    css: {
-      preprocessorOptions: {
-        scss: {
-          additionalData: \`@use "src/styles/tokens" as *;\`,
-        },
-      },
-    },
-  },
 });
 `;
   await fs.writeFile(path.join(targetDir, 'astro.config.mjs'), astroConfig);
@@ -420,7 +412,8 @@ ${imports}
 // import { VideoPlayer, AudioPlayer } from '@wendermedia/astro-components/media';
 // import { Cart, ProductCard, Wishlist } from '@wendermedia/astro-components/ecommerce';
 // import { SEOHead, SchemaOrg } from '@wendermedia/astro-components/seo';
-// import { CookieConsent, SkipToContent } from '@wendermedia/astro-components/accessibility';
+// import { CookieManager } from '@wendermedia/astro-components/legal';
+// import { SkipToContent } from '@wendermedia/astro-components/accessibility';
 
 export {};
 `;
@@ -434,7 +427,8 @@ async function generateExamplePages(targetDir, template) {
  * Base Layout - WenderMedia Astro Project
  */
 import { SEOHead, SchemaOrg } from '@wendermedia/astro-components/seo';
-import { CookieConsent, SkipToContent } from '@wendermedia/astro-components/accessibility';
+import { CookieManager } from '@wendermedia/astro-components/legal';
+import { SkipToContent } from '@wendermedia/astro-components/accessibility';
 import '../styles/global.css';
 
 interface Props {
@@ -468,10 +462,9 @@ const { title, description = '' } = Astro.props;
       <slot />
     </main>
     <slot name="footer" />
-    <CookieConsent
-      showSettings={true}
-      analyticsEnabled={false}
-      marketingEnabled={false}
+    <CookieManager
+      privacyUrl="/datenschutz"
+      position="bottom-left"
     />
   </body>
 </html>
@@ -534,7 +527,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   .hero p {
     font-size: 1.25rem;
-    color: #64748b;
+    color: #475569;
     margin-bottom: 2rem;
   }
 
@@ -553,23 +546,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
 
   .btn--primary {
-    background: #0ea5e9;
-    color: white;
+    background: #0369a1;
+    color: #ffffff;
   }
 
   .btn--primary:hover {
-    background: #0284c7;
+    background: #075985;
   }
 
   .btn--secondary {
-    background: white;
+    background: #ffffff;
     color: #1e293b;
-    border: 2px solid #e2e8f0;
+    border: 2px solid #cbd5e1;
   }
 
   .btn--secondary:hover {
-    border-color: #0ea5e9;
-    color: #0ea5e9;
+    border-color: #0369a1;
+    color: #0369a1;
   }
 
   .features {
@@ -603,7 +596,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
 
   .feature-card p {
-    color: #64748b;
+    color: #475569;
     line-height: 1.6;
   }
 </style>
@@ -618,13 +611,13 @@ async function generateDesignSystem(targetDir) {
 
 :root {
   /* Colors */
-  --color-primary: #0ea5e9;
-  --color-primary-dark: #0284c7;
-  --color-secondary: #ef4444;
-  --color-secondary-dark: #dc2626;
+  --color-primary: #0369a1;
+  --color-primary-dark: #075985;
+  --color-secondary: #dc2626;
+  --color-secondary-dark: #b91c1c;
 
   --color-text: #1e293b;
-  --color-text-muted: #64748b;
+  --color-text-muted: #475569;
   --color-text-inverse: #ffffff;
 
   --color-bg: #ffffff;

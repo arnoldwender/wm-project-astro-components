@@ -288,30 +288,27 @@ Animated scroll-to-top button.
 
 ---
 
+## Legal & Cookie Management
+
+Import: `@wendermedia/astro-components/legal`
+
+### CookieManager
+
+GDPR-compliant cookie consent manager (`cookie-consent`).
+
+```astro
+<CookieManager
+  privacyUrl="/datenschutz"
+  imprintUrl="/impressum"
+  position="bottom-left"
+/>
+```
+
+---
+
 ## Accessibility Components
 
 Import: `@wendermedia/astro-components/accessibility`
-
-### CookieConsent
-
-GDPR-compliant cookie consent banner.
-
-```astro
-<CookieConsent
-  privacyUrl="/datenschutz"
-  position="bottom"
-  showSettings={true}
-  analyticsEnabled={false}
-  marketingEnabled={false}
-  text={{
-    title: 'Cookie-Einstellungen',
-    description: 'Wir verwenden Cookies...',
-    acceptAll: 'Alle akzeptieren',
-    acceptNecessary: 'Nur notwendige',
-    settings: 'Einstellungen',
-  }}
-/>
-```
 
 ### SkipToContent
 

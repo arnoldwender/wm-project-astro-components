@@ -134,8 +134,8 @@ export interface Props {
 - **ALWAYS use design tokens** via CSS custom properties:
   ```css
   /* Correct */
-  color: var(--color-primary-500);
-  padding: var(--space-4);
+  color: var(--color-primary);
+  padding: var(--spacing-4);
 
   /* Wrong - never hardcode values */
   color: #3b82f6;
