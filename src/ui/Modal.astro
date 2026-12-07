@@ -245,6 +245,8 @@ const descriptionId = `${id}-description`;
 </style>
 
 <script>
+  import { markInitialized, onPageReady } from '../lib/lifecycle';
+
   interface ModalState {
     element: HTMLElement;
     previousActiveElement: Element | null;
@@ -254,6 +256,7 @@ const descriptionId = `${id}-description`;
   const modalStack: ModalState[] = [];
 
   function initModal(modal: HTMLElement) {
+    if (!markInitialized(modal)) return;
     const backdrop = modal.querySelector('[data-modal-backdrop]') as HTMLElement;
     const dialog = modal.querySelector('[data-modal-dialog]') as HTMLElement;
     const closeOnBackdrop = modal.dataset.closeOnBackdrop === 'true';
@@ -383,13 +386,7 @@ const descriptionId = `${id}-description`;
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initAllModals);
-  } else {
-    initAllModals();
-  }
-
-  document.addEventListener('astro:page-load', initAllModals);
+  onPageReady(initAllModals);
 
   // Global API
   (window as any).openModal = (id: string) => {

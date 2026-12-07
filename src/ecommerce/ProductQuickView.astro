@@ -551,6 +551,7 @@ const {
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   interface ProductData {
     id: string;
     name: string;
@@ -797,11 +798,5 @@ const {
   }
 
   // Initialize
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initQuickView);
-  } else {
-    initQuickView();
-  }
-
-  document.addEventListener('astro:page-load', initQuickView);
+  onPageReady(initQuickView);
 </script>

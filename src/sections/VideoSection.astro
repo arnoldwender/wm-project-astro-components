@@ -387,6 +387,7 @@ const embedUrl = provider === 'youtube'
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initVideoModals() {
     const triggers = document.querySelectorAll('[data-video-modal-trigger]');
 
@@ -423,11 +424,5 @@ const embedUrl = provider === 'youtube'
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initVideoModals);
-  } else {
-    initVideoModals();
-  }
-
-  document.addEventListener('astro:page-load', initVideoModals);
+  onPageReady(initVideoModals);
 </script>

@@ -348,6 +348,7 @@ const {
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initAddToCartButtons() {
     document.querySelectorAll('[data-add-to-cart-container]').forEach((container) => {
       const el = container as HTMLElement;
@@ -404,11 +405,5 @@ const {
   }
 
   // Initialize
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initAddToCartButtons);
-  } else {
-    initAddToCartButtons();
-  }
-
-  document.addEventListener('astro:page-load', initAddToCartButtons);
+  onPageReady(initAddToCartButtons);
 </script>

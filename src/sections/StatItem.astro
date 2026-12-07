@@ -106,6 +106,7 @@ const displayValue = typeof value === 'string' ? value : value.toLocaleString();
 </div>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initAnimatedStats() {
     const containers = document.querySelectorAll('[data-stats-container="animated"]');
 
@@ -162,11 +163,5 @@ const displayValue = typeof value === 'string' ? value : value.toLocaleString();
     }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initAnimatedStats);
-  } else {
-    initAnimatedStats();
-  }
-
-  document.addEventListener('astro:page-load', initAnimatedStats);
+  onPageReady(initAnimatedStats);
 </script>

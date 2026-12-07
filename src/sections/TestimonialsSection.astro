@@ -232,6 +232,7 @@ const masonryClasses = {
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initCarousel() {
     const carousels = document.querySelectorAll('[data-testimonials-carousel]');
 
@@ -264,11 +265,5 @@ const masonryClasses = {
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initCarousel);
-  } else {
-    initCarousel();
-  }
-
-  document.addEventListener('astro:page-load', initCarousel);
+  onPageReady(initCarousel);
 </script>

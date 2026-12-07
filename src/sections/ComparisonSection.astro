@@ -343,10 +343,13 @@ const {
 </style>
 
 <script>
+  import { markInitialized, onPageReady } from '../lib/lifecycle';
+
   function initComparisonToggle() {
     const toggles = document.querySelectorAll('[data-comparison-toggle]');
 
     toggles.forEach((container) => {
+      if (!markInitialized(container, 'wmToggleInit')) return;
       const switchBtn = container.querySelector('[data-toggle-switch]');
       const beforeContent = container.querySelector('[data-comparison-content="before"]');
       const afterContent = container.querySelector('[data-comparison-content="after"]');
@@ -370,6 +373,7 @@ const {
     const sliders = document.querySelectorAll('[data-comparison-slider]');
 
     sliders.forEach((slider) => {
+      if (!markInitialized(slider, 'wmSliderInit')) return;
       const handle = slider.querySelector('[data-slider-handle]') as HTMLElement;
       const overlay = slider.querySelector('[data-slider-overlay]') as HTMLElement;
 
@@ -421,17 +425,7 @@ const {
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => {
-      initComparisonToggle();
-      initComparisonSlider();
-    });
-  } else {
-    initComparisonToggle();
-    initComparisonSlider();
-  }
-
-  document.addEventListener('astro:page-load', () => {
+  onPageReady(() => {
     initComparisonToggle();
     initComparisonSlider();
   });

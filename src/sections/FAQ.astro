@@ -273,6 +273,7 @@ const hasCategories = showCategories && categories.length > 0;
 )}
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
 function initFAQ() {
   const section = document.querySelector('[data-faq-section]');
   if (!section) return;
@@ -424,14 +425,7 @@ function initFAQ() {
 }
 
 // Initialize
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initFAQ);
-} else {
-  initFAQ();
-}
-
-// View Transitions support
-document.addEventListener('astro:page-load', initFAQ);
+onPageReady(initFAQ);
 </script>
 
 <style>

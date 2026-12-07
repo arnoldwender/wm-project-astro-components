@@ -65,6 +65,7 @@ const {
 </div>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
 // Global announce function
 declare global {
   interface Window {
@@ -145,14 +146,7 @@ function initLiveRegions() {
 }
 
 // Initialize
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initLiveRegions);
-} else {
-  initLiveRegions();
-}
-
-// View Transitions support
-document.addEventListener('astro:page-load', initLiveRegions);
+onPageReady(initLiveRegions);
 </script>
 
 <style>

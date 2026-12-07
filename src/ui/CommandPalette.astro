@@ -230,6 +230,8 @@ const {
 </style>
 
 <script>
+  import { markInitialized, onPageReady } from '../lib/lifecycle';
+
   interface CommandItem {
     element: HTMLElement;
     value: string;
@@ -238,6 +240,7 @@ const {
   }
 
   function initCommandPalette(root: HTMLElement) {
+    if (!markInitialized(root)) return;
     const backdrop = root.querySelector('[data-command-backdrop]') as HTMLElement;
     const dialog = root.querySelector('[data-command-dialog]') as HTMLElement;
     const input = root.querySelector('[data-command-input]') as HTMLInputElement;
@@ -524,13 +527,7 @@ const {
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initAllCommandPalettes);
-  } else {
-    initAllCommandPalettes();
-  }
-
-  document.addEventListener('astro:page-load', initAllCommandPalettes);
+  onPageReady(initAllCommandPalettes);
 
   // Global API
   (window as any).openCommandPalette = (id: string = 'command-palette') => {

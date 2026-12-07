@@ -109,6 +109,9 @@ export interface Props {
   // Storage key
   storageKey?: string;
 
+  /** Optional self-hosted URL for an OpenDyslexic webfont (e.g. '/fonts/OpenDyslexic-Regular.woff'). Zero CDN fetches by default. */
+  dyslexiaFontUrl?: string;
+
   class?: string;
 }
 
@@ -156,6 +159,7 @@ const {
   triggerLabel = 'Accessibility',
   theme = 'auto',
   storageKey = 'a11y-settings',
+  dyslexiaFontUrl,
   class: className = '',
 } = Astro.props;
 
@@ -533,21 +537,19 @@ const panelPositionClasses = position === 'left'
   data-a11y-reading-guide-el
 />
 
+{dyslexiaFontUrl && (
+  <style is:global set:html={`@font-face { font-family: 'OpenDyslexic'; src: url('${dyslexiaFontUrl.replace(/'/g, '%27')}') format('woff'); font-weight: normal; font-style: normal; font-display: swap; }`} />
+)}
+
 <!-- Dynamic Styles -->
 <style is:global>
-  /* OpenDyslexic font - loaded only when needed */
-  @font-face {
-    font-family: 'OpenDyslexic';
-    src: url('https://cdn.jsdelivr.net/npm/open-dyslexic@1.0.3/woff/OpenDyslexic-Regular.woff') format('woff');
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-  }
-
-  /* Dyslexia Font */
+  /* Dyslexia-friendly local/system font stack with readable spacing (zero external CDN requests) */
   body.a11y-dyslexia-font,
   body.a11y-dyslexia-font * {
-    font-family: 'OpenDyslexic', sans-serif !important;
+    font-family: 'OpenDyslexic', 'Atkinson Hyperlegible', 'Comic Sans MS', 'Trebuchet MS', Verdana, sans-serif !important;
+    letter-spacing: 0.05em;
+    word-spacing: 0.12em;
+    line-height: 1.8;
   }
 
   /* High Contrast */
@@ -662,6 +664,7 @@ const panelPositionClasses = position === 'left'
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
 function initAccessibilityToolbar() {
   const toolbar = document.querySelector<HTMLElement>('[data-a11y-toolbar]');
   if (!toolbar) return;
@@ -951,14 +954,7 @@ function initAccessibilityToolbar() {
 }
 
 // Initialize
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initAccessibilityToolbar);
-} else {
-  initAccessibilityToolbar();
-}
-
-// View Transitions support
-document.addEventListener('astro:page-load', initAccessibilityToolbar);
+onPageReady(initAccessibilityToolbar);
 </script>
 
 <style>

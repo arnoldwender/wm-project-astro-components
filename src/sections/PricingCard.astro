@@ -184,6 +184,7 @@ const ctaClasses = {
 </div>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initPricingCards() {
     document.addEventListener('pricing:toggle', ((e: CustomEvent) => {
       const { billing } = e.detail;
@@ -207,11 +208,5 @@ const ctaClasses = {
     }) as EventListener);
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initPricingCards);
-  } else {
-    initPricingCards();
-  }
-
-  document.addEventListener('astro:page-load', initPricingCards);
+  onPageReady(initPricingCards);
 </script>

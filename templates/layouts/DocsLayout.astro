@@ -290,6 +290,7 @@ const currentPath = Astro.url.pathname;
     </button>
 
     <script>
+  import { onPageReady } from '../../src/lib/lifecycle';
       function initDocs() {
         const sidebar = document.getElementById('docs-sidebar');
         const toggle = document.getElementById('sidebar-toggle');
@@ -327,12 +328,7 @@ const currentPath = Astro.url.pathname;
         }
       }
 
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initDocs);
-      } else {
-        initDocs();
-      }
-      document.addEventListener('astro:page-load', initDocs);
+      onPageReady(initDocs);
     </script>
 
     <slot name="scripts" />

@@ -167,6 +167,7 @@ const iconPath = icons[type];
 </div>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initAccessibleAlerts(): void {
     // --- Autofocus: move focus to the alert on mount ---
     document.querySelectorAll<HTMLElement>('[data-accessible-alert][data-autofocus]').forEach((el) => {
@@ -201,14 +202,7 @@ const iconPath = icons[type];
   }
 
   // Run on initial load
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initAccessibleAlerts);
-  } else {
-    initAccessibleAlerts();
-  }
-
-  // Re-run on Astro View Transitions
-  document.addEventListener('astro:page-load', initAccessibleAlerts);
+  onPageReady(initAccessibleAlerts);
 </script>
 
 <style>

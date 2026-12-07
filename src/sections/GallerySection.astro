@@ -303,6 +303,7 @@ const gapClasses = {
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initGallerySection() {
     // Filterable gallery
     const filterContainers = document.querySelectorAll('[data-gallery-filters]');
@@ -433,11 +434,5 @@ const gapClasses = {
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initGallerySection);
-  } else {
-    initGallerySection();
-  }
-
-  document.addEventListener('astro:page-load', initGallerySection);
+  onPageReady(initGallerySection);
 </script>

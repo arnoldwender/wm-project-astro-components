@@ -437,6 +437,7 @@ const icons: Record<string, string> = {
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initSidebar() {
     const sidebar = document.getElementById('sidebar');
     const toggle = document.getElementById('sidebar-toggle');
@@ -471,11 +472,5 @@ const icons: Record<string, string> = {
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initSidebar);
-  } else {
-    initSidebar();
-  }
-
-  document.addEventListener('astro:page-load', initSidebar);
+  onPageReady(initSidebar);
 </script>

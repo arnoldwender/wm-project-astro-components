@@ -240,6 +240,7 @@ const columnClasses = {
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initLandingSections() {
     const sections = document.querySelectorAll('[data-landing-section]');
 
@@ -260,11 +261,5 @@ const columnClasses = {
     sections.forEach((section) => observer.observe(section));
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initLandingSections);
-  } else {
-    initLandingSections();
-  }
-
-  document.addEventListener('astro:page-load', initLandingSections);
+  onPageReady(initLandingSections);
 </script>

@@ -564,6 +564,7 @@ const productSchema = {
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initProductCards() {
     // Add to cart buttons
     document.querySelectorAll('[data-add-cart-btn]').forEach((btn) => {
@@ -635,11 +636,5 @@ const productSchema = {
   }
 
   // Initialize
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initProductCards);
-  } else {
-    initProductCards();
-  }
-
-  document.addEventListener('astro:page-load', initProductCards);
+  onPageReady(initProductCards);
 </script>

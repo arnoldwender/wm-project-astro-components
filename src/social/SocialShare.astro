@@ -349,6 +349,7 @@ const sizeClasses = {
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initSocialShare() {
     const containers = document.querySelectorAll('.social-share');
 
@@ -417,12 +418,5 @@ const sizeClasses = {
   }
 
   // Initialize
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initSocialShare);
-  } else {
-    initSocialShare();
-  }
-
-  // Re-initialize after Astro page transitions
-  document.addEventListener('astro:page-load', initSocialShare);
+  onPageReady(initSocialShare);
 </script>

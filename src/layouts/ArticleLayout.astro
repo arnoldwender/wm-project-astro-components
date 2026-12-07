@@ -338,6 +338,7 @@ const formatDate = (date: Date) => {
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initArticle() {
     const article = document.querySelector('[data-article-layout]');
     const progressBar = document.querySelector('[data-article-progress]') as HTMLElement;
@@ -382,11 +383,5 @@ const formatDate = (date: Date) => {
     }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initArticle);
-  } else {
-    initArticle();
-  }
-
-  document.addEventListener('astro:page-load', initArticle);
+  onPageReady(initArticle);
 </script>

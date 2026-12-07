@@ -282,6 +282,7 @@ const resolved = type === 'custom'
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   /**
    * InputMaskEngine — drives one [data-input-mask] wrapper.
    *
@@ -444,12 +445,5 @@ const resolved = type === 'custom'
     );
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initInputMasks);
-  } else {
-    initInputMasks();
-  }
-
-  /* Astro View Transitions support */
-  document.addEventListener('astro:page-load', initInputMasks);
+  onPageReady(initInputMasks);
 </script>

@@ -661,21 +661,15 @@ const watchUrl = `https://www.youtube.com/watch?v=${videoId}`;
 </style>
 
 <script>
+  import { hasMediaConsent, onConsentChange } from '../lib/consent';
+  import { markInitialized, onPageReady } from '../lib/lifecycle';
+
   /**
    * LiteYouTubeEmbed — client-side activation logic.
    *
-   * Consent model (matches CookieConsent.astro convention):
-   *   localStorage['cookieConsent'] = { essential, analytics, marketing }
-   *   YouTube embeds are third-party media → gated on `marketing === true`.
-   *
-   * window.openCookieSettings() — declared globally in the host site's
-   *   global.d.ts (e.g. your project's src/types/global.d.ts).
-   *   When not present the function call is a no-op (guarded).
-   *
-   * Events:
-   *   document `cookieConsentChanged` — dispatched by CookieConsent.astro
-   *     when the user saves preferences. The listener auto-activates any
-   *     pendingActivation placeholder.
+   * Reads canonical `'cookie-consent'` (managed by CookieManager / CookieConsent)
+   * with legacy fallback to `'cookieConsent'`, and listens to `'cookie-consent-changed'`,
+   * `'cookie-consent-update'`, and `'cookieConsentChanged'`.
    */
 
   let liteYouTubeLoaded = false;
@@ -694,18 +688,6 @@ const watchUrl = `https://www.youtube.com/watch?v=${videoId}`;
     }
   }
 
-  /** Returns true when the user has accepted marketing cookies. */
-  function hasMarketingConsent(): boolean {
-    try {
-      const stored = localStorage.getItem('cookieConsent');
-      if (!stored) return false;
-      const prefs = JSON.parse(stored);
-      return prefs.marketing === true;
-    } catch {
-      return false;
-    }
-  }
-
   /** Replace the static placeholder with a live lite-youtube element. */
   async function activatePlaceholder(placeholder: HTMLElement): Promise<void> {
     const videoId = placeholder.getAttribute('data-video-id');
@@ -713,10 +695,13 @@ const watchUrl = `https://www.youtube.com/watch?v=${videoId}`;
     const requireConsent = placeholder.getAttribute('data-require-consent') === 'true';
 
     // Consent gate — open the cookie settings modal and remember the click.
-    if (requireConsent && !hasMarketingConsent()) {
+    if (requireConsent && !hasMediaConsent()) {
       pendingActivation = placeholder;
-      if (typeof (window as Window & { openCookieSettings?: () => void }).openCookieSettings === 'function') {
-        (window as Window & { openCookieSettings?: () => void }).openCookieSettings!();
+      const win = window as Window & { openCookieSettings?: () => void };
+      if (typeof win.openCookieSettings === 'function') {
+        win.openCookieSettings();
+      } else {
+        document.getElementById('cookie-settings-btn')?.click();
       }
       return;
     }
@@ -759,8 +744,10 @@ const watchUrl = `https://www.youtube.com/watch?v=${videoId}`;
   /** Initialise all `.lyte-placeholder` elements on the current page. */
   function initPlaceholders(): void {
     document.querySelectorAll<HTMLElement>('.lyte-placeholder').forEach((el) => {
+      if (!markInitialized(el)) return;
+
       // Mark consent state immediately so the consent notice hides if already accepted.
-      if (hasMarketingConsent()) {
+      if (hasMediaConsent()) {
         el.classList.add('has-consent');
       }
 
@@ -783,9 +770,9 @@ const watchUrl = `https://www.youtube.com/watch?v=${videoId}`;
     });
   }
 
-  // React to consent changes dispatched by the host site's cookie manager.
-  document.addEventListener('cookieConsentChanged', () => {
-    const granted = hasMarketingConsent();
+  // React to consent changes dispatched by CookieManager / CookieConsent.
+  onConsentChange((state) => {
+    const granted = hasMediaConsent(state ?? undefined);
 
     // Update all placeholders on the page.
     document.querySelectorAll<HTMLElement>('.lyte-placeholder').forEach((el) => {
@@ -800,17 +787,5 @@ const watchUrl = `https://www.youtube.com/watch?v=${videoId}`;
     }
   });
 
-  // Boot — handle both initial load and Astro view-transitions.
-  function boot(): void {
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initPlaceholders, { once: true });
-    } else {
-      initPlaceholders();
-    }
-  }
-
-  boot();
-
-  // Astro view-transitions: re-init on every page navigation.
-  document.addEventListener('astro:page-load', initPlaceholders);
+  onPageReady(initPlaceholders);
 </script>

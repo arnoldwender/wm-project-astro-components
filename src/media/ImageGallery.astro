@@ -536,6 +536,7 @@ const gallerySchema = {
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   interface GalleryImage {
     src: string;
     alt: string;
@@ -681,11 +682,5 @@ const gallerySchema = {
   }
 
   // Initialize
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initImageGalleries);
-  } else {
-    initImageGalleries();
-  }
-
-  document.addEventListener('astro:page-load', initImageGalleries);
+  onPageReady(initImageGalleries);
 </script>

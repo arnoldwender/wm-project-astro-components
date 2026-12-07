@@ -857,6 +857,7 @@ const countdownId = `countdown-${Math.random().toString(36).slice(2, 9)}`;
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initCountdowns() {
     const sections = document.querySelectorAll('[data-launch-date]');
 
@@ -903,11 +904,5 @@ const countdownId = `countdown-${Math.random().toString(36).slice(2, 9)}`;
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initCountdowns);
-  } else {
-    initCountdowns();
-  }
-
-  document.addEventListener('astro:page-load', initCountdowns);
+  onPageReady(initCountdowns);
 </script>

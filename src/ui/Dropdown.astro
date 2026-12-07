@@ -331,6 +331,7 @@ const hasGroups = Object.keys(groupedOptions).some(g => g !== '');
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initDropdown(dropdown: HTMLElement) {
     const trigger = dropdown.querySelector('[data-dropdown-trigger]') as HTMLButtonElement;
     const panel = dropdown.querySelector('[data-dropdown-panel]') as HTMLElement;
@@ -576,11 +577,5 @@ const hasGroups = Object.keys(groupedOptions).some(g => g !== '');
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initAllDropdowns);
-  } else {
-    initAllDropdowns();
-  }
-
-  document.addEventListener('astro:page-load', initAllDropdowns);
+  onPageReady(initAllDropdowns);
 </script>

@@ -401,6 +401,7 @@ const instanceId = `tte-${Math.random().toString(36).slice(2, 9)}`;
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   /**
    * TitleTagEditor client-side logic.
    * Handles live preview, character counting, pixel approximation, and quality scoring.
@@ -548,11 +549,5 @@ const instanceId = `tte-${Math.random().toString(36).slice(2, 9)}`;
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initTitleTagEditors);
-  } else {
-    initTitleTagEditors();
-  }
-
-  document.addEventListener('astro:page-load', initTitleTagEditors);
+  onPageReady(initTitleTagEditors);
 </script>

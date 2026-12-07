@@ -139,6 +139,7 @@ const dotColorClasses = {
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initBadges() {
     document.querySelectorAll('[data-badge-remove]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -151,11 +152,5 @@ const dotColorClasses = {
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initBadges);
-  } else {
-    initBadges();
-  }
-
-  document.addEventListener('astro:page-load', initBadges);
+  onPageReady(initBadges);
 </script>

@@ -46,6 +46,7 @@ const {
 </button>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initBackToTop() {
     const buttons = document.querySelectorAll<HTMLElement>('[data-back-to-top]');
 
@@ -102,13 +103,7 @@ const {
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initBackToTop);
-  } else {
-    initBackToTop();
-  }
-
-  document.addEventListener('astro:page-load', initBackToTop);
+  onPageReady(initBackToTop);
 </script>
 
 <style>

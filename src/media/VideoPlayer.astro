@@ -397,9 +397,26 @@ const needsConsent = requireConsent && !isNative;
 </style>
 
 <script>
+  import { hasMediaConsent, onConsentChange } from '../lib/consent';
+  import { markInitialized, onPageReady } from '../lib/lifecycle';
+
+  function unlockVideoPlayer(el: HTMLElement): void {
+    const consentScreen = el.querySelector('[data-consent-screen]') as HTMLElement | null;
+    const embedContainer = el.querySelector('[data-embed-container]') as HTMLElement | null;
+    if (!embedContainer) return;
+    const iframe = embedContainer.querySelector('iframe');
+    if (iframe && iframe.dataset.src && !iframe.src) {
+      iframe.src = iframe.dataset.src;
+    }
+    if (consentScreen) consentScreen.hidden = true;
+    embedContainer.hidden = false;
+  }
+
   function initVideoPlayers() {
     document.querySelectorAll('[data-video-player]').forEach((container) => {
       const el = container as HTMLElement;
+      if (!markInitialized(el)) return;
+
       const needsConsent = el.dataset.needsConsent === 'true';
       const consentScreen = el.querySelector('[data-consent-screen]') as HTMLElement | null;
       const embedContainer = el.querySelector('[data-embed-container]') as HTMLElement | null;
@@ -426,56 +443,50 @@ const needsConsent = requireConsent && !isNative;
       // Handle consent-based loading
       if (needsConsent && loadBtn && consentScreen && embedContainer) {
         loadBtn.addEventListener('click', () => {
-          // Load the iframe
-          const iframe = embedContainer.querySelector('iframe');
-          if (iframe) {
-            const src = iframe.dataset.src;
-            if (src) {
-              iframe.src = src;
-            }
-          }
+          unlockVideoPlayer(el);
 
-          // Hide consent, show embed
-          consentScreen.hidden = true;
-          embedContainer.hidden = false;
-
-          // Store consent
+          // Store provider-level consent
           const provider = el.dataset.provider;
           if (provider) {
-            const consented = JSON.parse(localStorage.getItem('video-consent') || '{}');
-            consented[provider] = true;
-            localStorage.setItem('video-consent', JSON.stringify(consented));
+            try {
+              const consented = JSON.parse(localStorage.getItem('video-consent') || '{}');
+              consented[provider] = true;
+              localStorage.setItem('video-consent', JSON.stringify(consented));
+            } catch {
+              // Ignore storage errors
+            }
           }
         });
 
-        // Check for existing consent
+        // Check unified CookieManager ('cookie-consent') OR legacy provider consent
         const provider = el.dataset.provider;
+        let hasProviderConsent = false;
         if (provider) {
-          const consented = JSON.parse(localStorage.getItem('video-consent') || '{}');
-          if (consented[provider]) {
-            loadBtn.click();
+          try {
+            const consented = JSON.parse(localStorage.getItem('video-consent') || '{}');
+            hasProviderConsent = consented[provider] === true;
+          } catch {
+            hasProviderConsent = false;
           }
+        }
+        if (hasMediaConsent() || hasProviderConsent) {
+          unlockVideoPlayer(el);
         }
       }
 
       // Auto-load if consent not required
       if (!needsConsent && embedContainer) {
-        const iframe = embedContainer.querySelector('iframe');
-        if (iframe && iframe.dataset.src) {
-          iframe.src = iframe.dataset.src;
-        }
-        embedContainer.hidden = false;
-        if (consentScreen) consentScreen.hidden = true;
+        unlockVideoPlayer(el);
       }
     });
   }
 
-  // Initialize
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initVideoPlayers);
-  } else {
-    initVideoPlayers();
-  }
+  onConsentChange((state) => {
+    if (!hasMediaConsent(state ?? undefined)) return;
+    document.querySelectorAll<HTMLElement>('[data-video-player][data-needs-consent="true"]').forEach((el) => {
+      unlockVideoPlayer(el);
+    });
+  });
 
-  document.addEventListener('astro:page-load', initVideoPlayers);
+  onPageReady(initVideoPlayers);
 </script>

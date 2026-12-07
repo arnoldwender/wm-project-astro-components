@@ -453,6 +453,7 @@ const {
 </style>
 
 <script>
+  import { onPageReady } from '../../src/lib/lifecycle';
   const CONSENT_KEY = 'cookie-consent';
   const CONSENT_VERSION = '1';
 
@@ -561,12 +562,5 @@ const {
   }
 
   // Initialize
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initCookieConsent);
-  } else {
-    initCookieConsent();
-  }
-
-  // Handle Astro page transitions
-  document.addEventListener('astro:page-load', initCookieConsent);
+  onPageReady(initCookieConsent);
 </script>

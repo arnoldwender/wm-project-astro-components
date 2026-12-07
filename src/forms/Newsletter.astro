@@ -489,6 +489,7 @@ const formId = `newsletter-${Math.random().toString(36).substring(2, 9)}`;
 </section>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
 function initNewsletter() {
   const sections = document.querySelectorAll('[data-newsletter-section]');
 
@@ -552,14 +553,7 @@ function initNewsletter() {
 }
 
 // Initialize
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initNewsletter);
-} else {
-  initNewsletter();
-}
-
-// View Transitions support
-document.addEventListener('astro:page-load', initNewsletter);
+onPageReady(initNewsletter);
 </script>
 
 <style>

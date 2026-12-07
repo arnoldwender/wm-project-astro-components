@@ -136,6 +136,8 @@ const initialTabId = defaultTabId ?? tabs[0]?.id ?? '';
 </div>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
+
   /**
    * Initialise all AccessibleTabs instances on the page.
    * Safe to call multiple times (e.g. after Astro View Transitions).
@@ -216,22 +218,7 @@ const initialTabId = defaultTabId ?? tabs[0]?.id ?? '';
     });
   }
 
-  /* Initial page load */
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initAccessibleTabs);
-  } else {
-    initAccessibleTabs();
-  }
-
-  /* Astro View Transitions: re-init on every page load */
-  document.addEventListener('astro:page-load', () => {
-    /* Reset init flags so re-binding works after navigation */
-    document
-      .querySelectorAll<HTMLElement>('[data-accessible-tabs][data-tabs-init]')
-      .forEach((el) => delete el.dataset.tabsInit);
-
-    initAccessibleTabs();
-  });
+  onPageReady(initAccessibleTabs);
 </script>
 
 <style>

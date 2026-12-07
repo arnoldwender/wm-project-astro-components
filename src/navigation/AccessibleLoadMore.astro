@@ -301,6 +301,7 @@ const instanceId = `alm-${Math.random().toString(36).slice(2, 9)}`;
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   /**
    * AccessibleLoadMore client-side logic.
    * Dispatches 'loadmore' custom event and manages loading/aria states.
@@ -384,11 +385,5 @@ const instanceId = `alm-${Math.random().toString(36).slice(2, 9)}`;
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initLoadMore);
-  } else {
-    initLoadMore();
-  }
-
-  document.addEventListener('astro:page-load', initLoadMore);
+  onPageReady(initLoadMore);
 </script>

@@ -251,6 +251,7 @@ const {
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initHorizontalTimeline() {
     const containers = document.querySelectorAll('[data-timeline-horizontal]');
 
@@ -288,11 +289,5 @@ const {
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initHorizontalTimeline);
-  } else {
-    initHorizontalTimeline();
-  }
-
-  document.addEventListener('astro:page-load', initHorizontalTimeline);
+  onPageReady(initHorizontalTimeline);
 </script>

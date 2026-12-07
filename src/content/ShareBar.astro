@@ -290,6 +290,7 @@ const sizeClasses = {
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initShareBar() {
     const copyButtons = document.querySelectorAll('[data-share-action="copy"]');
     const printButtons = document.querySelectorAll('[data-share-action="print"]');
@@ -321,11 +322,5 @@ const sizeClasses = {
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initShareBar);
-  } else {
-    initShareBar();
-  }
-
-  document.addEventListener('astro:page-load', initShareBar);
+  onPageReady(initShareBar);
 </script>

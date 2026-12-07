@@ -183,6 +183,7 @@ const id = `tooltip-${Math.random().toString(36).slice(2, 9)}`;
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initTooltip(wrapper: HTMLElement) {
     const trigger = wrapper.querySelector('[data-tooltip-trigger]') as HTMLElement;
     const tooltip = wrapper.querySelector('[data-tooltip]') as HTMLElement;
@@ -353,11 +354,5 @@ const id = `tooltip-${Math.random().toString(36).slice(2, 9)}`;
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initAllTooltips);
-  } else {
-    initAllTooltips();
-  }
-
-  document.addEventListener('astro:page-load', initAllTooltips);
+  onPageReady(initAllTooltips);
 </script>

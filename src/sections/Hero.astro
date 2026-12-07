@@ -369,6 +369,7 @@ const {
 )}
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   async function initHero() {
     const hero = document.querySelector('[data-hero]');
     if (!hero) return;
@@ -463,13 +464,7 @@ const {
     }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initHero);
-  } else {
-    initHero();
-  }
-
-  document.addEventListener('astro:page-load', initHero);
+  onPageReady(initHero);
 </script>
 
 <style>

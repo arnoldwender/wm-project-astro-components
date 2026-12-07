@@ -359,6 +359,7 @@ const duplicatedItems = [...items, ...items];
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initTickers() {
     document.querySelectorAll('[data-ticker]').forEach((ticker) => {
       const toggleBtn = ticker.querySelector('[data-ticker-toggle]');
@@ -390,12 +391,5 @@ const duplicatedItems = [...items, ...items];
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initTickers);
-  } else {
-    initTickers();
-  }
-
-  // Re-init on Astro page navigation
-  document.addEventListener('astro:page-load', initTickers);
+  onPageReady(initTickers);
 </script>

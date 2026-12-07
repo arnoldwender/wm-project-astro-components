@@ -762,6 +762,7 @@ const duplicatedItems = [...items, ...items];
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initNewsTickers() {
     const tickers = document.querySelectorAll('[data-news-ticker]');
 
@@ -792,11 +793,5 @@ const duplicatedItems = [...items, ...items];
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initNewsTickers);
-  } else {
-    initNewsTickers();
-  }
-
-  document.addEventListener('astro:page-load', initNewsTickers);
+  onPageReady(initNewsTickers);
 </script>

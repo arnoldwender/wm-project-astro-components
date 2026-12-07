@@ -126,6 +126,7 @@ const {
 />
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   /**
    * Initialise all FontFamilyToggle instances on the page.
    * Safe to call multiple times (idempotent via data-fft-init guard).
@@ -220,14 +221,7 @@ const {
   }
 
   // DOM ready
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initFontFamilyToggles);
-  } else {
-    initFontFamilyToggles();
-  }
-
-  // Astro View Transitions / client-side navigation
-  document.addEventListener('astro:page-load', initFontFamilyToggles);
+  onPageReady(initFontFamilyToggles);
 </script>
 
 <style>

@@ -461,6 +461,7 @@ const buttonSecondaryClasses = textColor === 'light'
 </section>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
 function initCTA() {
   // Countdown timer
   const countdowns = document.querySelectorAll('[data-countdown]');
@@ -536,14 +537,7 @@ function initCTA() {
 }
 
 // Initialize
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initCTA);
-} else {
-  initCTA();
-}
-
-// View Transitions support
-document.addEventListener('astro:page-load', initCTA);
+onPageReady(initCTA);
 </script>
 
 <style>

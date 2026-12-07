@@ -387,6 +387,7 @@ const socialIcons: Record<string, string> = {
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   /**
    * TopBar dismiss functionality.
    * Uses sessionStorage so the bar reappears on next session.
@@ -410,11 +411,5 @@ const socialIcons: Record<string, string> = {
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initTopBars);
-  } else {
-    initTopBars();
-  }
-
-  document.addEventListener('astro:page-load', initTopBars);
+  onPageReady(initTopBars);
 </script>

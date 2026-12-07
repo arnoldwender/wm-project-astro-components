@@ -141,6 +141,7 @@ const filteredHeadings = headings.filter(
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initTableOfContents() {
     const tocLinks = document.querySelectorAll('[data-toc-link]');
     if (tocLinks.length === 0) return;
@@ -205,12 +206,5 @@ const filteredHeadings = headings.filter(
   }
 
   // Initialize on load
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initTableOfContents);
-  } else {
-    initTableOfContents();
-  }
-
-  // Re-initialize on Astro page navigation
-  document.addEventListener('astro:page-load', initTableOfContents);
+  onPageReady(initTableOfContents);
 </script>

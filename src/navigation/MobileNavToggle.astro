@@ -188,6 +188,7 @@ const effectiveLabelClose = labelClose ?? label;
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   /**
    * Wire MobileNavToggle buttons to their controlled panels.
    * Handles:
@@ -241,10 +242,5 @@ const effectiveLabelClose = labelClose ?? label;
   }
 
   // Run on initial load and after Astro View Transitions navigation
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initMobileNavToggle);
-  } else {
-    initMobileNavToggle();
-  }
-  document.addEventListener('astro:page-load', initMobileNavToggle);
+  onPageReady(initMobileNavToggle);
 </script>

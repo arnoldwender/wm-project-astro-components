@@ -217,6 +217,7 @@ const sizeClasses = {
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initTabs(tabsRoot: HTMLElement) {
     const tabList = tabsRoot.querySelector('[data-tabs-list]') as HTMLElement;
     const panelsContainer = tabsRoot.querySelector('[data-tabs-panels]') as HTMLElement;
@@ -398,11 +399,5 @@ const sizeClasses = {
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initAllTabs);
-  } else {
-    initAllTabs();
-  }
-
-  document.addEventListener('astro:page-load', initAllTabs);
+  onPageReady(initAllTabs);
 </script>
