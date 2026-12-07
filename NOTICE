@@ -61,8 +61,8 @@ Third-Party Components
 
 This product depends on third-party packages, each distributed under
 its own license. The complete list is in `package.json` (sections
-`dependencies`, `peerDependencies`, `optionalDependencies` and
-`devDependencies`) and, resolved, in `package-lock.json`. Notable
+`dependencies`, `peerDependencies` and `devDependencies`) and,
+resolved, in `package-lock.json`. Notable
 dependencies include the Astro framework (astro@^6 || ^7), the
 Tailwind CSS framework (tailwindcss@^4) and the official Astro
 integrations under the `@astrojs/*` namespace. Use of those packages is
