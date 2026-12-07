@@ -35,7 +35,7 @@ It replaces the former `OPEN-SOURCE-REPORT.md` (which framed the project as an o
 | **GitHub** | [@arnoldwender](https://github.com/arnoldwender) |
 | **Services** | Web Development, SEO, Accessibility (BFSG/WCAG), UX/Neuromarketing |
 | **Tech Stack** | Astro, WordPress, React, TypeScript |
-| **Credentials** | 158+ projects, 18+ years experience, Lighthouse 98+ scores |
+| **Credentials** | More than 150 projects, 18+ years experience, Lighthouse 98+ scores |
 
 ---
 

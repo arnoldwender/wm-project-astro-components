@@ -55,6 +55,23 @@ describe('the legal page', () => {
   });
 });
 
+describe('the version stamped by hand', () => {
+  // Changesets bumps package.json only. The local npm badge of the Storybook site and the header of
+  // index.ts are edited by hand at every release, and nothing else notices when one is forgotten.
+  const { version } = JSON.parse(read('package.json')) as { version: string };
+
+  it('the npm badge shows the version of package.json in its label, title and text', () => {
+    const badge = read('public/badges/npm.svg');
+    expect(badge).toContain(`aria-label="npm: v${version}"`);
+    expect(badge).toContain(`<title>npm: v${version}</title>`);
+    expect(badge).toContain(`>v${version}</text>`);
+  });
+
+  it('index.ts names the same version in its header', () => {
+    expect(read('index.ts')).toContain(` * @version ${version}\n`);
+  });
+});
+
 describe('robots.txt and the sitemap', () => {
   const robots = read('public/robots.txt');
   const sitemap = read('public/sitemap.xml');
