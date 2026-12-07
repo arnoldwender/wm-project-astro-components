@@ -42,7 +42,7 @@ const renderGoogleMap = (args: Record<string, unknown>) => html`
     <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;">
       <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.6);"></div>
       <div style="position: relative; z-index: 1; text-align: center; color: white; max-width: 400px; padding: 1.5rem;">
-        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin: 0 auto 1rem; opacity: 0.9;">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin: 0 auto 1rem; opacity: 0.9;" aria-hidden="true">
           <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
           <circle cx="12" cy="10" r="3"></circle>
         </svg>
@@ -61,7 +61,7 @@ const renderGoogleMap = (args: Record<string, unknown>) => html`
       </div>
     </div>
     <a href="#" style="position: absolute; bottom: 1rem; right: 1rem; display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: white; color: #1f2937; border-radius: 0.375rem; font-size: 0.875rem; font-weight: 500; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,0.15); z-index: 10;">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path d="M9 20l-5.447-2.724A1 1 0 0 1 3 16.382V5.618a1 1 0 0 1 1.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0 0 21 18.382V7.618a1 1 0 0 0-.553-.894L15 4m0 13V4m0 0L9 7"></path>
       </svg>
       Route planen

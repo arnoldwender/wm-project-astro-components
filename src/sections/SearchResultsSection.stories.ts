@@ -41,7 +41,7 @@ export const Default: Story = {
 export const EmptyState: Story = {
   render: () => html`
     <section style="padding:4rem 2rem;font-family:system-ui,sans-serif;text-align:center;max-width:32rem;margin:0 auto;">
-      <svg fill="none" stroke="#94a3b8" viewBox="0 0 24 24" width="64" height="64" style="margin-bottom:1.5rem;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+      <svg fill="none" stroke="#94a3b8" viewBox="0 0 24 24" width="64" height="64" style="margin-bottom:1.5rem;" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
       <h2 style="font-size:1.5rem;font-weight:700;margin:0 0 0.5rem;">No results found</h2>
       <p style="color:#64748b;margin:0 0 1.5rem;">Try searching for something else or adjust your filters.</p>
       <div style="display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;">

@@ -34,7 +34,7 @@ const renderCard = (args: Record<string, unknown>) => html`
           const included = typeof f === 'string' ? true : f.included;
           return html`
             <li style="display:flex;align-items:center;gap:0.75rem;padding:0.5rem 0;opacity:${included ? '1' : '0.5'};">
-              <svg width="20" height="20" fill="none" stroke="${included ? '#22c55e' : '#94a3b8'}" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${included ? 'M5 13l4 4L19 7' : 'M6 18L18 6M6 6l12 12'}"/></svg>
+              <svg width="20" height="20" fill="none" stroke="${included ? '#22c55e' : '#94a3b8'}" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${included ? 'M5 13l4 4L19 7' : 'M6 18L18 6M6 6l12 12'}"/></svg>
               <span style="color:#64748b;">${text}</span>
             </li>
           `;

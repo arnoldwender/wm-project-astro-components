@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * VideoSection Component - WenderMedia Astro Components
  *
@@ -238,7 +239,7 @@ const embedUrl = provider === 'youtube'
         <div class="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors" />
         <div class="absolute inset-0 flex items-center justify-center">
           <span class="w-20 h-20 rounded-full bg-white/90 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-            <svg class="w-8 h-8 text-primary ml-1" fill="currentColor" viewBox="0 0 24 24">
+            <svg class="w-8 h-8 text-primary ml-1" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M8 5v14l11-7z" />
             </svg>
           </span>
@@ -259,7 +260,7 @@ const embedUrl = provider === 'youtube'
           data-video-modal-close
           aria-label="Video schließen"
         >
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>

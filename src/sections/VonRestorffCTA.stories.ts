@@ -79,7 +79,7 @@ click-through intent.
 };
 
 export default meta;
-type Story = StoryObj;
+type _Story = StoryObj;
 
 /* ─────────────────────────────────────────────
    Shared CSS injected inline so Storybook renders

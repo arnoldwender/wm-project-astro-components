@@ -28,6 +28,7 @@ export const Default: Story = {
         <form style="display:flex;gap:0.75rem;max-width:28rem;margin:0 auto;">
           <input type="email" placeholder="you@example.com" style="flex:1;padding:0.875rem 1.25rem;border:1px solid #e2e8f0;border-radius:0.75rem;font-size:1rem;" />
           <button type="submit" style="padding:0.875rem 2rem;background:#3b82f6;color:white;border:none;border-radius:0.75rem;font-weight:600;font-size:1rem;cursor:pointer;">Subscribe</button>
+          <div role="status" aria-live="polite"></div>
         </form>
         <p style="font-size:0.875rem;color:#94a3b8;margin-top:1rem;">We respect your privacy. <a href="#" style="text-decoration:underline;">Datenschutz</a></p>
       </div>

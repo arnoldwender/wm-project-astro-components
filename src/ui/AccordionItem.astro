@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * AccordionItem Component - WenderMedia Astro Components
  *
@@ -60,12 +61,10 @@ const contentId = `${id}-content`;
     >
       {icon && <span class="accordion-item-icon mr-3">{icon}</span>}
       <span class="flex-1 text-left">{title}</span>
-      <svg
-        class="accordion-icon"
+      <svg class="accordion-icon"
         fill="none"
         stroke="currentColor"
-        viewBox="0 0 24 24"
-      >
+        viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
       </svg>
     </button>

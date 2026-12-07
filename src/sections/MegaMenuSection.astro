@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * MegaMenuSection Component - WenderMedia Astro Components
  *
@@ -109,7 +110,7 @@ const menuId = `mega-menu-${Math.random().toString(36).slice(2, 9)}`;
     data-mega-trigger
   >
     <span>{trigger}</span>
-    <svg class="trigger-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+    <svg class="trigger-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
     </svg>
   </button>
@@ -202,7 +203,7 @@ const menuId = `mega-menu-${Math.random().toString(36).slice(2, 9)}`;
               {featuredLink && (
                 <a href={featuredLink} class="featured-link">
                   {featuredLinkText}
-                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                   </svg>
                 </a>
@@ -742,7 +743,6 @@ const menuId = `mega-menu-${Math.random().toString(36).slice(2, 9)}`;
 
     menus.forEach((menu) => {
       const trigger = menu.querySelector<HTMLElement>('[data-mega-trigger]');
-      const panel = menu.querySelector('[data-mega-panel]');
       const tabTriggers = menu.querySelectorAll('.tab-trigger');
       const tabPanels = menu.querySelectorAll('.tab-panel');
 

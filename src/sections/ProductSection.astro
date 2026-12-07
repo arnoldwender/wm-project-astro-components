@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * ProductSection Component - WenderMedia Astro Components
  *
@@ -126,7 +127,7 @@ function getDiscount(original: number, current: number): number {
     <div class="product-controls">
       {showFilters && (
         <button type="button" class="filter-btn" data-product-filter>
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
           </svg>
           Filters
@@ -175,7 +176,7 @@ function getDiscount(original: number, current: number): number {
                 <div class="product-rating">
                   <div class="stars" style={`--rating: ${item.rating}`}>
                     {Array.from({ length: 5 }).map(() => (
-                      <svg fill="currentColor" viewBox="0 0 20 20" width="16" height="16">
+                      <svg fill="currentColor" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
                         <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                       </svg>
                     ))}
@@ -208,7 +209,7 @@ function getDiscount(original: number, current: number): number {
   {variant === 'carousel' && (
     <div class="product-carousel" data-product-carousel>
       <button type="button" class="carousel-btn carousel-btn--prev" data-carousel-prev aria-label="Previous">
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="24" height="24">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
         </svg>
       </button>
@@ -237,7 +238,7 @@ function getDiscount(original: number, current: number): number {
       </div>
 
       <button type="button" class="carousel-btn carousel-btn--next" data-carousel-next aria-label="Next">
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="24" height="24">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
         </svg>
       </button>
@@ -275,7 +276,7 @@ function getDiscount(original: number, current: number): number {
           <div class="product-rating product-rating--lg">
             <div class="stars" style={`--rating: ${product.rating}`}>
               {Array.from({ length: 5 }).map(() => (
-                <svg fill="currentColor" viewBox="0 0 20 20" width="20" height="20">
+                <svg fill="currentColor" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
                   <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                 </svg>
               ))}
@@ -326,13 +327,13 @@ function getDiscount(original: number, current: number): number {
 
         <div class="featured-actions">
           <button type="button" class="btn btn--primary btn--lg">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
             </svg>
             {ctaLabel}
           </button>
           <button type="button" class="btn btn--secondary btn--icon" aria-label="Add to wishlist">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
             </svg>
           </button>
@@ -342,7 +343,7 @@ function getDiscount(original: number, current: number): number {
           <ul class="product-features">
             {product.features.map((feature) => (
               <li>
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                 </svg>
                 {feature}
@@ -384,7 +385,7 @@ function getDiscount(original: number, current: number): number {
         <div class="main-image-container">
           <img src={product.image} alt={product.name} id="mainImage" />
           <button type="button" class="zoom-btn" aria-label="Zoom">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="24" height="24">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
             </svg>
           </button>
@@ -414,7 +415,7 @@ function getDiscount(original: number, current: number): number {
           <div class="product-rating product-rating--lg">
             <div class="stars" style={`--rating: ${product.rating}`}>
               {Array.from({ length: 5 }).map(() => (
-                <svg fill="currentColor" viewBox="0 0 20 20" width="20" height="20">
+                <svg fill="currentColor" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
                   <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                 </svg>
               ))}
@@ -439,7 +440,7 @@ function getDiscount(original: number, current: number): number {
         <div class="stock-status">
           {product.inStock !== false ? (
             <span class="in-stock">
-              <svg fill="currentColor" viewBox="0 0 20 20" width="16" height="16">
+              <svg fill="currentColor" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
                 <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
               </svg>
               In Stock
@@ -459,7 +460,7 @@ function getDiscount(original: number, current: number): number {
             {ctaLabel}
           </button>
           <button type="button" class="btn btn--secondary btn--icon" aria-label="Add to wishlist">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
             </svg>
           </button>

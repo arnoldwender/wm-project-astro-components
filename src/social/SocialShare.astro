@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * DSGVO-Compliant Social Share Buttons - WenderMedia Astro Components
  *
@@ -355,7 +356,6 @@ const sizeClasses = {
 
     containers.forEach((container) => {
       const url = container.getAttribute('data-url') || window.location.href;
-      const title = container.getAttribute('data-title') || document.title;
       const copiedLabel = container.getAttribute('data-copied-label') || 'Copied!';
       const buttons = container.querySelectorAll('.share-button');
 
@@ -382,7 +382,7 @@ const sizeClasses = {
                 button.classList.remove('copied');
                 if (labelEl && originalLabel) labelEl.textContent = originalLabel;
               }, 2000);
-            } catch (err) {
+            } catch {
               // Fallback for older browsers
               const input = document.createElement('input');
               input.value = url;

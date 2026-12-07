@@ -41,7 +41,7 @@ type Story = StoryObj;
 const renderOSM = (args: Record<string, unknown>) => html`
   <div style="width: 100%; height: ${args.height}; position: relative; background: #f3f4f6; border-radius: 0.5rem; overflow: hidden; font-family: system-ui, sans-serif;">
     <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;">
-      <svg style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.5;" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <svg style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.5;" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
             <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#d1d5db" stroke-width="0.5"/>
@@ -50,7 +50,7 @@ const renderOSM = (args: Record<string, unknown>) => html`
         <rect width="100" height="100" fill="url(#grid)"/>
       </svg>
       <div style="position: relative; z-index: 1; text-align: center; padding: 2rem; max-width: 400px; background: white; border-radius: 0.75rem; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
-        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2" style="margin: 0 auto 1rem;">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2" style="margin: 0 auto 1rem;" aria-hidden="true">
           <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
           <circle cx="12" cy="10" r="3"></circle>
         </svg>
@@ -71,7 +71,7 @@ const renderOSM = (args: Record<string, unknown>) => html`
       </div>
     </div>
     <a href="#" style="position: absolute; bottom: 1rem; right: 1rem; display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: white; color: #1f2937; border-radius: 0.375rem; font-size: 0.875rem; font-weight: 500; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,0.15); z-index: 1000;">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
         <polyline points="15 3 21 3 21 9"></polyline>
         <line x1="10" y1="14" x2="21" y2="3"></line>

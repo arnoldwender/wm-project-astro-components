@@ -43,7 +43,7 @@ const renderError = (args: Record<string, unknown>) => html`
         <div style="display: flex; gap: 0.5rem; max-width: 24rem; margin: 0 auto 2rem;">
           <input type="text" placeholder="Search Acme Corp..." style="flex: 1; padding: 0.75rem 1rem; border: 1px solid #e2e8f0; border-radius: 0.5rem; font-size: 0.875rem;" />
           <button style="padding: 0.75rem 1rem; background: #3b82f6; color: #fff; border: none; border-radius: 0.5rem; cursor: pointer;">
-            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
           </button>
         </div>
       ` : ''}

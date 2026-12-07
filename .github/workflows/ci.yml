@@ -25,8 +25,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build design tokens
-        run: npm run tokens:build
+      - name: Build design tokens and component CSS
+        run: npm run styles:build && npm run tokens:build
 
       - name: Astro typecheck
         run: npx astro check

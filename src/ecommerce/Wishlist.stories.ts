@@ -45,7 +45,7 @@ const renderWishlistToggle = (args: Record<string, unknown>) => html`
   </style>
   <div style="padding: 2rem; font-family: system-ui, sans-serif; display: flex; align-items: center; gap: 1rem;">
     <button class="wl-toggle" aria-label="${args.isActive ? 'Aus Wunschliste entfernen' : 'Zur Wunschliste hinzufügen'}" aria-pressed="${args.isActive}">
-      <svg viewBox="0 0 24 24" fill="${args.isActive ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
+      <svg viewBox="0 0 24 24" fill="${args.isActive ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
       </svg>
     </button>
@@ -78,7 +78,7 @@ const renderWishlistList = () => html`
         <div class="wl-actions">
           <button class="wl-cart-btn">In den Warenkorb</button>
           <button class="wl-remove-btn" aria-label="Entfernen">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
           </button>
         </div>
       </div>

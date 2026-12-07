@@ -36,6 +36,18 @@ export default tseslint.config(
     ],
   },
 
+  // Global rules (placed before file-scoped overrides so CLI/script overrides take precedence)
+  {
+    rules: {
+      'no-console': ['warn', { allow: ['warn', 'error', 'info'] }],
+      'no-debugger': 'warn',
+      'prefer-const': 'warn',
+      'no-var': 'error',
+      'no-empty': 'warn',
+      'no-case-declarations': 'warn',
+    },
+  },
+
   // Node.js CLI files
   {
     files: ['cli/**/*.js'],
@@ -92,18 +104,6 @@ export default tseslint.config(
       '@typescript-eslint/no-unused-expressions': 'off',
       '@typescript-eslint/no-explicit-any': 'off',
       'no-useless-assignment': 'off',
-    },
-  },
-
-  // Global rules
-  {
-    rules: {
-      'no-console': ['warn', { allow: ['warn', 'error', 'info'] }],
-      'no-debugger': 'warn',
-      'prefer-const': 'warn',
-      'no-var': 'error',
-      'no-empty': 'warn',
-      'no-case-declarations': 'warn',
     },
   }
 );

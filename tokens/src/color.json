@@ -71,21 +71,21 @@
       "950": { "value": "#451a03" }
     },
     "brand": {
-      "primary": { "value": "{color.sky.500}" },
-      "primary-hover": { "value": "{color.sky.600}" },
-      "primary-active": { "value": "{color.sky.700}" },
-      "secondary": { "value": "{color.red.500}" },
-      "secondary-hover": { "value": "{color.red.600}" },
-      "secondary-active": { "value": "{color.red.700}" }
+      "primary": { "value": "{color.sky.700}" },
+      "primary-hover": { "value": "{color.sky.800}" },
+      "primary-active": { "value": "{color.sky.900}" },
+      "secondary": { "value": "{color.red.600}" },
+      "secondary-hover": { "value": "{color.red.700}" },
+      "secondary-active": { "value": "{color.red.800}" }
     },
     "semantic": {
-      "success": { "value": "{color.green.500}" },
+      "success": { "value": "{color.green.700}" },
       "success-light": { "value": "{color.green.50}" },
-      "warning": { "value": "{color.amber.500}" },
+      "warning": { "value": "{color.amber.700}" },
       "warning-light": { "value": "{color.amber.50}" },
-      "error": { "value": "{color.red.500}" },
+      "error": { "value": "{color.red.600}" },
       "error-light": { "value": "{color.red.50}" },
-      "info": { "value": "{color.sky.500}" },
+      "info": { "value": "{color.sky.700}" },
       "info-light": { "value": "{color.sky.50}" }
     },
     "text": {

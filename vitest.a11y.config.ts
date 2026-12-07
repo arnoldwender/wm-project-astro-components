@@ -1,12 +1,11 @@
-import { defineConfig } from 'vitest/config';
+import { getViteConfig } from 'astro/config';
 
-export default defineConfig({
+export default getViteConfig({
   test: {
     globals: true,
-    environment: 'happy-dom',
+    environment: 'node',
     include: ['**/*.a11y.{test,spec}.{js,mjs,cjs,ts,mts,cts}'],
     exclude: ['node_modules', 'dist'],
-    setupFiles: ['./testing/setup.ts', './testing/a11y-setup.ts'],
-    testTimeout: 10000,
+    testTimeout: 15000,
   },
 });

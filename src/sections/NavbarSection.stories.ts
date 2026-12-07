@@ -62,7 +62,7 @@ export const WithDropdown: Story = {
         <nav style="display:flex;align-items:center;gap:0.25rem;">
           <a href="#" style="padding:0.5rem 0.875rem;font-size:0.875rem;font-weight:500;color:#64748b;text-decoration:none;">Home</a>
           <div style="position:relative;">
-            <button style="display:flex;align-items:center;gap:0.25rem;padding:0.5rem 0.875rem;font-size:0.875rem;font-weight:500;color:#64748b;background:none;border:none;cursor:pointer;">Services <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+            <button style="display:flex;align-items:center;gap:0.25rem;padding:0.5rem 0.875rem;font-size:0.875rem;font-weight:500;color:#64748b;background:none;border:none;cursor:pointer;">Services <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
             <div style="position:absolute;top:100%;left:0;min-width:12rem;padding-top:0.5rem;">
               <div style="background:#fff;border:1px solid #e2e8f0;border-radius:0.5rem;box-shadow:0 10px 30px rgba(0,0,0,0.1);padding:0.5rem;">
                 <a href="#" style="display:block;padding:0.625rem 1rem;font-size:0.875rem;color:#64748b;text-decoration:none;border-radius:0.375rem;">Consulting</a>

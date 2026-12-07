@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * Premium Stats/Counter Section Component
  *
@@ -28,7 +29,7 @@
  *   layout="cards"
  *   stats={[
  *     { id: "customers", value: 12000, label: "Customers", suffix: "+", description: "Across 40 countries" },
- *     { id: "uptime", value: 99, label: "Uptime", suffix: ".9%", icon: "<svg>...</svg>" },
+ *     { id: "uptime", value: 99, label: "Uptime", suffix: ".9%", icon: "<svg aria-hidden="true">...</svg>" },
  *     { id: "support", value: 24, label: "Support", suffix: "/7" },
  *     { id: "nps", value: 72, label: "NPS Score", prefix: "+" }
  *   ]}

@@ -1,5 +1,6 @@
 ---
 /**
+ * @copyright 2007-2026 Arnold Wender · Wender Media. License: MIT
  * DocsLayout - WenderMedia Astro Components
  *
  * Documentation layout with sidebar navigation, table of contents, and search.
@@ -280,6 +281,7 @@ const currentPath = Astro.url.pathname;
 
     <!-- Mobile Sidebar Toggle -->
     <button
+      type="button"
       id="sidebar-toggle"
       class="fixed bottom-4 right-4 lg:hidden z-50 p-4 bg-[var(--color-primary)] text-white rounded-full shadow-lg"
       aria-label="Toggle sidebar"

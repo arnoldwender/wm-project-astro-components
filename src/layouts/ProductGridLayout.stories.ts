@@ -78,7 +78,8 @@ const renderProductGrid = (args: Record<string, unknown>) => html`
             </label>
           `)}
           <h3 style="font-weight: 600; font-size: 0.875rem; margin: 1.5rem 0 1rem; padding-top: 1rem; border-top: 1px solid #e2e8f0;">Preis</h3>
-          <input type="range" min="0" max="500" style="width: 100%;" />
+          <input type="range" min="0" max="500" style="width: 100%;" aria-label="Maximalpreis" />
+          <output aria-live="polite" style="display: block; font-size: 0.75rem; color: #475569; margin-top: 0.25rem;">0 € – 500 €</output>
         </aside>
       ` : ''}
 

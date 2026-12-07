@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * ProgressTracker Component - WenderMedia Astro Components
  *
@@ -108,7 +109,7 @@ const completedCount = steps.filter((s) => s.status === 'completed').length;
           {variant === 'numbers' && (
             <span class="progress-tracker__number">
               {step.status === 'completed' ? (
-                <svg class="progress-tracker__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="progress-tracker__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M20 6L9 17l-5-5" />
                 </svg>
               ) : (
@@ -119,7 +120,7 @@ const completedCount = steps.filter((s) => s.status === 'completed').length;
           {variant === 'dots' && (
             <span class="progress-tracker__dot">
               {step.status === 'completed' && (
-                <svg class="progress-tracker__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="progress-tracker__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M20 6L9 17l-5-5" />
                 </svg>
               )}
@@ -128,7 +129,7 @@ const completedCount = steps.filter((s) => s.status === 'completed').length;
           {variant === 'icons' && (
             <span class="progress-tracker__icon-wrapper">
               {step.status === 'completed' ? (
-                <svg class="progress-tracker__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="progress-tracker__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M20 6L9 17l-5-5" />
                 </svg>
               ) : step.status === 'current' ? (

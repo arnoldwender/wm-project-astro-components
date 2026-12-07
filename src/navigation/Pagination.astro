@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 import { serializeJsonLd } from '../lib/jsonld';
 /**
  * Pagination Component - WenderMedia Astro Components
@@ -116,14 +117,14 @@ const hasNext = currentPage < totalPages;
       rel="prev"
       aria-label={`${prevLabel}, Seite ${currentPage - 1}`}
     >
-      <svg class="pagination__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <svg class="pagination__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path d="M15 19l-7-7 7-7"/>
       </svg>
       <span class="pagination__btn-text">{prevLabel}</span>
     </a>
   ) : (
     <span class="pagination__btn pagination__btn--prev pagination__btn--disabled" aria-disabled="true">
-      <svg class="pagination__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <svg class="pagination__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path d="M15 19l-7-7 7-7"/>
       </svg>
       <span class="pagination__btn-text">{prevLabel}</span>
@@ -166,14 +167,14 @@ const hasNext = currentPage < totalPages;
       aria-label={`${nextLabel}, Seite ${currentPage + 1}`}
     >
       <span class="pagination__btn-text">{nextLabel}</span>
-      <svg class="pagination__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <svg class="pagination__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path d="M9 5l7 7-7 7"/>
       </svg>
     </a>
   ) : (
     <span class="pagination__btn pagination__btn--next pagination__btn--disabled" aria-disabled="true">
       <span class="pagination__btn-text">{nextLabel}</span>
-      <svg class="pagination__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <svg class="pagination__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path d="M9 5l7 7-7 7"/>
       </svg>
     </span>

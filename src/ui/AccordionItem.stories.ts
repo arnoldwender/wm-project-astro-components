@@ -66,7 +66,7 @@ const renderAccordionItem = (args: Record<string, unknown>) => html`
       >
         ${args.icon ? html`<span class="accordion-item-icon">${args.icon}</span>` : ''}
         <span style="flex:1; text-align:left;">${args.title}</span>
-        <svg class="accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
         </svg>
       </button>

@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * Footer Component - WenderMedia Astro Components
  *
@@ -197,7 +198,7 @@ const iconPaths: Record<string, string> = {
             class="opacity-70 hover:opacity-100 transition-colors"
             aria-label={social.name}
           >
-            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path d={iconPaths[social.icon]} />
             </svg>
           </a>

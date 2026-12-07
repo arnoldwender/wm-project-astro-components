@@ -1,5 +1,6 @@
 ---
 /**
+ * @copyright 2007-2026 Arnold Wender · Wender Media. License: MIT
  * Coming Soon Page Template - WenderMedia Astro Components
  *
  * Pre-launch page with email signup and countdown.
@@ -63,7 +64,7 @@ const launchTimestamp = launchDate?.getTime() || 0;
       body {
         font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
         background: var(--color-bg);
-        background-image: var(--bgImage);
+        background-image: var(--bgImage, none);
         background-size: cover;
         background-position: center;
         color: var(--color-text);

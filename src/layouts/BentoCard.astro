@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * BentoCard Component - WenderMedia Astro Components
  *
@@ -13,7 +14,7 @@
  *
  * @example
  * <BentoCard size="2x2" variant="gradient" color="primary" href="/about">
- *   <svg slot="icon">...</svg>
+ *   <svg slot="icon" aria-hidden="true">...</svg>
  *   <span slot="title">About Acme Corp</span>
  *   <span slot="description">Learn more about our mission and values.</span>
  * </BentoCard>
@@ -146,7 +147,7 @@ const Tag = href ? 'a' : 'div';
         variant === 'image' && 'text-white',
       ]}>
         <span>Mehr erfahren</span>
-        <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
         </svg>
       </div>

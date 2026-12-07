@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * AriaLiveRegion Component - WenderMedia Astro Components
  *
@@ -178,15 +179,10 @@ const {
     }
   }
 
-  // Module-level singleton — one manager per page lifetime.
-  /** @type {AriaLiveManager|null} */
-  let manager = null;
-
   function initAriaLiveRegion() {
     // Destroy previous manager on Astro View Transition page loads
     // so region references are refreshed from the new DOM.
-    manager = null;
-    manager = new AriaLiveManager(clearDelay);
+    new AriaLiveManager(clearDelay);
   }
 
   // Initialise as early as possible.

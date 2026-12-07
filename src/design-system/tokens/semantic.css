@@ -14,22 +14,26 @@
 
   /* Background Colors */
   --color-background: var(--color-white);
+  --color-background-default: var(--color-background);
   --color-background-subtle: var(--color-gray-50);
   --color-background-muted: var(--color-gray-100);
   --color-background-emphasis: var(--color-gray-200);
   --color-background-inverse: var(--color-gray-900);
+  --bg-image: none;
 
   /* Surface Colors (cards, panels, elevated elements) */
   --color-surface: var(--color-white);
   --color-surface-raised: var(--color-white);
   --color-surface-overlay: var(--color-white);
   --color-surface-sunken: var(--color-gray-50);
+  --color-surface-secondary: var(--color-gray-50);
+  --color-surface-inverse: var(--color-gray-900);
 
   /* Text Colors */
   --color-text-primary: var(--color-gray-900);
   --color-text-secondary: var(--color-gray-600);
   --color-text-tertiary: var(--color-gray-500);
-  --color-text-muted: var(--color-gray-400);
+  --color-text-muted: var(--color-gray-500);
   --color-text-inverse: var(--color-white);
   --color-text-disabled: var(--color-gray-400);
 
@@ -49,6 +53,13 @@
   --color-primary: var(--color-blue-600);
   --color-primary-hover: var(--color-blue-700);
   --color-primary-active: var(--color-blue-800);
+  --color-primary-dark: var(--color-blue-700);
+  --color-primary-50: var(--color-blue-50);
+  --color-primary-100: var(--color-blue-100);
+  --color-primary-300: var(--color-blue-300);
+  --color-primary-400: var(--color-blue-400);
+  --color-primary-600: var(--color-blue-600);
+  --color-primary-alpha: rgb(37 99 235 / 0.14);
   --color-primary-subtle: var(--color-blue-50);
   --color-primary-muted: var(--color-blue-100);
   --color-primary-text: var(--color-white);
@@ -62,9 +73,10 @@
   --color-secondary-text: var(--color-white);
 
   /* Success State */
-  --color-success: var(--color-green-600);
-  --color-success-hover: var(--color-green-700);
-  --color-success-active: var(--color-green-800);
+  --color-success: var(--color-green-700);
+  --color-success-hover: var(--color-green-800);
+  --color-success-active: var(--color-green-900);
+  --color-success-dark: var(--color-green-800);
   --color-success-subtle: var(--color-green-50);
   --color-success-muted: var(--color-green-100);
   --color-success-text: var(--color-white);
@@ -73,6 +85,7 @@
   --color-warning: var(--color-amber-500);
   --color-warning-hover: var(--color-amber-600);
   --color-warning-active: var(--color-amber-700);
+  --color-warning-dark: var(--color-amber-800);
   --color-warning-subtle: var(--color-amber-50);
   --color-warning-muted: var(--color-amber-100);
   --color-warning-text: var(--color-gray-900);
@@ -81,20 +94,22 @@
   --color-error: var(--color-red-600);
   --color-error-hover: var(--color-red-700);
   --color-error-active: var(--color-red-800);
+  --color-error-dark: var(--color-red-800);
   --color-error-subtle: var(--color-red-50);
   --color-error-muted: var(--color-red-100);
   --color-error-text: var(--color-white);
 
   /* Info State */
-  --color-info: var(--color-blue-500);
-  --color-info-hover: var(--color-blue-600);
-  --color-info-active: var(--color-blue-700);
+  --color-info: var(--color-blue-600);
+  --color-info-hover: var(--color-blue-700);
+  --color-info-active: var(--color-blue-800);
+  --color-info-dark: var(--color-blue-800);
   --color-info-subtle: var(--color-blue-50);
   --color-info-muted: var(--color-blue-100);
   --color-info-text: var(--color-white);
 
   /* Focus State */
-  --color-focus-ring: var(--color-blue-500);
+  --color-focus-ring: var(--color-blue-600);
   --color-focus-ring-offset: var(--color-white);
 
   /* Link Colors */
@@ -267,6 +282,7 @@
 .dark {
   /* Background Colors */
   --color-background: var(--color-gray-950);
+  --color-background-default: var(--color-background);
   --color-background-subtle: var(--color-gray-900);
   --color-background-muted: var(--color-gray-800);
   --color-background-emphasis: var(--color-gray-700);
@@ -277,12 +293,14 @@
   --color-surface-raised: var(--color-gray-800);
   --color-surface-overlay: var(--color-gray-800);
   --color-surface-sunken: var(--color-gray-950);
+  --color-surface-secondary: var(--color-gray-800);
+  --color-surface-inverse: var(--color-gray-50);
 
   /* Text Colors */
   --color-text-primary: var(--color-gray-50);
   --color-text-secondary: var(--color-gray-300);
   --color-text-tertiary: var(--color-gray-400);
-  --color-text-muted: var(--color-gray-500);
+  --color-text-muted: var(--color-gray-400);
   --color-text-inverse: var(--color-gray-900);
   --color-text-disabled: var(--color-gray-600);
 
@@ -299,11 +317,13 @@
   --color-interactive-muted: var(--color-blue-900);
 
   /* Primary */
-  --color-primary: var(--color-blue-500);
-  --color-primary-hover: var(--color-blue-400);
-  --color-primary-active: var(--color-blue-300);
+  --color-primary: var(--color-blue-400);
+  --color-primary-hover: var(--color-blue-300);
+  --color-primary-active: var(--color-blue-200);
+  --color-primary-dark: var(--color-blue-600);
   --color-primary-subtle: var(--color-blue-950);
   --color-primary-muted: var(--color-blue-900);
+  --color-primary-text: var(--color-gray-950);
 
   /* Secondary */
   --color-secondary: var(--color-gray-400);
@@ -311,34 +331,43 @@
   --color-secondary-active: var(--color-gray-200);
   --color-secondary-subtle: var(--color-gray-900);
   --color-secondary-muted: var(--color-gray-800);
+  --color-secondary-text: var(--color-gray-950);
 
   /* Success State */
   --color-success: var(--color-green-500);
   --color-success-hover: var(--color-green-400);
   --color-success-active: var(--color-green-300);
+  --color-success-dark: var(--color-green-300);
   --color-success-subtle: var(--color-green-950);
   --color-success-muted: var(--color-green-900);
+  --color-success-text: var(--color-gray-950);
 
   /* Warning State */
   --color-warning: var(--color-amber-400);
   --color-warning-hover: var(--color-amber-300);
   --color-warning-active: var(--color-amber-200);
+  --color-warning-dark: var(--color-amber-200);
   --color-warning-subtle: var(--color-amber-950);
   --color-warning-muted: var(--color-amber-900);
+  --color-warning-text: var(--color-gray-950);
 
   /* Error State */
-  --color-error: var(--color-red-500);
-  --color-error-hover: var(--color-red-400);
-  --color-error-active: var(--color-red-300);
+  --color-error: var(--color-red-400);
+  --color-error-hover: var(--color-red-300);
+  --color-error-active: var(--color-red-200);
+  --color-error-dark: var(--color-red-200);
   --color-error-subtle: var(--color-red-950);
   --color-error-muted: var(--color-red-900);
+  --color-error-text: var(--color-gray-950);
 
   /* Info State */
   --color-info: var(--color-blue-400);
   --color-info-hover: var(--color-blue-300);
   --color-info-active: var(--color-blue-200);
+  --color-info-dark: var(--color-blue-200);
   --color-info-subtle: var(--color-blue-950);
   --color-info-muted: var(--color-blue-900);
+  --color-info-text: var(--color-gray-950);
 
   /* Focus */
   --color-focus-ring: var(--color-blue-400);
@@ -364,6 +393,7 @@
   :root:not([data-theme="light"]) {
     /* Background Colors */
     --color-background: var(--color-gray-950);
+    --color-background-default: var(--color-background);
     --color-background-subtle: var(--color-gray-900);
     --color-background-muted: var(--color-gray-800);
     --color-background-emphasis: var(--color-gray-700);
@@ -374,12 +404,14 @@
     --color-surface-raised: var(--color-gray-800);
     --color-surface-overlay: var(--color-gray-800);
     --color-surface-sunken: var(--color-gray-950);
+    --color-surface-secondary: var(--color-gray-800);
+    --color-surface-inverse: var(--color-gray-50);
 
     /* Text Colors */
     --color-text-primary: var(--color-gray-50);
     --color-text-secondary: var(--color-gray-300);
     --color-text-tertiary: var(--color-gray-400);
-    --color-text-muted: var(--color-gray-500);
+    --color-text-muted: var(--color-gray-400);
     --color-text-inverse: var(--color-gray-900);
     --color-text-disabled: var(--color-gray-600);
 
@@ -396,11 +428,13 @@
     --color-interactive-muted: var(--color-blue-900);
 
     /* Primary */
-    --color-primary: var(--color-blue-500);
-    --color-primary-hover: var(--color-blue-400);
-    --color-primary-active: var(--color-blue-300);
+    --color-primary: var(--color-blue-400);
+    --color-primary-hover: var(--color-blue-300);
+    --color-primary-active: var(--color-blue-200);
+    --color-primary-dark: var(--color-blue-600);
     --color-primary-subtle: var(--color-blue-950);
     --color-primary-muted: var(--color-blue-900);
+    --color-primary-text: var(--color-gray-950);
 
     /* Secondary */
     --color-secondary: var(--color-gray-400);
@@ -408,16 +442,25 @@
     --color-secondary-active: var(--color-gray-200);
     --color-secondary-subtle: var(--color-gray-900);
     --color-secondary-muted: var(--color-gray-800);
+    --color-secondary-text: var(--color-gray-950);
 
     /* State Colors */
     --color-success: var(--color-green-500);
+    --color-success-dark: var(--color-green-300);
     --color-success-subtle: var(--color-green-950);
+    --color-success-text: var(--color-gray-950);
     --color-warning: var(--color-amber-400);
+    --color-warning-dark: var(--color-amber-200);
     --color-warning-subtle: var(--color-amber-950);
-    --color-error: var(--color-red-500);
+    --color-warning-text: var(--color-gray-950);
+    --color-error: var(--color-red-400);
+    --color-error-dark: var(--color-red-200);
     --color-error-subtle: var(--color-red-950);
+    --color-error-text: var(--color-gray-950);
     --color-info: var(--color-blue-400);
+    --color-info-dark: var(--color-blue-200);
     --color-info-subtle: var(--color-blue-950);
+    --color-info-text: var(--color-gray-950);
 
     /* Focus */
     --color-focus-ring: var(--color-blue-400);

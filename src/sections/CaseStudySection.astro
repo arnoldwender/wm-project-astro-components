@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * CaseStudySection Component - WenderMedia Astro Components
  *
@@ -222,7 +223,7 @@ const {
 
         <a href={caseStudy.href || `/case-studies/${caseStudy.slug}`} class="btn btn--primary btn--lg">
           {ctaLabel}
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
           </svg>
         </a>
@@ -254,12 +255,12 @@ const {
 
       <div class="carousel-controls">
         <button type="button" class="carousel-btn" data-carousel-prev aria-label="Previous">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="24" height="24">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
           </svg>
         </button>
         <button type="button" class="carousel-btn" data-carousel-next aria-label="Next">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="24" height="24">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
           </svg>
         </button>
@@ -315,7 +316,7 @@ const {
       {caseStudy.testimonial && (
         <div class="detail-testimonial">
           <blockquote class="testimonial-card">
-            <svg class="quote-icon" fill="currentColor" viewBox="0 0 24 24" width="48" height="48">
+            <svg class="quote-icon" fill="currentColor" viewBox="0 0 24 24" width="48" height="48" aria-hidden="true">
               <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h4v10h-10z"/>
             </svg>
             <p>"{caseStudy.testimonial.quote}"</p>
@@ -347,7 +348,7 @@ const {
               <p class="minimal-excerpt">{study.excerpt || study.description}</p>
             </div>
             <div class="minimal-arrow">
-              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="24" height="24">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </div>
@@ -386,7 +387,7 @@ const {
 
           <a href={study.href || `/case-studies/${study.slug}`} class="stats-link">
             Read full case study
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
             </svg>
           </a>

@@ -67,7 +67,7 @@ const renderAudioPlayer = (args: Record<string, unknown>) => html`
   <div class="ap">
     <div class="ap-main">
       <div class="ap-cover">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
           <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/>
         </svg>
       </div>
@@ -83,13 +83,13 @@ const renderAudioPlayer = (args: Record<string, unknown>) => html`
         </div>
         <div class="ap-controls">
           <button class="ap-btn ap-btn--secondary" aria-label="10 Sekunden zurück">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 19l-7-7 7-7"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 19l-7-7 7-7"/></svg>
           </button>
           <button class="ap-btn ap-btn--primary" aria-label="Abspielen">
-            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
           </button>
           <button class="ap-btn ap-btn--secondary" aria-label="10 Sekunden vorwärts">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 5l7 7-7 7"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 5l7 7-7 7"/></svg>
           </button>
           <button class="ap-speed">1x</button>
         </div>

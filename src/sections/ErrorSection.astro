@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * ErrorSection Component - WenderMedia Astro Components
  *
@@ -86,7 +87,7 @@ const {
 } = Astro.props;
 
 const defaultIllustration = `
-<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <circle cx="100" cy="100" r="80" stroke="currentColor" stroke-width="2" stroke-dasharray="8 4" opacity="0.3"/>
   <circle cx="100" cy="100" r="60" stroke="currentColor" stroke-width="2" opacity="0.5"/>
   <path d="M70 90 L90 110 L130 70" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
@@ -114,7 +115,7 @@ const defaultIllustration = `
       <div class="error-actions">
         {showBackButton && (
           <button type="button" class="btn btn--secondary" data-error-go-back>
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
             </svg>
             {backLabel}
@@ -122,7 +123,7 @@ const defaultIllustration = `
         )}
         {showHomeButton && (
           <a href={homeUrl} class="btn btn--primary">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
             </svg>
             {homeLabel}
@@ -139,7 +140,7 @@ const defaultIllustration = `
             class="search-input"
           />
           <button type="submit" class="search-btn">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
           </button>
@@ -206,7 +207,7 @@ const defaultIllustration = `
         <span class="digit">{code[0]}</span>
         <span class="digit digit--middle">
           <span class="orbit">
-            <svg fill="currentColor" viewBox="0 0 24 24" width="24" height="24">
+            <svg fill="currentColor" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
               <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
             </svg>
           </span>
@@ -236,7 +237,7 @@ const defaultIllustration = `
         <div class="error-actions">
           {showBackButton && (
             <button type="button" class="btn btn--secondary" data-error-go-back>
-              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
               </svg>
               {backLabel}

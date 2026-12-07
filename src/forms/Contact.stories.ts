@@ -95,10 +95,11 @@ const renderContact = (args: Record<string, unknown>) => html`
         <button type="submit"
           style="width: 100%; padding: 1rem; background: #3b82f6; color: white; font-weight: 600; border: none; border-radius: 0.5rem; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
           ${args.submitText}
-          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
           </svg>
         </button>
+        <div role="status" aria-live="polite" style="font-size: 0.875rem; color: #047857;"></div>
       </form>
     </div>
   </section>

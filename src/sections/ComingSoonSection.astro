@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * ComingSoonSection Component - WenderMedia Astro Components
  *
@@ -41,7 +42,7 @@
  *   launchDate="2026-09-15"
  *   showCountdown={true}
  *   socials={[
- *     { platform: 'Twitter', href: 'https://twitter.com/acmecorp', icon: '<svg>...</svg>' },
+ *     { platform: 'Twitter', href: 'https://twitter.com/acmecorp', icon: '<svg aria-hidden="true">...</svg>' },
  *   ]}
  * />
  * @copyright 2007-2026 Arnold Wender · Wender Media. License: MIT
@@ -397,6 +398,7 @@ const countdownId = `countdown-${Math.random().toString(36).slice(2, 9)}`;
         </div>
       </div>
     )}
+    <div class="sr-only" role="status" aria-live="polite" data-coming-soon-status></div>
   </div>
 </section>
 

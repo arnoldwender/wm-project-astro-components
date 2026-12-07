@@ -77,7 +77,7 @@ const renderHero = (args: Record<string, unknown>) => {
       ${args.showScrollIndicator ? html`
         <div style="position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); text-align: center; opacity: 0.7;">
           <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em;">Scroll</span>
-          <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="margin-top: 0.5rem;">
+          <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="margin-top: 0.5rem;" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
           </svg>
         </div>

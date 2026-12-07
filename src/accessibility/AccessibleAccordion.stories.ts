@@ -232,16 +232,14 @@ function renderAccordion(args: AccordionArgs, defaultOpenIndex = -1) {
                     class="wm-accordion-demo__icon${idx === defaultOpenIndex ? ' wm-accordion-demo__icon--open' : ''}"
                     aria-hidden="true"
                   >
-                    <svg
-                      width="20"
+                    <svg width="20"
                       height="20"
                       viewBox="0 0 20 20"
                       fill="none"
                       stroke="currentColor"
                       stroke-width="2"
                       stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
+                      stroke-linejoin="round" aria-hidden="true">
                       <path d="M5 8l5 5 5-5" />
                     </svg>
                   </span>

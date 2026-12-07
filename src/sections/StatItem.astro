@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * StatItem Component - WenderMedia Astro Components
  *
@@ -111,8 +112,6 @@ const displayValue = typeof value === 'string' ? value : value.toLocaleString();
     const containers = document.querySelectorAll('[data-stats-container="animated"]');
 
     containers.forEach((container) => {
-      const stats = container.querySelectorAll('[data-stat-number]');
-
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {

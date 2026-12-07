@@ -93,7 +93,7 @@ const renderCommandPalette = (args: Record<string, unknown>) => html`
   ${paletteStyles}
   <div class="cmd-palette">
     <div class="cmd-header">
-      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
       </svg>
       <input type="text" placeholder="${args.placeholder || 'Type a command or search...'}" />
@@ -149,14 +149,14 @@ export const EmptyState: Story = {
     ${paletteStyles}
     <div class="cmd-palette">
       <div class="cmd-header">
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
         <input type="text" placeholder="Type a command or search..." value="xyznotfound" />
         <kbd>ESC</kbd>
       </div>
       <div class="cmd-results" style="padding:2rem; text-align:center; color:#94a3b8;">
-        <svg style="width:3rem;height:3rem;margin:0 auto 0.75rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg style="width:3rem;height:3rem;margin:0 auto 0.75rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
         <p style="font-weight:500; color:#64748b;">No results found</p>
@@ -180,7 +180,7 @@ export const WithBackdrop: Story = {
       <div style="position:absolute; inset:0; background:rgba(0,0,0,0.5); backdrop-filter:blur(4px); border-radius:0.5rem;"></div>
       <div class="cmd-palette" style="position:relative; z-index:1; width:100%; max-width:640px;">
         <div class="cmd-header">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
           <input type="text" placeholder="Search or jump to..." />

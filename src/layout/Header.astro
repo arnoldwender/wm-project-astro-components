@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * Header Component - WenderMedia Astro Components
  *
@@ -146,18 +147,17 @@ const currentPath = Astro.url.pathname;
 
       <!-- Mobile Menu Button -->
       <button
+        type="button"
         id="mobile-menu-button"
         class="lg:hidden p-2 transition-colors hover:opacity-80"
         aria-label={menuLabel}
         aria-expanded="false"
         aria-controls="mobile-menu"
       >
-        <svg
-          class="w-6 h-6"
+        <svg class="w-6 h-6"
           fill="none"
           stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
+          viewBox="0 0 24 24" aria-hidden="true">
           <path
             class="menu-icon-open"
             stroke-linecap="round"

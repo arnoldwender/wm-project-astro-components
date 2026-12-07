@@ -51,7 +51,7 @@ const renderDashboard = (args: Record<string, unknown>) => {
             <a href="#" style="display: flex; align-items: center; gap: 0.75rem; padding: 0.625rem 1rem; margin: 0.125rem 0;
                                border-radius: 0.375rem; font-size: 0.875rem; text-decoration: none; transition: all 150ms;
                                ${i === 0 ? 'color: #3b82f6; background: rgba(59,130,246,0.1);' : 'color: #64748b;'}">
-              <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+              <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
               ${!args.sidebarCollapsed ? html`<span>${item}</span>` : ''}
             </a>
           `)}

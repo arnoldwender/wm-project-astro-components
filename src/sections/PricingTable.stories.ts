@@ -44,7 +44,7 @@ export const Default: Story = {
             <div style="margin-bottom:1.5rem;"><span style="color:#6b7280;">€</span><span style="font-size:3rem;font-weight:700;">${Math.round(t.yearly / 12)}</span><span style="color:#6b7280;">/mo</span></div>
             <a href="#" style="display:block;text-align:center;padding:0.75rem;border-radius:0.5rem;font-weight:600;text-decoration:none;margin-bottom:1.5rem;${t.popular ? 'background:#3b82f6;color:white;' : 'background:#1e293b;color:white;'}">${t.cta}</a>
             <ul style="list-style:none;padding:0;margin:0;flex:1;">
-              ${t.features.map(f => html`<li style="display:flex;align-items:center;gap:0.75rem;padding:0.5rem 0;font-size:0.875rem;"><svg width="20" height="20" fill="none" stroke="#22c55e" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>${f}</li>`)}
+              ${t.features.map(f => html`<li style="display:flex;align-items:center;gap:0.75rem;padding:0.5rem 0;font-size:0.875rem;"><svg width="20" height="20" fill="none" stroke="#22c55e" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>${f}</li>`)}
             </ul>
           </article>
         `)}
@@ -106,24 +106,24 @@ export const ComparisonMode: Story = {
                 <td style="padding:0.75rem 1rem;text-align:center;border-bottom:1px solid #f1f5f9;">
                   ${typeof row.basic === 'boolean'
                     ? row.basic
-                      ? html`<svg width="20" height="20" fill="none" stroke="#22c55e" viewBox="0 0 24 24" style="margin:0 auto;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>`
-                      : html`<svg width="20" height="20" fill="none" stroke="#d1d5db" viewBox="0 0 24 24" style="margin:0 auto;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>`
+                      ? html`<svg width="20" height="20" fill="none" stroke="#22c55e" viewBox="0 0 24 24" style="margin:0 auto;" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>`
+                      : html`<svg width="20" height="20" fill="none" stroke="#d1d5db" viewBox="0 0 24 24" style="margin:0 auto;" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>`
                     : html`<span style="font-weight:500;color:#374151;">${row.basic}</span>`
                   }
                 </td>
                 <td style="padding:0.75rem 1rem;text-align:center;background:#fafbff;border-bottom:1px solid #eff6ff;">
                   ${typeof row.pro === 'boolean'
                     ? row.pro
-                      ? html`<svg width="20" height="20" fill="none" stroke="#22c55e" viewBox="0 0 24 24" style="margin:0 auto;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>`
-                      : html`<svg width="20" height="20" fill="none" stroke="#d1d5db" viewBox="0 0 24 24" style="margin:0 auto;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>`
+                      ? html`<svg width="20" height="20" fill="none" stroke="#22c55e" viewBox="0 0 24 24" style="margin:0 auto;" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>`
+                      : html`<svg width="20" height="20" fill="none" stroke="#d1d5db" viewBox="0 0 24 24" style="margin:0 auto;" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>`
                     : html`<span style="font-weight:500;color:#374151;">${row.pro}</span>`
                   }
                 </td>
                 <td style="padding:0.75rem 1rem;text-align:center;border-bottom:1px solid #f1f5f9;">
                   ${typeof row.enterprise === 'boolean'
                     ? row.enterprise
-                      ? html`<svg width="20" height="20" fill="none" stroke="#22c55e" viewBox="0 0 24 24" style="margin:0 auto;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>`
-                      : html`<svg width="20" height="20" fill="none" stroke="#d1d5db" viewBox="0 0 24 24" style="margin:0 auto;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>`
+                      ? html`<svg width="20" height="20" fill="none" stroke="#22c55e" viewBox="0 0 24 24" style="margin:0 auto;" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>`
+                      : html`<svg width="20" height="20" fill="none" stroke="#d1d5db" viewBox="0 0 24 24" style="margin:0 auto;" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>`
                     : html`<span style="font-weight:500;color:#374151;">${row.enterprise}</span>`
                   }
                 </td>

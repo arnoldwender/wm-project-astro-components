@@ -53,7 +53,7 @@ const renderHero = (args: Record<string, unknown>) => html`
     ${args.scrollIndicator ? html`
       <div style="position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); z-index: 10; text-align: center; color: rgba(255,255,255,0.6);">
         <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; display: block; margin-bottom: 0.5rem;">Scroll</span>
-        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
       </div>
     ` : ''}
   </section>
@@ -83,7 +83,7 @@ export const Minimal: Story = {
         <div style="display: flex; align-items: center; justify-content: center; gap: 1rem;">
           <a href="#" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.875rem 2rem; background: #3b82f6; color: #fff; font-weight: 600; border-radius: 0.5rem; text-decoration: none;">
             Start Free
-            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
           </a>
           <a href="#" style="padding: 0.875rem 2rem; border: 2px solid #e2e8f0; color: #475569; font-weight: 600; border-radius: 0.5rem; text-decoration: none;">Learn More</a>
         </div>
@@ -110,11 +110,11 @@ export const Tool: Story = {
           <ol style="display: flex; align-items: center; gap: 0.5rem; list-style: none; padding: 0; margin: 0; font-size: 0.875rem; color: #9ca3af;">
             <li><a href="#" style="color: #9ca3af; text-decoration: none;">Home</a></li>
             <li style="display: flex; align-items: center; gap: 0.5rem;">
-              <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: #4b5563;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: #4b5563;" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
               <a href="#" style="color: #9ca3af; text-decoration: none;">Developer</a>
             </li>
             <li style="display: flex; align-items: center; gap: 0.5rem;">
-              <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: #4b5563;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: #4b5563;" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
               <span style="color: #d1d5db;">API Documentation</span>
             </li>
           </ol>
@@ -128,7 +128,7 @@ export const Tool: Story = {
           <div style="display: flex; gap: 1rem; margin-bottom: 2.5rem;">
             <a href="#" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.875rem 2rem; background: #2563eb; color: #fff; font-weight: 600; border-radius: 0.5rem; text-decoration: none;">
               Get API Key
-              <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
             </a>
             <a href="#" style="padding: 0.875rem 2rem; border: 2px solid #374151; color: #d1d5db; font-weight: 600; border-radius: 0.5rem; text-decoration: none;">View Examples</a>
           </div>
@@ -152,7 +152,7 @@ export const Tool: Story = {
         <!-- Scroll indicator -->
         <div style="position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); text-align: center; color: #4b5563;">
           <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; display: block; margin-bottom: 0.5rem;">Scroll</span>
-          <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+          <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
         </div>
       </div>
     </section>

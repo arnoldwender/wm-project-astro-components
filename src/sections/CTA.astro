@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * Premium CTA (Call-to-Action) Section Component - WenderMedia Astro Components
  *
@@ -216,7 +217,7 @@ const buttonSecondaryClasses = textColor === 'light'
               class={`inline-flex items-center gap-2 px-8 py-4 rounded-lg font-semibold text-lg transition-all transform hover:scale-105 shadow-lg ${buttonPrimaryClasses}`}
             >
               {ctaText}
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
               </svg>
             </a>
@@ -242,11 +243,9 @@ const buttonSecondaryClasses = textColor === 'light'
               {rating && (
                 <div class="flex items-center gap-1">
                   {[...Array(5)].map((_, i) => (
-                    <svg
-                      class:list={['w-4 h-4', i < Math.floor(rating) ? 'text-yellow-400' : `${subtitleClasses}`]}
+                    <svg class:list={['w-4 h-4', i < Math.floor(rating) ? 'text-yellow-400' : `${subtitleClasses}`]}
                       fill="currentColor"
-                      viewBox="0 0 20 20"
-                    >
+                      viewBox="0 0 20 20" aria-hidden="true">
                       <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                     </svg>
                   ))}
@@ -319,7 +318,7 @@ const buttonSecondaryClasses = textColor === 'light'
                 class={`inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg font-semibold transition-all transform hover:scale-105 shadow-lg ${buttonPrimaryClasses}`}
               >
                 {ctaText}
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                 </svg>
               </a>
@@ -372,7 +371,7 @@ const buttonSecondaryClasses = textColor === 'light'
             class={`inline-flex items-center gap-2 px-6 py-2 rounded-lg font-semibold transition-all ${buttonPrimaryClasses}`}
           >
             {ctaText}
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
             </svg>
           </a>
@@ -392,7 +391,7 @@ const buttonSecondaryClasses = textColor === 'light'
         class={`inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold shadow-2xl transition-all transform hover:scale-105 ${bgColor} ${textClasses}`}
       >
         {ctaText}
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
         </svg>
       </a>
@@ -406,7 +405,7 @@ const buttonSecondaryClasses = textColor === 'light'
         <div class={`relative rounded-3xl overflow-hidden ${bgColor} p-8 md:p-12 lg:p-16`}>
           {/* Background Pattern */}
           <div class="absolute inset-0 opacity-10">
-            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <defs>
                 <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
                   <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1" />
@@ -439,7 +438,7 @@ const buttonSecondaryClasses = textColor === 'light'
                 class={`inline-flex items-center gap-2 px-8 py-4 rounded-lg font-semibold text-lg transition-all transform hover:scale-105 shadow-lg ${buttonPrimaryClasses}`}
               >
                 {ctaText}
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                 </svg>
               </a>
@@ -493,7 +492,6 @@ function initCTA() {
   });
 
   // Floating CTA scroll behavior
-  const floatingCTAs = document.querySelectorAll('[data-floating-cta]');
   const ctaSections = document.querySelectorAll('[data-cta-section]');
 
   ctaSections.forEach(section => {

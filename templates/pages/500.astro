@@ -1,5 +1,6 @@
 ---
 /**
+ * @copyright 2007-2026 Arnold Wender · Wender Media. License: MIT
  * 500 Page Template - WenderMedia Astro Components
  *
  * Server error page with helpful messaging and retry options.
@@ -155,7 +156,7 @@ const {
       <p class="message">{message}</p>
 
       <div class="actions">
-        <button class="btn btn-primary" onclick="location.reload()">
+        <button type="button" class="btn btn-primary" data-reload-page>
           Erneut versuchen
         </button>
         <a href={homeLink} class="btn btn-secondary">
@@ -170,5 +171,10 @@ const {
         </p>
       )}
     </main>
+    <script>
+      document.querySelector('[data-reload-page]')?.addEventListener('click', () => {
+        window.location.reload();
+      });
+    </script>
   </body>
 </html>

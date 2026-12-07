@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * AddToCartButton Component - WenderMedia Astro Components
  *
@@ -112,13 +113,13 @@ const {
   >
     <span class="add-to-cart__text" data-btn-text>{text}</span>
     <span class="add-to-cart__added" data-btn-added>{addedText}</span>
-    <svg class="add-to-cart__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <svg class="add-to-cart__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
       <path d="M6 6h15l-1.5 9h-12z"/>
       <circle cx="9" cy="20" r="1"/>
       <circle cx="18" cy="20" r="1"/>
       <path d="M6 6L5 3H2"/>
     </svg>
-    <svg class="add-to-cart__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <svg class="add-to-cart__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
       <polyline points="20 6 9 17 4 12"/>
     </svg>
     <span class="add-to-cart__spinner"></span>

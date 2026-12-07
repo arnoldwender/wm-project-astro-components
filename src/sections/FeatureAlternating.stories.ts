@@ -40,9 +40,9 @@ const renderFeatureAlt = (args: Record<string, unknown>) => html`
           <h3 style="font-size: 1.5rem; font-weight: 700; color: #1e293b; margin: 0 0 1rem;">${args.title}</h3>
           <p style="color: #64748b; line-height: 1.6; margin: 0 0 1.5rem;">${args.description}</p>
           <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem;">
-            <li style="display: flex; align-items: center; gap: 0.75rem; color: #475569;"><svg width="20" height="20" fill="#3b82f6" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Real-time data updates</li>
-            <li style="display: flex; align-items: center; gap: 0.75rem; color: #475569;"><svg width="20" height="20" fill="#3b82f6" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Export reports as PDF</li>
-            <li style="display: flex; align-items: center; gap: 0.75rem; color: #475569;"><svg width="20" height="20" fill="#3b82f6" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Custom date range filters</li>
+            <li style="display: flex; align-items: center; gap: 0.75rem; color: #475569;"><svg width="20" height="20" fill="#3b82f6" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Real-time data updates</li>
+            <li style="display: flex; align-items: center; gap: 0.75rem; color: #475569;"><svg width="20" height="20" fill="#3b82f6" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Export reports as PDF</li>
+            <li style="display: flex; align-items: center; gap: 0.75rem; color: #475569;"><svg width="20" height="20" fill="#3b82f6" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Custom date range filters</li>
           </ul>
         </div>
         <div style="aspect-ratio: 4/3; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 1rem;"></div>
@@ -53,8 +53,8 @@ const renderFeatureAlt = (args: Record<string, unknown>) => html`
           <h3 style="font-size: 1.5rem; font-weight: 700; color: #1e293b; margin: 0 0 1rem;">${args.title}</h3>
           <p style="color: #64748b; line-height: 1.6; margin: 0 0 1.5rem;">${args.description}</p>
           <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem;">
-            <li style="display: flex; align-items: center; gap: 0.75rem; color: #475569;"><svg width="20" height="20" fill="#3b82f6" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Real-time data updates</li>
-            <li style="display: flex; align-items: center; gap: 0.75rem; color: #475569;"><svg width="20" height="20" fill="#3b82f6" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Export reports as PDF</li>
+            <li style="display: flex; align-items: center; gap: 0.75rem; color: #475569;"><svg width="20" height="20" fill="#3b82f6" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Real-time data updates</li>
+            <li style="display: flex; align-items: center; gap: 0.75rem; color: #475569;"><svg width="20" height="20" fill="#3b82f6" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Export reports as PDF</li>
           </ul>
         </div>
       `}

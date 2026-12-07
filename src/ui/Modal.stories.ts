@@ -112,7 +112,7 @@ const renderModal = (args: Record<string, unknown>) => {
         <div class="modal-dialog-demo ${isSheet ? 'sheet' : size}" role="dialog" aria-modal="true">
           ${args.showCloseButton ? html`
             <button class="modal-close-demo" aria-label="Close dialog">
-              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>

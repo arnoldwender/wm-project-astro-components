@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * PaginationSection Component - WenderMedia Astro Components
  *
@@ -147,12 +148,13 @@ const hasNext = currentPage < totalPages;
       {showFirst && totalPages > 5 && (
         <li class="pagination-item pagination-item--first">
           <a
-            href={getPageUrl(1)}
+            href={hasPrev ? getPageUrl(1) : undefined}
             class:list={['pagination-link', !hasPrev && 'disabled']}
+            role={!hasPrev ? 'link' : undefined}
             aria-disabled={!hasPrev}
             aria-label="Go to first page"
           >
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
             </svg>
           </a>
@@ -165,10 +167,11 @@ const hasNext = currentPage < totalPages;
           <a
             href={hasPrev ? getPageUrl(currentPage - 1) : undefined}
             class:list={['pagination-link', !hasPrev && 'disabled']}
+            role={!hasPrev ? 'link' : undefined}
             aria-disabled={!hasPrev}
             aria-label="Go to previous page"
           >
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
             </svg>
             <span class="pagination-label">{prevLabel}</span>
@@ -204,11 +207,12 @@ const hasNext = currentPage < totalPages;
           <a
             href={hasNext ? getPageUrl(currentPage + 1) : undefined}
             class:list={['pagination-link', !hasNext && 'disabled']}
+            role={!hasNext ? 'link' : undefined}
             aria-disabled={!hasNext}
             aria-label="Go to next page"
           >
             <span class="pagination-label">{nextLabel}</span>
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
             </svg>
           </a>
@@ -219,12 +223,13 @@ const hasNext = currentPage < totalPages;
       {showLast && totalPages > 5 && (
         <li class="pagination-item pagination-item--last">
           <a
-            href={getPageUrl(totalPages)}
+            href={hasNext ? getPageUrl(totalPages) : undefined}
             class:list={['pagination-link', !hasNext && 'disabled']}
+            role={!hasNext ? 'link' : undefined}
             aria-disabled={!hasNext}
             aria-label="Go to last page"
           >
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
             </svg>
           </a>
@@ -241,7 +246,7 @@ const hasNext = currentPage < totalPages;
         class:list={['pagination-btn', !hasPrev && 'disabled']}
         aria-disabled={!hasPrev}
       >
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
         </svg>
         {prevLabel}
@@ -257,7 +262,7 @@ const hasNext = currentPage < totalPages;
         aria-disabled={!hasNext}
       >
         {nextLabel}
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
         </svg>
       </a>
@@ -273,7 +278,7 @@ const hasNext = currentPage < totalPages;
         aria-disabled={!hasPrev}
         aria-label="Previous page"
       >
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="24" height="24">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
         </svg>
       </a>
@@ -288,7 +293,7 @@ const hasNext = currentPage < totalPages;
         aria-disabled={!hasNext}
         aria-label="Next page"
       >
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="24" height="24">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
         </svg>
       </a>
@@ -305,7 +310,7 @@ const hasNext = currentPage < totalPages;
         aria-label="Previous"
         data-page={currentPage - 1}
       >
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
         </svg>
       </button>
@@ -329,7 +334,7 @@ const hasNext = currentPage < totalPages;
         aria-label="Next"
         data-page={currentPage + 1}
       >
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
         </svg>
       </button>
