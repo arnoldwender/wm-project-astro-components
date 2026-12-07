@@ -687,6 +687,7 @@ const hasMultipleTracks = tracks.length > 1;
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   interface Track {
     src: string;
     title: string;
@@ -904,11 +905,5 @@ const hasMultipleTracks = tracks.length > 1;
   }
 
   // Initialize
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initAudioPlayers);
-  } else {
-    initAudioPlayers();
-  }
-
-  document.addEventListener('astro:page-load', initAudioPlayers);
+  onPageReady(initAudioPlayers);
 </script>

@@ -349,6 +349,7 @@ const formatDate = (date: Date) => {
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initDocs() {
     const layout = document.querySelector('[data-docs-layout]');
     if (!layout) return;
@@ -399,11 +400,5 @@ const formatDate = (date: Date) => {
     overlay?.addEventListener('click', closeMobileSidebar);
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initDocs);
-  } else {
-    initDocs();
-  }
-
-  document.addEventListener('astro:page-load', initDocs);
+  onPageReady(initDocs);
 </script>

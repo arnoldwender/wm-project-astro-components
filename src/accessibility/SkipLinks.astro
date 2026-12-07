@@ -87,6 +87,7 @@ if (footerId && !links.some(l => l.href === `#${footerId}`)) {
 </nav>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
 function initSkipLinks() {
   const skipLinks = document.querySelectorAll('[data-skip-link]');
 
@@ -115,14 +116,7 @@ function initSkipLinks() {
 }
 
 // Initialize
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initSkipLinks);
-} else {
-  initSkipLinks();
-}
-
-// View Transitions support
-document.addEventListener('astro:page-load', initSkipLinks);
+onPageReady(initSkipLinks);
 </script>
 
 <style>

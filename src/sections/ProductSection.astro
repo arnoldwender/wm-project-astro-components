@@ -1278,6 +1278,7 @@ function getDiscount(original: number, current: number): number {
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initProductSections() {
     // Quantity controls
     const quantityControls = document.querySelectorAll('.quantity-controls');
@@ -1353,11 +1354,5 @@ function getDiscount(original: number, current: number): number {
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initProductSections);
-  } else {
-    initProductSections();
-  }
-
-  document.addEventListener('astro:page-load', initProductSections);
+  onPageReady(initProductSections);
 </script>

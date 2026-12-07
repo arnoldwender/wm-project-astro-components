@@ -209,6 +209,7 @@ const positionClasses = {
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   interface ToastOptions {
     type?: 'success' | 'error' | 'warning' | 'info';
     title?: string;
@@ -418,11 +419,5 @@ const positionClasses = {
     (window as any).toast = toastAPI;
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initToastSystem);
-  } else {
-    initToastSystem();
-  }
-
-  document.addEventListener('astro:page-load', initToastSystem);
+  onPageReady(initToastSystem);
 </script>

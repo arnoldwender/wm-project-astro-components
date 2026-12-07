@@ -657,6 +657,7 @@ const formId = `contact-${Math.random().toString(36).substring(2, 9)}`;
 </section>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
 function initContactForm() {
   const sections = document.querySelectorAll('[data-contact-section]');
 
@@ -732,14 +733,7 @@ function initContactForm() {
 }
 
 // Initialize
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initContactForm);
-} else {
-  initContactForm();
-}
-
-// View Transitions support
-document.addEventListener('astro:page-load', initContactForm);
+onPageReady(initContactForm);
 </script>
 
 <style>

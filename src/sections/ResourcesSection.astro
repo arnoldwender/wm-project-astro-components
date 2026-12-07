@@ -210,6 +210,7 @@ const columnClasses = {
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initResourcesFilters() {
     const filterContainers = document.querySelectorAll('[data-resources-filters]');
 
@@ -247,11 +248,5 @@ const columnClasses = {
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initResourcesFilters);
-  } else {
-    initResourcesFilters();
-  }
-
-  document.addEventListener('astro:page-load', initResourcesFilters);
+  onPageReady(initResourcesFilters);
 </script>

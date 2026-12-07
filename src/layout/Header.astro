@@ -235,6 +235,7 @@ const currentPath = Astro.url.pathname;
 </header>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initHeader() {
     const header = document.getElementById('site-header');
     const mobileMenuButton = document.getElementById('mobile-menu-button');
@@ -311,11 +312,5 @@ const currentPath = Astro.url.pathname;
     handleScroll();
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initHeader);
-  } else {
-    initHeader();
-  }
-
-  document.addEventListener('astro:page-load', initHeader);
+  onPageReady(initHeader);
 </script>

@@ -91,6 +91,7 @@ const {
 </div>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initBeforeAfter() {
     const containers = document.querySelectorAll('[data-before-after]');
 
@@ -175,13 +176,7 @@ const {
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initBeforeAfter);
-  } else {
-    initBeforeAfter();
-  }
-
-  document.addEventListener('astro:page-load', initBeforeAfter);
+  onPageReady(initBeforeAfter);
 </script>
 
 <style>

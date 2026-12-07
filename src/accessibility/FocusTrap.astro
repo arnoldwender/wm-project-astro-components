@@ -50,6 +50,7 @@ const {
 </div>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
 function initFocusTraps() {
   const traps = document.querySelectorAll('[data-focus-trap]');
 
@@ -167,12 +168,5 @@ function initFocusTraps() {
 }
 
 // Initialize
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initFocusTraps);
-} else {
-  initFocusTraps();
-}
-
-// View Transitions support
-document.addEventListener('astro:page-load', initFocusTraps);
+onPageReady(initFocusTraps);
 </script>

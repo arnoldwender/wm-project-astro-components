@@ -617,6 +617,7 @@ const {
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initNavbar() {
     const navbars = document.querySelectorAll('[data-navbar]');
 
@@ -666,11 +667,5 @@ const {
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initNavbar);
-  } else {
-    initNavbar();
-  }
-
-  document.addEventListener('astro:page-load', initNavbar);
+  onPageReady(initNavbar);
 </script>

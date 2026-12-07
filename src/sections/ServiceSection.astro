@@ -1059,6 +1059,7 @@ const servicesByCategory = categories.length > 0
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initServiceSections() {
     // Tabs
     const tabContainers = document.querySelectorAll('[data-service-tabs]');
@@ -1110,11 +1111,5 @@ const servicesByCategory = categories.length > 0
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initServiceSections);
-  } else {
-    initServiceSections();
-  }
-
-  document.addEventListener('astro:page-load', initServiceSections);
+  onPageReady(initServiceSections);
 </script>

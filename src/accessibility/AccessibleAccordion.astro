@@ -129,6 +129,7 @@ const {
 </div>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   /**
    * WAI-ARIA APG Accordion keyboard contract.
    * Supports: click toggle, Arrow keys (up/down), Home, End.
@@ -204,14 +205,7 @@ const {
   }
 
   // Init on DOM ready
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initAccordions);
-  } else {
-    initAccordions();
-  }
-
-  // Astro View Transitions support
-  document.addEventListener('astro:page-load', initAccordions);
+  onPageReady(initAccordions);
 </script>
 
 <style>

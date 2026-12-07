@@ -637,6 +637,7 @@ const {
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   interface CartItem {
     id: string;
     name: string;
@@ -895,11 +896,5 @@ const {
   }
 
   // Initialize
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initCart);
-  } else {
-    initCart();
-  }
-
-  document.addEventListener('astro:page-load', initCart);
+  onPageReady(initCart);
 </script>

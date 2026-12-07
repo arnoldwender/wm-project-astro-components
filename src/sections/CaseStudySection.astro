@@ -1048,6 +1048,7 @@ const {
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initCaseStudySections() {
     // Carousel
     const carousels = document.querySelectorAll('[data-case-carousel]');
@@ -1077,11 +1078,5 @@ const {
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initCaseStudySections);
-  } else {
-    initCaseStudySections();
-  }
-
-  document.addEventListener('astro:page-load', initCaseStudySections);
+  onPageReady(initCaseStudySections);
 </script>

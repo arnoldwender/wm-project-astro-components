@@ -249,6 +249,7 @@ const activeTab = defaultTab || tabs[0]?.id;
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initTabs() {
     const containers = document.querySelectorAll('[data-tabs-container]');
 
@@ -350,11 +351,5 @@ const activeTab = defaultTab || tabs[0]?.id;
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initTabs);
-  } else {
-    initTabs();
-  }
-
-  document.addEventListener('astro:page-load', initTabs);
+  onPageReady(initTabs);
 </script>

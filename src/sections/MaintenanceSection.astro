@@ -871,6 +871,7 @@ const countdownId = `maintenance-countdown-${Math.random().toString(36).slice(2,
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initMaintenanceCountdowns() {
     const sections = document.querySelectorAll('[data-end-time]');
 
@@ -913,11 +914,5 @@ const countdownId = `maintenance-countdown-${Math.random().toString(36).slice(2,
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initMaintenanceCountdowns);
-  } else {
-    initMaintenanceCountdowns();
-  }
-
-  document.addEventListener('astro:page-load', initMaintenanceCountdowns);
+  onPageReady(initMaintenanceCountdowns);
 </script>

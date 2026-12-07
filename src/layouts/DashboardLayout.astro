@@ -278,6 +278,7 @@ const headerHeightClasses = {
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initDashboard() {
     const layout = document.querySelector('[data-dashboard-layout]');
     if (!layout) return;
@@ -329,11 +330,5 @@ const headerHeightClasses = {
     }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initDashboard);
-  } else {
-    initDashboard();
-  }
-
-  document.addEventListener('astro:page-load', initDashboard);
+  onPageReady(initDashboard);
 </script>

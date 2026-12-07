@@ -181,7 +181,10 @@ const sizeClasses = {
 </style>
 
 <script>
+  import { markInitialized, onPageReady } from '../lib/lifecycle';
+
   function initAccordion(accordion: HTMLElement) {
+    if (!markInitialized(accordion)) return;
     const type = accordion.dataset.type || 'single';
     const collapsible = accordion.dataset.collapsible !== 'false';
 
@@ -323,11 +326,5 @@ const sizeClasses = {
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initAllAccordions);
-  } else {
-    initAllAccordions();
-  }
-
-  document.addEventListener('astro:page-load', initAllAccordions);
+  onPageReady(initAllAccordions);
 </script>

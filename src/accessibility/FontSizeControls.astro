@@ -188,6 +188,7 @@ const announceId = `${instanceId}-announce`;
 </div>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initFontSizeControls(): void {
     const widgets = document.querySelectorAll<HTMLElement>('[data-font-size-controls]');
 
@@ -316,12 +317,7 @@ const announceId = `${instanceId}-announce`;
   }
 
   /* Run on DOMContentLoaded and Astro View Transition page loads */
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initFontSizeControls);
-  } else {
-    initFontSizeControls();
-  }
-  document.addEventListener('astro:page-load', initFontSizeControls);
+  onPageReady(initFontSizeControls);
 </script>
 
 <style>

@@ -360,6 +360,7 @@ const bannerId = `banner-${Math.random().toString(36).slice(2, 9)}`;
 )}
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initBanners() {
     // Dismissible banners
     const dismissBtns = document.querySelectorAll('[data-banner-dismiss]');
@@ -453,11 +454,5 @@ const bannerId = `banner-${Math.random().toString(36).slice(2, 9)}`;
     }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initBanners);
-  } else {
-    initBanners();
-  }
-
-  document.addEventListener('astro:page-load', initBanners);
+  onPageReady(initBanners);
 </script>

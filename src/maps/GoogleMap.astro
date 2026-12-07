@@ -356,6 +356,7 @@ const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat}
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initGoogleMaps() {
     const containers = document.querySelectorAll('.google-map-container');
 
@@ -408,12 +409,5 @@ const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat}
   }
 
   // Initialize on page load
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initGoogleMaps);
-  } else {
-    initGoogleMaps();
-  }
-
-  // Re-initialize after Astro page transitions
-  document.addEventListener('astro:page-load', initGoogleMaps);
+  onPageReady(initGoogleMaps);
 </script>

@@ -173,6 +173,7 @@ const styles = variantClasses[variant];
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initAlerts() {
     document.querySelectorAll('[data-alert-dismiss]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -188,11 +189,5 @@ const styles = variantClasses[variant];
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initAlerts);
-  } else {
-    initAlerts();
-  }
-
-  document.addEventListener('astro:page-load', initAlerts);
+  onPageReady(initAlerts);
 </script>

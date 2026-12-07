@@ -73,6 +73,7 @@ const {
 </div>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initFontResizer() {
     const widgets = document.querySelectorAll('[data-font-resizer]');
 
@@ -183,13 +184,7 @@ const {
     document.addEventListener('keydown', handleKeyboard);
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initFontResizer);
-  } else {
-    initFontResizer();
-  }
-
-  document.addEventListener('astro:page-load', initFontResizer);
+  onPageReady(initFontResizer);
 </script>
 
 <style>

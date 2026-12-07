@@ -325,6 +325,7 @@ const breakpoints = {
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initSidebarLayout() {
     const layouts = document.querySelectorAll('[data-sidebar-layout]');
 
@@ -345,11 +346,5 @@ const breakpoints = {
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initSidebarLayout);
-  } else {
-    initSidebarLayout();
-  }
-
-  document.addEventListener('astro:page-load', initSidebarLayout);
+  onPageReady(initSidebarLayout);
 </script>

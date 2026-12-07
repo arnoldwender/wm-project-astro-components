@@ -59,9 +59,16 @@ export interface Props {
   markerTitle?: string;
   markerPopup?: string;
 
-  // Optional: Tile provider
+  // Optional: Tile provider ('stamen' kept for prop compatibility and falls back to 'osm' since Stamen tiles were retired)
   tileProvider?: 'osm' | 'carto' | 'stamen' | 'custom';
   customTileUrl?: string;
+
+  // Optional: Self-hosted Leaflet assets (defaults to Leaflet 1.9.4 with SRI only after user consent)
+  leafletCssUrl?: string;
+  leafletJsUrl?: string;
+
+  // Optional: Gate map tiles and Leaflet assets behind GDPR consent
+  requireConsent?: boolean;
 
   // Optional: Styling
   class?: string;
@@ -90,6 +97,9 @@ const {
   markerPopup,
   tileProvider = 'osm',
   customTileUrl,
+  leafletCssUrl,
+  leafletJsUrl,
+  requireConsent = true,
   class: className = '',
   title = 'OpenStreetMap',
   consentText = 'Diese Karte verwendet OpenStreetMap. Beim Laden werden Kartendaten von externen Servern geladen.',
@@ -103,21 +113,20 @@ const {
 // Generate unique ID
 const mapId = `osm-map-${Math.random().toString(36).slice(2, 9)}`;
 
-// Tile provider URLs
+// Tile provider URLs ('stamen' Fastly host was decommissioned -> fall back cleanly to 'osm')
+const effectiveProvider = tileProvider === 'stamen' ? 'osm' : tileProvider;
 const tileProviders = {
   osm: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
   carto: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-  stamen: 'https://stamen-tiles.a.ssl.fastly.net/toner-lite/{z}/{x}/{y}.png',
   custom: customTileUrl || '',
 };
 
-const tileUrl = tileProviders[tileProvider];
+const tileUrl = tileProviders[effectiveProvider];
 
 // Attribution text based on provider
 const attributions = {
   osm: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   carto: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-  stamen: '&copy; <a href="http://stamen.com">Stamen Design</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   custom: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
 };
 
@@ -134,10 +143,13 @@ const osmUrl = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=${zoo
   data-lng={lng}
   data-zoom={zoom}
   data-tile-url={tileUrl}
-  data-attribution={attributions[tileProvider]}
+  data-attribution={attributions[effectiveProvider]}
   data-marker-title={markerTitle}
   data-marker-popup={markerPopup}
   data-show-attribution={showAttribution}
+  data-require-consent={requireConsent}
+  data-leaflet-css={leafletCssUrl}
+  data-leaflet-js={leafletJsUrl}
 >
   <!-- Consent Placeholder -->
   <div class="map-placeholder" id={`${mapId}-placeholder`}>
@@ -369,12 +381,21 @@ const osmUrl = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=${zoo
 </style>
 
 <script>
-  // Leaflet CSS loading state
+  import { hasMapConsent, onConsentChange } from '../lib/consent';
+  import { markInitialized, onPageReady } from '../lib/lifecycle';
+
+  const DEFAULT_LEAFLET_CSS = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+  const DEFAULT_LEAFLET_CSS_SRI = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';
+  const DEFAULT_LEAFLET_JS = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+  const DEFAULT_LEAFLET_JS_SRI = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';
+
+  // Leaflet CSS/JS loading state
   let leafletLoaded = false;
   let leafletLoading = false;
   const loadCallbacks: (() => void)[] = [];
+  const mapLoaders = new WeakMap<Element, () => Promise<void>>();
 
-  async function loadLeaflet(): Promise<void> {
+  async function loadLeaflet(customCss?: string, customJs?: string): Promise<void> {
     if (leafletLoaded) return;
 
     if (leafletLoading) {
@@ -385,20 +406,27 @@ const osmUrl = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=${zoo
 
     leafletLoading = true;
 
+    const cssHref = customCss || DEFAULT_LEAFLET_CSS;
+    const jsSrc = customJs || DEFAULT_LEAFLET_JS;
+
     // Load Leaflet CSS
     const cssLink = document.createElement('link');
     cssLink.rel = 'stylesheet';
-    cssLink.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
-    cssLink.integrity = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';
-    cssLink.crossOrigin = '';
+    cssLink.href = cssHref;
+    if (!customCss) {
+      cssLink.integrity = DEFAULT_LEAFLET_CSS_SRI;
+      cssLink.crossOrigin = 'anonymous';
+    }
     document.head.appendChild(cssLink);
 
     // Load Leaflet JS
     await new Promise<void>((resolve, reject) => {
       const script = document.createElement('script');
-      script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-      script.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';
-      script.crossOrigin = '';
+      script.src = jsSrc;
+      if (!customJs) {
+        script.integrity = DEFAULT_LEAFLET_JS_SRI;
+        script.crossOrigin = 'anonymous';
+      }
       script.onload = () => resolve();
       script.onerror = reject;
       document.head.appendChild(script);
@@ -412,33 +440,21 @@ const osmUrl = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=${zoo
     const containers = document.querySelectorAll('.osm-container');
 
     containers.forEach((container) => {
+      if (!markInitialized(container)) return;
+
       const mapId = container.getAttribute('data-map-id');
       const consentKey = container.getAttribute('data-consent-key') || 'osm-consent';
+      const requireConsent = container.getAttribute('data-require-consent') !== 'false';
+      const customCss = container.getAttribute('data-leaflet-css') || undefined;
+      const customJs = container.getAttribute('data-leaflet-js') || undefined;
       const placeholder = document.getElementById(`${mapId}-placeholder`);
       const mapWrapper = document.getElementById(`${mapId}-map`);
       const consentButton = container.querySelector('[data-action="load-osm"]');
       const rememberCheckbox = container.querySelector('[data-action="remember"]') as HTMLInputElement;
 
-      // Check for existing consent
-      const hasConsent = localStorage.getItem(consentKey) === 'true';
-      if (hasConsent) {
-        loadMap();
-      }
-
-      // Handle consent button click
-      consentButton?.addEventListener('click', async () => {
-        // Save consent if checkbox is checked
-        if (rememberCheckbox?.checked) {
-          localStorage.setItem(consentKey, 'true');
-        }
-
-        await loadMap();
-      });
-
       async function loadMap() {
         if (!mapWrapper || !placeholder) return;
 
-        // Show loading state
         const button = consentButton as HTMLButtonElement;
         if (button) {
           button.textContent = 'Lädt...';
@@ -446,7 +462,7 @@ const osmUrl = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=${zoo
         }
 
         try {
-          await loadLeaflet();
+          await loadLeaflet(customCss, customJs);
 
           const lat = parseFloat(container.getAttribute('data-lat') || '0');
           const lng = parseFloat(container.getAttribute('data-lng') || '0');
@@ -457,28 +473,23 @@ const osmUrl = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=${zoo
           const markerPopup = container.getAttribute('data-marker-popup');
           const showAttribution = container.getAttribute('data-show-attribution') === 'true';
 
-          // Show map container
           placeholder.style.display = 'none';
           mapWrapper.style.display = 'block';
 
-          // Initialize map
           const L = (window as any).L;
           const map = L.map(mapWrapper).setView([lat, lng], zoom);
 
-          // Add tile layer
           L.tileLayer(tileUrl, {
             attribution: showAttribution ? attribution : '',
             maxZoom: 19,
           }).addTo(map);
 
-          // Add marker
           const marker = L.marker([lat, lng], { title: markerTitle }).addTo(map);
 
           if (markerPopup) {
             marker.bindPopup(markerPopup).openPopup();
           }
 
-          // Fix map size issues
           setTimeout(() => map.invalidateSize(), 100);
         } catch (error) {
           console.error('Failed to load OpenStreetMap:', error);
@@ -487,16 +498,31 @@ const osmUrl = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=${zoo
           }
         }
       }
+
+      mapLoaders.set(container, loadMap);
+
+      // Check for existing consent (either map-specific or unified CookieManager consent)
+      const hasLegacyConsent = localStorage.getItem(consentKey) === 'true';
+      if (!requireConsent || hasLegacyConsent || hasMapConsent()) {
+        loadMap();
+      }
+
+      // Handle consent button click
+      consentButton?.addEventListener('click', async () => {
+        if (rememberCheckbox?.checked) {
+          localStorage.setItem(consentKey, 'true');
+        }
+        await loadMap();
+      });
     });
   }
 
-  // Initialize on page load
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initOpenStreetMaps);
-  } else {
-    initOpenStreetMaps();
-  }
+  onConsentChange((state) => {
+    if (!hasMapConsent(state ?? undefined)) return;
+    document.querySelectorAll('.osm-container').forEach((container) => {
+      mapLoaders.get(container)?.();
+    });
+  });
 
-  // Re-initialize after Astro page transitions
-  document.addEventListener('astro:page-load', initOpenStreetMaps);
+  onPageReady(initOpenStreetMaps);
 </script>

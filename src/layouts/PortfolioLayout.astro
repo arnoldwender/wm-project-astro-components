@@ -244,6 +244,7 @@ const masonryClasses = {
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initPortfolio() {
     const layouts = document.querySelectorAll('[data-portfolio-layout]');
 
@@ -345,11 +346,5 @@ const masonryClasses = {
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initPortfolio);
-  } else {
-    initPortfolio();
-  }
-
-  document.addEventListener('astro:page-load', initPortfolio);
+  onPageReady(initPortfolio);
 </script>

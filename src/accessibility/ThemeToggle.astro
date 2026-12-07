@@ -260,6 +260,7 @@ const iconSizeClass = iconSizes[size] || iconSizes.md;
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initThemeToggle() {
     const toggles = document.querySelectorAll('[data-theme-toggle]');
 
@@ -379,12 +380,5 @@ const iconSizeClass = iconSizes[size] || iconSizes.md;
   }
 
   /* Initialize */
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initThemeToggle);
-  } else {
-    initThemeToggle();
-  }
-
-  /* Support Astro View Transitions */
-  document.addEventListener('astro:page-load', initThemeToggle);
+  onPageReady(initThemeToggle);
 </script>

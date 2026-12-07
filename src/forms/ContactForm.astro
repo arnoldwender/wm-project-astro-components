@@ -155,6 +155,7 @@ const {
 </form>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initContactForm() {
     const forms = document.querySelectorAll('[data-contact-form]');
 
@@ -273,11 +274,5 @@ const {
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initContactForm);
-  } else {
-    initContactForm();
-  }
-
-  document.addEventListener('astro:page-load', initContactForm);
+  onPageReady(initContactForm);
 </script>

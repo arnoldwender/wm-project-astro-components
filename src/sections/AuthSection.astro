@@ -903,6 +903,7 @@ const displaySubtitle = subtitle || defaultSubtitles[variant];
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initAuthForms() {
     // Password toggle
     const passwordToggles = document.querySelectorAll('[data-password-toggle]');
@@ -976,11 +977,5 @@ const displaySubtitle = subtitle || defaultSubtitles[variant];
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initAuthForms);
-  } else {
-    initAuthForms();
-  }
-
-  document.addEventListener('astro:page-load', initAuthForms);
+  onPageReady(initAuthForms);
 </script>

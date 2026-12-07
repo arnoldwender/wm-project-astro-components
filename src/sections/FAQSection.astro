@@ -226,6 +226,7 @@ const {
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initFAQSection() {
     // Single open accordion behavior
     const containers = document.querySelectorAll('[data-faq-container="single"]');
@@ -277,11 +278,5 @@ const {
     }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initFAQSection);
-  } else {
-    initFAQSection();
-  }
-
-  document.addEventListener('astro:page-load', initFAQSection);
+  onPageReady(initFAQSection);
 </script>

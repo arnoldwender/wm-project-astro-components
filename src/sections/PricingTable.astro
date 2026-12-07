@@ -495,6 +495,7 @@ const savingsText = savingsLabel.replace('{percent}', maxSavings.toString());
 </div>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
 function initPricingTable() {
   const section = document.querySelector('[data-pricing-section]');
   if (!section) return;
@@ -627,14 +628,7 @@ function initPricingTable() {
 }
 
 // Initialize
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initPricingTable);
-} else {
-  initPricingTable();
-}
-
-// View Transitions support
-document.addEventListener('astro:page-load', initPricingTable);
+onPageReady(initPricingTable);
 </script>
 
 <style>

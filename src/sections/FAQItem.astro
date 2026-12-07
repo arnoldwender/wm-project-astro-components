@@ -126,6 +126,7 @@ const uniqueId = `faq-${Math.random().toString(36).slice(2, 9)}`;
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initFAQItems() {
     const items = document.querySelectorAll('[data-faq-item]');
 
@@ -151,11 +152,5 @@ const uniqueId = `faq-${Math.random().toString(36).slice(2, 9)}`;
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initFAQItems);
-  } else {
-    initFAQItems();
-  }
-
-  document.addEventListener('astro:page-load', initFAQItems);
+  onPageReady(initFAQItems);
 </script>

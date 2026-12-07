@@ -435,6 +435,7 @@ const currentPath = Astro.url.pathname;
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initMobileNav() {
     const trigger = document.getElementById('mobile-nav-trigger');
     const nav = document.getElementById('mobile-nav');
@@ -490,11 +491,5 @@ const currentPath = Astro.url.pathname;
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initMobileNav);
-  } else {
-    initMobileNav();
-  }
-
-  document.addEventListener('astro:page-load', initMobileNav);
+  onPageReady(initMobileNav);
 </script>

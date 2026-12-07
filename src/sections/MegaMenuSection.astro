@@ -736,6 +736,7 @@ const menuId = `mega-menu-${Math.random().toString(36).slice(2, 9)}`;
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   function initMegaMenus() {
     const menus = document.querySelectorAll('[data-mega-menu]');
 
@@ -816,11 +817,5 @@ const menuId = `mega-menu-${Math.random().toString(36).slice(2, 9)}`;
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initMegaMenus);
-  } else {
-    initMegaMenus();
-  }
-
-  document.addEventListener('astro:page-load', initMegaMenus);
+  onPageReady(initMegaMenus);
 </script>

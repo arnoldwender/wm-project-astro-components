@@ -463,6 +463,7 @@ const isCount = mode === 'count';
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
   interface WishlistItem {
     id: string;
     name: string;
@@ -666,11 +667,5 @@ const isCount = mode === 'count';
   }
 
   // Initialize
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initWishlist);
-  } else {
-    initWishlist();
-  }
-
-  document.addEventListener('astro:page-load', initWishlist);
+  onPageReady(initWishlist);
 </script>

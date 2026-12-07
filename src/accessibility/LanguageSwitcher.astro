@@ -261,6 +261,7 @@ function getLanguageUrl(lang: Language): string {
 </div>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
 function initLanguageSwitcher() {
   const switchers = document.querySelectorAll('[data-language-switcher]');
 
@@ -384,14 +385,7 @@ function initLanguageSwitcher() {
 }
 
 // Initialize
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initLanguageSwitcher);
-} else {
-  initLanguageSwitcher();
-}
-
-// View Transitions support
-document.addEventListener('astro:page-load', initLanguageSwitcher);
+onPageReady(initLanguageSwitcher);
 </script>
 
 <style>

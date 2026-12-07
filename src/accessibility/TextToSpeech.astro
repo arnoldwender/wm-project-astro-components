@@ -312,6 +312,7 @@ const mergedLabels = { ...defaultLabels, ...labels };
 </style>
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
 function initTextToSpeech() {
   if (!('speechSynthesis' in window)) {
     console.warn('Text-to-Speech is not supported in this browser');
@@ -535,12 +536,5 @@ function initTextToSpeech() {
 }
 
 // Initialize
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initTextToSpeech);
-} else {
-  initTextToSpeech();
-}
-
-// View Transitions support
-document.addEventListener('astro:page-load', initTextToSpeech);
+onPageReady(initTextToSpeech);
 </script>

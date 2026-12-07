@@ -391,6 +391,7 @@ const averageRating = testimonials.reduce((acc, t) => acc + (t.rating || 5), 0) 
 )}
 
 <script>
+  import { onPageReady } from '../lib/lifecycle';
 function initTestimonials() {
   const section = document.querySelector('[data-testimonials-section]');
   if (!section) return;
@@ -521,14 +522,7 @@ function initTestimonials() {
 }
 
 // Initialize
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initTestimonials);
-} else {
-  initTestimonials();
-}
-
-// View Transitions support
-document.addEventListener('astro:page-load', initTestimonials);
+onPageReady(initTestimonials);
 </script>
 
 <style>
