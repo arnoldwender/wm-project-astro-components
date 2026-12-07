@@ -6,7 +6,7 @@
  * @copyright 2007-2026 Arnold Wender · Wender Media
  * @license MIT
  * @see https://github.com/arnoldwender/wm-project-astro-components
- * @version 4.2.0
+ * @version 4.3.0
  */
 
 // ============================================================================
