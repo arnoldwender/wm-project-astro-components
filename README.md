@@ -500,4 +500,4 @@ Or simply mention "Components by [Wender Media](https://www.wendermedia.com)" in
 
 ## Disclaimer
 
-If you are a racist, fascist, or extremist of any kind or have another kind of mental disability that makes you discriminate against other human beings &mdash; please don't use my software.
+If you are a racist, fascist, or extremist of any kind, or otherwise discriminate against other human beings &mdash; please don't use my software.
