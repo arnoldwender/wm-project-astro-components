@@ -1,7 +1,7 @@
 # Contributor Recognition & Provenance Report
 
 **Project:** @wendermedia/astro-components
-**Current version:** 4.2.0 (2026-11-19)
+**Current version:** 4.3.0 (2026-12-07)
 **Author and steward:** Arnold Wender (Wender Media)
 **License (4.2.0+):** MIT License (`MIT`)
 
