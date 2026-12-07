@@ -22,7 +22,8 @@
  * @copyright 2007-2026 Arnold Wender · Wender Media. License: MIT
  */
 
-import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -157,6 +158,38 @@ export function injectLanding(html, { components, categories }) {
   return page;
 }
 
+export function extractInlineScriptHashes(html) {
+  const hashes = [];
+  for (const [, attrs = '', body = ''] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    if (/\bsrc\s*=/i.test(attrs) || /application\/ld\+json/i.test(attrs)) continue;
+    hashes.push(`'sha256-${createHash('sha256').update(body, 'utf8').digest('base64')}'`);
+  }
+  return hashes;
+}
+
+export function verifyCspHashes(outDir, netlifyTomlPath) {
+  if (!existsSync(netlifyTomlPath)) return [];
+  const toml = readFileSync(netlifyTomlPath, 'utf8');
+  const htmlFiles = ['index.html', 'iframe.html'].filter((f) => existsSync(join(outDir, f)));
+  const computed = [];
+  const missing = [];
+  for (const file of htmlFiles) {
+    const html = readFileSync(join(outDir, file), 'utf8');
+    for (const hash of extractInlineScriptHashes(html)) {
+      computed.push({ file, hash });
+      if (!toml.includes(hash)) {
+        missing.push(`${file}: ${hash}`);
+      }
+    }
+  }
+  if (missing.length > 0) {
+    throw new Error(
+      `netlify.toml Content-Security-Policy is missing inline script hash(es):\n  ${missing.join('\n  ')}`
+    );
+  }
+  return computed;
+}
+
 function main() {
   const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
   const outDir = resolve(root, process.argv[2] ?? 'storybook-static');
@@ -164,7 +197,8 @@ function main() {
   try {
     const page = injectLanding(readFileSync(indexPath, 'utf8'), countComponents(join(root, 'src')));
     writeFileSync(indexPath, page);
-    console.log(`[landing] ${indexPath}: ${visibleWords(page)} visible words, 1 <h1>, entity, link to the legal page`);
+    const verified = verifyCspHashes(outDir, join(root, 'netlify.toml'));
+    console.log(`[landing] ${indexPath}: ${visibleWords(page)} visible words, 1 <h1>, entity, link to the legal page (${verified.length} CSP script hashes verified)`);
   } catch (error) {
     console.error(`[landing] FAIL — ${error.message}`);
     process.exit(1);

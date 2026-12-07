@@ -50,7 +50,7 @@ const renderError = (args: Record<string, unknown>) => html`
 
       <div style="display: flex; align-items: center; justify-content: center; gap: 1rem;">
         <a href="#" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; background: #3b82f6; color: #fff; font-weight: 600; border-radius: 0.5rem; text-decoration: none;">Back to Homepage</a>
-        <button style="padding: 0.75rem 1.5rem; background: #f1f5f9; color: #475569; font-weight: 600; border: none; border-radius: 0.5rem; cursor: pointer;" onclick="history.back()">Go Back</button>
+        <button type="button" style="padding: 0.75rem 1.5rem; background: #f1f5f9; color: #475569; font-weight: 600; border: none; border-radius: 0.5rem; cursor: pointer;" @click=${() => window.history.back()}>Go Back</button>
       </div>
 
       <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #e2e8f0;">

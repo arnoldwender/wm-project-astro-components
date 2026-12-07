@@ -17,6 +17,7 @@
  */
 
 import { ClientRouter } from 'astro:transitions';
+import { serializeJsonLd } from '../../src/lib/jsonld';
 
 export interface Product {
   name: string;
@@ -150,8 +151,8 @@ const breadcrumbSchema = breadcrumbs.length > 0 ? {
     <ClientRouter />
 
     <!-- Structured Data -->
-    {productSchema && <script type="application/ld+json" set:html={JSON.stringify(productSchema)} />}
-    {breadcrumbSchema && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />}
+    {productSchema && <script type="application/ld+json" set:html={serializeJsonLd(productSchema)} />}
+    {breadcrumbSchema && <script type="application/ld+json" set:html={serializeJsonLd(breadcrumbSchema)} />}
 
     <script is:inline>
       (function() {

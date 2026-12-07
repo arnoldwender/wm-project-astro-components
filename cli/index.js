@@ -2,13 +2,46 @@
  * WenderMedia Astro Components CLI - Core Module
  */
 
-import fs from 'fs/promises';
-import path from 'path';
-import { fileURLToPath } from 'url';
-import { exec } from 'child_process';
-import { promisify } from 'util';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
 
-const execAsync = promisify(exec);
+const execFileAsync = promisify(execFile);
+const ALLOWED_PACKAGE_MANAGERS = new Set(['npm', 'yarn', 'pnpm']);
+
+/**
+ * Resolve and validate a safe relative project directory inside cwd.
+ * Rejects empty strings, '.', '..', absolute paths, null bytes, or traversal.
+ */
+export function resolveSafeProjectDir(projectName, cwd = process.cwd()) {
+  if (!projectName || typeof projectName !== 'string') {
+    throw new Error('Project name must be a non-empty string.');
+  }
+  const trimmed = projectName.trim();
+  if (!trimmed || trimmed === '.' || trimmed === '..' || trimmed.includes('\0')) {
+    throw new Error(`Unsafe project directory name "${projectName}".`);
+  }
+  if (path.isAbsolute(trimmed)) {
+    throw new Error(`Project name must be relative to the current directory: "${projectName}".`);
+  }
+  const baseDir = path.resolve(cwd);
+  const targetDir = path.resolve(baseDir, trimmed);
+  const rel = path.relative(baseDir, targetDir);
+  if (!rel || rel === '.' || rel.startsWith('..') || path.isAbsolute(rel)) {
+    throw new Error(`Project path escapes the current working directory: "${projectName}".`);
+  }
+  return targetDir;
+}
+
+export function validatePackageManager(packageManager) {
+  const pm = packageManager || 'npm';
+  if (!ALLOWED_PACKAGE_MANAGERS.has(pm)) {
+    throw new Error(`Unsupported package manager "${pm}". Allowed: npm, yarn, pnpm.`);
+  }
+  return pm;
+}
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const TEMPLATES = {
@@ -70,9 +103,10 @@ function logError(message) {
 /**
  * Create a new project with WenderMedia components
  */
-export async function createProject(projectName, flags) {
+export async function createProject(projectName, flags = {}) {
   const template = TEMPLATES[flags.template] || TEMPLATES.default;
-  const targetDir = path.resolve(process.cwd(), projectName);
+  const targetDir = resolveSafeProjectDir(projectName, process.cwd());
+  const packageManager = validatePackageManager(flags.packageManager);
 
   console.log('');
   log('╔══════════════════════════════════════════════════════════╗', COLORS.cyan);
@@ -124,17 +158,15 @@ export async function createProject(projectName, flags) {
 
   // Install dependencies
   if (!flags.skipInstall) {
-    logStep('6/6', `Installing dependencies with ${flags.packageManager}...`);
+    logStep('6/6', `Installing dependencies with ${packageManager}...`);
     try {
-      const installCmd = flags.packageManager === 'yarn' ? 'yarn' :
-                        flags.packageManager === 'pnpm' ? 'pnpm install' :
-                        'npm install';
-      await execAsync(installCmd, { cwd: targetDir });
+      const args = packageManager === 'yarn' ? [] : ['install'];
+      await execFileAsync(packageManager, args, { cwd: targetDir });
       logSuccess('Dependencies installed');
     } catch (error) {
       logError(`Failed to install dependencies: ${error.message}`);
       log('You can install them manually by running:', COLORS.yellow);
-      log(`  cd ${projectName} && ${flags.packageManager} install`, COLORS.dim);
+      log(`  cd ${projectName} && ${packageManager} install`, COLORS.dim);
     }
   } else {
     logStep('6/6', 'Skipping dependency installation');

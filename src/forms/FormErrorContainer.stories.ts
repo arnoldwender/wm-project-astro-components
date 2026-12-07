@@ -273,7 +273,7 @@ export const FormIntegration: Story = {
   render: (args) => html`
     <form
       aria-describedby="formErrors"
-      onsubmit="event.preventDefault();"
+      @submit=${(e: Event) => e.preventDefault()}
       style="font-family: ui-sans-serif, system-ui, sans-serif; max-width: 480px; display: flex; flex-direction: column; gap: 1rem;"
     >
       <!-- FormErrorContainer slot -->

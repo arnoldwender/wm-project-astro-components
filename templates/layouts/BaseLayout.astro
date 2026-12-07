@@ -26,6 +26,7 @@
  */
 
 import { ClientRouter } from 'astro:transitions';
+import { serializeJsonLd } from '../../src/lib/jsonld';
 
 export interface Props {
   title: string;
@@ -165,7 +166,7 @@ const defaultStructuredData = {
     <!-- Structured Data -->
     <script
       type="application/ld+json"
-      set:html={JSON.stringify(structuredData || defaultStructuredData)}
+      set:html={serializeJsonLd(structuredData || defaultStructuredData)}
     />
 
     <!-- Dark Mode Script (prevent flash) -->
