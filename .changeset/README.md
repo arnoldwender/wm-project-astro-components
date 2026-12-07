@@ -11,6 +11,7 @@ npm run changeset
 ```
 
 This will prompt you to:
+
 1. Select the type of change (major, minor, patch)
 2. Write a summary of your changes
 
@@ -44,10 +45,17 @@ Following [Semantic Versioning](https://semver.org/):
 
 ## Release Process
 
-1. Create changesets for your changes
-2. Merge PR to main
-3. Changesets bot creates a "Version Packages" PR
-4. Merge the Version Packages PR to publish
+There is no release bot: versions are bumped and published by hand.
+
+1. Create changesets for your changes and merge the PRs to `main`.
+2. On a release branch, run `GITHUB_TOKEN="$(gh auth token)" npx changeset version`. The changelog generator (`@changesets/changelog-github`) needs the token to link PRs and commits and exits with an error without it.
+3. Changesets does not touch the lockfile: run `npm install --package-lock-only --ignore-scripts`.
+4. Bump the two places that carry the version by hand, `public/badges/npm.svg` and the `@version` header of `index.ts`, and regenerate the README banners with `npm run banners`.
+5. Open a PR (direct pushes to `main` are blocked) and merge it once CI is green.
+6. On `main`: `npm run styles:build && npm run tokens:build` (`tokens/dist` ships in the tarball but is not in git), check `npm pack --dry-run`, then `npm publish --access public`.
+7. Tag the merge commit: `git tag vX.Y.Z && git push origin vX.Y.Z`.
+
+A freshly published version can take a few minutes to show up in the registry. Do not publish again in the meantime.
 
 ## Example Changeset
 
