@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * NewsletterSection Component - WenderMedia Astro Components
  *
@@ -178,7 +179,7 @@ const bgClasses = {
       <div class="newsletter-media order-2 lg:order-1">
         <slot name="media">
           <div class="aspect-square max-w-md mx-auto rounded-2xl bg-primary/10 flex items-center justify-center">
-            <svg class="w-32 h-32 text-primary/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-32 h-32 text-primary/30" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
             </svg>
           </div>
@@ -446,6 +447,7 @@ const bgClasses = {
             )}
           </p>
         )}
+        <div class="sr-only" role="status" aria-live="polite" data-newsletter-status></div>
       </form>
     </div>
   </SectionWrapper>

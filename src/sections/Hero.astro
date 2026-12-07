@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * Hero Component - WenderMedia Astro Components
  *
@@ -165,7 +166,7 @@ const {
               class="inline-flex items-center gap-2 px-8 py-4 bg-white text-black font-semibold rounded-lg hover:bg-opacity-90 transition-all transform hover:scale-105"
             >
               {ctaPrimary.label}
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
               </svg>
             </a>
@@ -189,12 +190,13 @@ const {
         class="absolute bottom-12 left-1/2 -translate-x-1/2 opacity-0"
       >
         <button
+          type="button"
           class="flex flex-col items-center gap-2 opacity-70 hover:opacity-100 transition-colors animate-bounce"
           aria-label="Scroll to see more"
           data-scroll-to-content
         >
           <span class="text-xs uppercase tracking-wider">{scrollLabel}</span>
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
           </svg>
         </button>
@@ -237,7 +239,7 @@ const {
               class="inline-flex items-center gap-2 px-8 py-4 bg-primary text-white font-semibold rounded-lg hover:opacity-90 transition-all"
             >
               {ctaPrimary.label}
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
               </svg>
             </a>
@@ -319,7 +321,7 @@ const {
               class="inline-flex items-center gap-2 px-8 py-4 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-500 transition-all"
             >
               {ctaPrimary.label}
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
               </svg>
             </a>
@@ -353,12 +355,13 @@ const {
     {scrollIndicator && (
       <div class="absolute bottom-8 left-1/2 -translate-x-1/2">
         <button
+          type="button"
           class="flex flex-col items-center gap-2 text-gray-500 hover:text-gray-300 transition-colors animate-bounce"
           aria-label="Scroll to see more"
           data-scroll-to-content
         >
           <span class="text-xs uppercase tracking-wider">{scrollLabel}</span>
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
           </svg>
         </button>

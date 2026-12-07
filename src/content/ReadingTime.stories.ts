@@ -51,7 +51,7 @@ export default meta;
 type Story = StoryObj;
 
 /* Generate sample text with a given word count */
-const generateText = (words: number): string => {
+const _generateText = (words: number): string => {
   const sample = 'Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ';
   const sampleWords = sample.split(' ').filter(Boolean);
   let result = '';
@@ -62,7 +62,7 @@ const generateText = (words: number): string => {
 };
 
 const clockIcon = html`
-  <svg style="flex-shrink:0;opacity:0.7;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <svg style="flex-shrink:0;opacity:0.7;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
   </svg>
 `;

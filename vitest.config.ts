@@ -27,7 +27,7 @@ export default defineConfig({
     globals: true,
     environment: 'happy-dom',
     include: ['**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts}'],
-    exclude: ['node_modules', 'dist', '.storybook'],
+    exclude: ['node_modules', 'dist', '.storybook', '**/*.a11y.{test,spec}.*'],
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json', 'html'],

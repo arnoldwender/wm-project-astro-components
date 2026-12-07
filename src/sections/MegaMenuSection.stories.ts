@@ -35,7 +35,7 @@ const renderMegaMenu = (args: Record<string, unknown>) => html`
   <div style="position:relative;padding:2rem;font-family:system-ui,sans-serif;">
     <button type="button" style="display:flex;align-items:center;gap:0.25rem;padding:0.5rem 0.75rem;font-size:0.875rem;font-weight:500;color:#1e293b;background:transparent;border:1px solid #e2e8f0;border-radius:0.5rem;cursor:pointer;">
       <span>${args.trigger}</span>
-      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
     </button>
     <div style="margin-top:0.5rem;min-width:600px;background:#fff;border:1px solid #e2e8f0;border-radius:0.75rem;box-shadow:0 10px 40px rgba(0,0,0,0.1);padding:1.5rem;">
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;">

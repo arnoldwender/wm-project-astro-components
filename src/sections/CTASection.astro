@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * CTASection Component - WenderMedia Astro Components
  *
@@ -250,6 +251,7 @@ const bgClasses = {
             <slot name="extra" />
           </div>
         )}
+        <div class="sr-only" role="status" aria-live="polite" data-cta-status></div>
       </div>
     </div>
   </div>

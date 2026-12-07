@@ -58,7 +58,7 @@ const renderBeforeAfter = (args: Record<string, unknown>) => html`
       <div class="ba-slider" role="slider" aria-label="Image comparison slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${args.initialPosition}" tabindex="0">
         <div class="ba-line"></div>
         <div class="ba-handle">
-          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
             <circle cx="20" cy="20" r="18" fill="white" stroke="#333" stroke-width="2"/>
             <path d="M15 20L12 17M12 17L15 14M12 17H28M28 17L25 14M28 17L25 20" stroke="#333" stroke-width="2" stroke-linecap="round"/>
           </svg>

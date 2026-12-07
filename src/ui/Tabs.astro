@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * Tabs Component - WenderMedia Astro Components
  *
@@ -258,7 +259,9 @@ const sizeClasses = {
         try {
           const stored = localStorage.getItem(`tabs-${persistKey}`);
           if (stored) initialTab = stored;
-        } catch {}
+        } catch {
+          // Storage unavailable
+        }
       }
 
       if (initialTab) {
@@ -298,7 +301,9 @@ const sizeClasses = {
       if (persistKey) {
         try {
           localStorage.setItem(`tabs-${persistKey}`, tabs[index].id);
-        } catch {}
+        } catch {
+          // Storage unavailable
+        }
       }
 
       // Dispatch event

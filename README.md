@@ -279,8 +279,16 @@ npm run tokens:build
 
 ### Using Tokens
 
+Components automatically bundle the compiled utility and token stylesheet out of the box — no Tailwind configuration is required in your project. If you want to customize tokens or integrate with Tailwind CSS v4 directly:
+
 ```css
-/* CSS Custom Properties */
+/* Optional: standalone token + utility bundle */
+@import '@wendermedia/astro-components/styles.css';
+
+/* Optional: Tailwind v4 @theme inline mapping + @source */
+@import '@wendermedia/astro-components/tailwind.css';
+
+/* Or CSS Custom Properties from Style Dictionary */
 @import '@wendermedia/astro-components/tokens/dist/tokens.css';
 
 .button {

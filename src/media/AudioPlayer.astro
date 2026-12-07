@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * AudioPlayer Component - WenderMedia Astro Components
  *
@@ -108,7 +109,7 @@ const hasMultipleTracks = tracks.length > 1;
         <img src={tracks[0].cover} alt={tracks[0].title} />
       ) : (
         <div class="audio-player__cover-placeholder">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
             <circle cx="12" cy="12" r="10"/>
             <circle cx="12" cy="12" r="3"/>
           </svg>
@@ -155,7 +156,7 @@ const hasMultipleTracks = tracks.length > 1;
             data-prev
             aria-label="Vorheriger Track"
           >
-            <svg viewBox="0 0 24 24" fill="currentColor">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <polygon points="19 20 9 12 19 4 19 20"/>
               <line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="2"/>
             </svg>
@@ -169,7 +170,7 @@ const hasMultipleTracks = tracks.length > 1;
           data-rewind
           aria-label="10 Sekunden zurück"
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M11 19l-7-7 7-7"/>
             <text x="14" y="14" font-size="8" fill="currentColor" stroke="none">10</text>
           </svg>
@@ -182,10 +183,10 @@ const hasMultipleTracks = tracks.length > 1;
           data-play-pause
           aria-label="Abspielen"
         >
-          <svg class="audio-player__icon-play" viewBox="0 0 24 24" fill="currentColor">
+          <svg class="audio-player__icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <polygon points="5 3 19 12 5 21 5 3"/>
           </svg>
-          <svg class="audio-player__icon-pause" viewBox="0 0 24 24" fill="currentColor">
+          <svg class="audio-player__icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <rect x="6" y="4" width="4" height="16"/>
             <rect x="14" y="4" width="4" height="16"/>
           </svg>
@@ -198,7 +199,7 @@ const hasMultipleTracks = tracks.length > 1;
           data-forward
           aria-label="10 Sekunden vorwärts"
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M13 5l7 7-7 7"/>
             <text x="3" y="14" font-size="8" fill="currentColor" stroke="none">10</text>
           </svg>
@@ -212,7 +213,7 @@ const hasMultipleTracks = tracks.length > 1;
             data-next
             aria-label="Nächster Track"
           >
-            <svg viewBox="0 0 24 24" fill="currentColor">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <polygon points="5 4 15 12 5 20 5 4"/>
               <line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2"/>
             </svg>
@@ -237,11 +238,11 @@ const hasMultipleTracks = tracks.length > 1;
             data-mute
             aria-label="Stummschalten"
           >
-            <svg class="audio-player__icon-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg class="audio-player__icon-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
               <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
             </svg>
-            <svg class="audio-player__icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg class="audio-player__icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
               <line x1="23" y1="9" x2="17" y2="15"/>
               <line x1="17" y1="9" x2="23" y2="15"/>
@@ -277,7 +278,7 @@ const hasMultipleTracks = tracks.length > 1;
             >
               <span class="audio-player__playlist-number">{index + 1}</span>
               <span class="audio-player__playlist-playing">
-                <svg viewBox="0 0 24 24" fill="currentColor">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <polygon points="5 3 19 12 5 21 5 3"/>
                 </svg>
               </span>
@@ -296,6 +297,7 @@ const hasMultipleTracks = tracks.length > 1;
       </ul>
     </div>
   )}
+  <div class="sr-only" role="status" aria-live="polite" data-audio-status></div>
 </div>
 
 <style>

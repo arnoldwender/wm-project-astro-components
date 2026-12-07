@@ -89,7 +89,7 @@ const renderProgress = (args: Record<string, unknown>) => {
         .circ-indeterminate { animation: circ-rotate 1.5s linear infinite; }
       </style>
       <div class="progress-circ-demo" role="progressbar" aria-valuenow="${value}" aria-valuemax="${max}" style="width:${dim}px;height:${dim}px;">
-        <svg width="${dim}" height="${dim}" viewBox="0 0 ${dim} ${dim}" class="${args.indeterminate ? 'circ-indeterminate' : ''}">
+        <svg width="${dim}" height="${dim}" viewBox="0 0 ${dim} ${dim}" class="${args.indeterminate ? 'circ-indeterminate' : ''}" aria-hidden="true">
           <circle fill="none" stroke="#e2e8f0" stroke-width="${stroke}" cx="${dim / 2}" cy="${dim / 2}" r="${radius}" />
           <circle fill="none" stroke="${barColor}" stroke-width="${stroke}" stroke-linecap="round"
             cx="${dim / 2}" cy="${dim / 2}" r="${radius}"

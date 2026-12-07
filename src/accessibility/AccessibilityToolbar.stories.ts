@@ -48,7 +48,7 @@ const renderToolbar = (args: Record<string, unknown>) => {
                      width: 3rem; height: 3rem; border-radius: 50%; border: none; cursor: pointer;
                      ${isDark ? 'background: #1e293b; color: white;' : 'background: white; color: #1e293b; box-shadow: 0 4px 6px rgba(0,0,0,0.1);'}
                      display: flex; align-items: center; justify-content: center;">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-14h2v2h-2zm0 4h2v6h-2z"/>
         </svg>
       </button>

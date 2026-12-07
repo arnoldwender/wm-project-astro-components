@@ -106,7 +106,7 @@ const renderDrawer = (args: Record<string, unknown>) => {
           <h2>${args.title || 'Menu'}</h2>
           ${args.showCloseButton ? html`
             <button class="drawer-close" aria-label="Close drawer">
-              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>

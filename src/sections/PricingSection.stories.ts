@@ -39,7 +39,7 @@ export const Default: Story = {
             <p style="font-size:0.875rem;color:#94a3b8;margin:0 0 1.5rem;">${p.desc}</p>
             <div style="font-size:2.5rem;font-weight:700;color:#1e293b;margin-bottom:1.5rem;">€${p.price}<span style="font-size:1rem;font-weight:400;color:#94a3b8;">/mo</span></div>
             <ul style="list-style:none;padding:0;margin:0 0 2rem;">
-              ${p.features.map(f => html`<li style="display:flex;align-items:center;gap:0.5rem;padding:0.375rem 0;font-size:0.875rem;color:#64748b;"><svg width="16" height="16" fill="none" stroke="#22c55e" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>${f}</li>`)}
+              ${p.features.map(f => html`<li style="display:flex;align-items:center;gap:0.5rem;padding:0.375rem 0;font-size:0.875rem;color:#64748b;"><svg width="16" height="16" fill="none" stroke="#22c55e" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>${f}</li>`)}
             </ul>
             <a href="#" style="display:block;text-align:center;padding:0.75rem;border-radius:0.5rem;font-weight:600;text-decoration:none;${p.featured ? 'background:#3b82f6;color:white;' : 'border:2px solid #e2e8f0;color:#1e293b;'}">Get Started</a>
           </div>

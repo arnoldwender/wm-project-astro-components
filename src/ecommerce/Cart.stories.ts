@@ -64,12 +64,12 @@ const renderCart = (args: Record<string, unknown>) => html`
     <div class="cart-header">
       <h2 class="cart-title">Warenkorb <span class="cart-count">${args.isEmpty ? '(0)' : '(2)'}</span></h2>
       <button class="cart-close" aria-label="Schliessen">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
     </div>
     ${args.isEmpty ? html`
       <div class="cart-empty">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
           <path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M6 6L5 3H2"/>
         </svg>
         <p>Ihr Warenkorb ist leer</p>

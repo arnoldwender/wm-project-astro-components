@@ -62,7 +62,7 @@ const renderSocialFollow = (args: Record<string, unknown>) => html`
       <a href="#" class="sf-link" title="${p.name}"
         style="${args.variant === 'filled' ? `background: ${p.color};` : ''}"
         aria-label="Folgen auf ${p.name}">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="${p.icon}"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${p.icon}"/></svg>
         ${args.showLabels ? html`<span class="sf-label">${p.name}</span>` : ''}
       </a>
     `)}

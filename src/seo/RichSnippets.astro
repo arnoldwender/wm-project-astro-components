@@ -135,7 +135,7 @@ const { type, data } = Astro.props;
 
 function generateSchema() {
   switch (type) {
-    case 'service':
+    case 'service': {
       const serviceData = data as ServiceData;
       return {
         "@context": "https://schema.org",
@@ -162,8 +162,9 @@ function generateSchema() {
           "worstRating": "1"
         } : undefined
       };
+    }
 
-    case 'product':
+    case 'product': {
       const productData = data as ProductData;
       return {
         "@context": "https://schema.org",
@@ -187,8 +188,9 @@ function generateSchema() {
           "reviewCount": productData.rating.count
         } : undefined
       };
+    }
 
-    case 'article':
+    case 'article': {
       const articleData = data as ArticleData;
       return {
         "@context": "https://schema.org",
@@ -215,8 +217,9 @@ function generateSchema() {
           "@id": articleData.url
         }
       };
+    }
 
-    case 'faq':
+    case 'faq': {
       const faqData = data as FAQData;
       return {
         "@context": "https://schema.org",
@@ -230,8 +233,9 @@ function generateSchema() {
           }
         }))
       };
+    }
 
-    case 'review':
+    case 'review': {
       const reviewData = data as ReviewData;
       return {
         "@context": "https://schema.org",
@@ -252,8 +256,9 @@ function generateSchema() {
         "reviewBody": reviewData.body,
         "datePublished": reviewData.datePublished
       };
+    }
 
-    case 'organization':
+    case 'organization': {
       const orgData = data as OrganizationData;
       return {
         "@context": "https://schema.org",
@@ -273,8 +278,9 @@ function generateSchema() {
         } : undefined,
         "sameAs": orgData.sameAs
       };
+    }
 
-    case 'localBusiness':
+    case 'localBusiness': {
       const bizData = data as LocalBusinessData;
       return {
         "@context": "https://schema.org",
@@ -301,6 +307,7 @@ function generateSchema() {
         } : undefined,
         "sameAs": bizData.sameAs
       };
+    }
 
     default:
       return null;

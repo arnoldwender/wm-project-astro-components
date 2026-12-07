@@ -25,7 +25,7 @@ export const Inline: Story = {
         <div style="position:relative;aspect-ratio:16/9;background:#0f172a;border-radius:1rem;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:pointer;">
           <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 50%,rgba(0,0,0,0.3));"></div>
           <button style="width:5rem;height:5rem;border-radius:50%;background:rgba(255,255,255,0.9);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:1;box-shadow:0 4px 20px rgba(0,0,0,0.2);">
-            <svg viewBox="0 0 24 24" fill="#1e293b" width="28" height="28"><path d="M8 5v14l11-7z"/></svg>
+            <svg viewBox="0 0 24 24" fill="#1e293b" width="28" height="28" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           </button>
           <span style="position:absolute;bottom:1rem;left:1.5rem;color:white;font-size:0.875rem;z-index:1;">02:15</span>
         </div>
@@ -40,7 +40,7 @@ export const Split: Story = {
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;max-width:64rem;margin:0 auto;align-items:center;">
         <div style="position:relative;aspect-ratio:16/9;background:#0f172a;border-radius:1rem;overflow:hidden;display:flex;align-items:center;justify-content:center;">
           <button style="width:4rem;height:4rem;border-radius:50%;background:rgba(255,255,255,0.9);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;">
-            <svg viewBox="0 0 24 24" fill="#1e293b" width="24" height="24"><path d="M8 5v14l11-7z"/></svg>
+            <svg viewBox="0 0 24 24" fill="#1e293b" width="24" height="24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           </button>
         </div>
         <div>

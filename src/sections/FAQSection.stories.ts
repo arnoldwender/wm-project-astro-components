@@ -36,7 +36,7 @@ const faqItem = (q: string, a: string, isCard = false) => html`
   <details style="${isCard ? 'background: #fff; border: 1px solid #e2e8f0; border-radius: 0.75rem; margin-bottom: 0.75rem;' : 'border-bottom: 1px solid #e2e8f0;'}">
     <summary style="padding: 1.25rem; font-weight: 500; color: #1e293b; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;">
       ${q}
-      <svg width="16" height="16" fill="none" stroke="#94a3b8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      <svg width="16" height="16" fill="none" stroke="#94a3b8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
     </summary>
     <div style="padding: 0 1.25rem 1.25rem; color: #64748b; font-size: 0.875rem; line-height: 1.6;">${a}</div>
   </details>

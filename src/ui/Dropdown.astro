@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * Dropdown/Select Component
  *
@@ -149,13 +150,11 @@ const hasGroups = Object.keys(groupedOptions).some(g => g !== '');
     <span class="dropdown-value truncate text-left" data-dropdown-value>
       <span class="text-text-muted">{placeholder}</span>
     </span>
-    <svg
-      class="dropdown-chevron w-4 h-4 ml-2 text-text-tertiary transition-transform duration-200"
+    <svg class="dropdown-chevron w-4 h-4 ml-2 text-text-tertiary transition-transform duration-200"
       fill="none"
       stroke="currentColor"
       viewBox="0 0 24 24"
-      data-dropdown-chevron
-    >
+      data-dropdown-chevron aria-hidden="true">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
     </svg>
   </button>
@@ -221,7 +220,7 @@ const hasGroups = Object.keys(groupedOptions).some(g => g !== '');
                 >
                   {multiple && (
                     <span class="dropdown-checkbox w-4 h-4 rounded border border-border-strong flex items-center justify-center transition-colors" data-dropdown-checkbox>
-                      <svg class="w-3 h-3 text-white opacity-0" fill="currentColor" viewBox="0 0 20 20">
+                      <svg class="w-3 h-3 text-white opacity-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                         <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
                       </svg>
                     </span>
@@ -234,7 +233,7 @@ const hasGroups = Object.keys(groupedOptions).some(g => g !== '');
                     )}
                   </div>
                   {!multiple && (
-                    <svg class="dropdown-check w-4 h-4 text-primary opacity-0" fill="currentColor" viewBox="0 0 20 20" data-dropdown-check>
+                    <svg class="dropdown-check w-4 h-4 text-primary opacity-0" fill="currentColor" viewBox="0 0 20 20" data-dropdown-check aria-hidden="true">
                       <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
                     </svg>
                   )}
@@ -261,7 +260,7 @@ const hasGroups = Object.keys(groupedOptions).some(g => g !== '');
           >
             {multiple && (
               <span class="dropdown-checkbox w-4 h-4 rounded border border-border-strong flex items-center justify-center transition-colors" data-dropdown-checkbox>
-                <svg class="w-3 h-3 text-white opacity-0" fill="currentColor" viewBox="0 0 20 20">
+                <svg class="w-3 h-3 text-white opacity-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                   <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
                 </svg>
               </span>
@@ -274,7 +273,7 @@ const hasGroups = Object.keys(groupedOptions).some(g => g !== '');
               )}
             </div>
             {!multiple && (
-              <svg class="dropdown-check w-4 h-4 text-primary opacity-0" fill="currentColor" viewBox="0 0 20 20" data-dropdown-check>
+              <svg class="dropdown-check w-4 h-4 text-primary opacity-0" fill="currentColor" viewBox="0 0 20 20" data-dropdown-check aria-hidden="true">
                 <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
               </svg>
             )}
@@ -348,7 +347,6 @@ const hasGroups = Object.keys(groupedOptions).some(g => g !== '');
     const isDisabled = dropdown.dataset.disabled === 'true';
 
     let isOpen = false;
-    let focusedIndex = -1;
     let selectedValues: string[] = [];
     let typeaheadBuffer = '';
     let typeaheadTimeout: number;
@@ -384,7 +382,6 @@ const hasGroups = Object.keys(groupedOptions).some(g => g !== '');
       trigger.setAttribute('aria-expanded', 'false');
       panel.classList.remove('open');
       chevron.classList.remove('open');
-      focusedIndex = -1;
       trigger.focus();
       document.removeEventListener('click', handleOutsideClick);
       dropdown.dispatchEvent(new CustomEvent('dropdown:close', { bubbles: true }));
@@ -409,14 +406,12 @@ const hasGroups = Object.keys(groupedOptions).some(g => g !== '');
         if (i === index) {
           opt.focus();
           opt.scrollIntoView({ block: 'nearest' });
-          focusedIndex = options.indexOf(opt);
         }
       });
     }
 
     function selectOption(option: HTMLElement) {
       const value = option.dataset.value!;
-      const label = option.dataset.label!;
 
       if (isMultiple) {
         const index = selectedValues.indexOf(value);

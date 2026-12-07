@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * Drawer/Sidebar Component
  *
@@ -124,7 +125,7 @@ const titleId = `${id}-title`;
           data-drawer-close
           aria-label="Close drawer"
         >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
@@ -307,8 +308,13 @@ const titleId = `${id}-title`;
     }, { passive: true });
 
     // Expose API
-    (drawer as any).openDrawer = openDrawer;
-    (drawer as any).closeDrawer = closeDrawer;
+    interface DrawerEl extends HTMLElement {
+      openDrawer?: () => void;
+      closeDrawer?: () => void;
+    }
+    const drawerEl = drawer as DrawerEl;
+    drawerEl.openDrawer = openDrawer;
+    drawerEl.closeDrawer = closeDrawer;
 
     // Open triggers
     document.querySelectorAll(`[data-drawer-open="${drawer.id}"]`).forEach(trigger => {
@@ -324,14 +330,20 @@ const titleId = `${id}-title`;
 
   onPageReady(initAllDrawers);
 
+  interface DrawerWindow extends Window {
+    openDrawer?: (id: string) => void;
+    closeDrawer?: (id: string) => void;
+  }
+  const drWin = window as DrawerWindow;
+
   // Global API
-  (window as any).openDrawer = (id: string) => {
-    const drawer = document.getElementById(id) as any;
+  drWin.openDrawer = (id: string) => {
+    const drawer = document.getElementById(id) as (HTMLElement & { openDrawer?: () => void }) | null;
     drawer?.openDrawer?.();
   };
 
-  (window as any).closeDrawer = (id: string) => {
-    const drawer = document.getElementById(id) as any;
+  drWin.closeDrawer = (id: string) => {
+    const drawer = document.getElementById(id) as (HTMLElement & { closeDrawer?: () => void }) | null;
     drawer?.closeDrawer?.();
   };
 </script>

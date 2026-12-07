@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * DocsLayout Component - WenderMedia Astro Components
  *
@@ -168,7 +169,7 @@ const formatDate = (date: Date) => {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                   </svg>
                   Diese Seite bearbeiten
@@ -186,7 +187,7 @@ const formatDate = (date: Date) => {
                   >
                     <span class="text-sm text-text-tertiary">Vorherige</span>
                     <span class="flex items-center gap-2 font-medium text-text-primary group-hover:text-primary">
-                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
                       </svg>
                       {prevPage.title}
@@ -202,7 +203,7 @@ const formatDate = (date: Date) => {
                     <span class="text-sm text-text-tertiary">Nächste</span>
                     <span class="flex items-center justify-end gap-2 font-medium text-text-primary group-hover:text-primary">
                       {nextPage.title}
-                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                       </svg>
                     </span>

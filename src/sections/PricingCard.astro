@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * PricingCard Component - WenderMedia Astro Components
  *
@@ -142,15 +143,13 @@ const ctaClasses = {
             'flex items-start gap-3',
             !included && 'opacity-50',
           ]}>
-            <svg
-              class:list={[
+            <svg class:list={[
                 'w-5 h-5 flex-shrink-0 mt-0.5',
                 included ? 'text-success' : 'text-text-tertiary',
               ]}
               fill="none"
               stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
+              viewBox="0 0 24 24" aria-hidden="true">
               {included ? (
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
               ) : (

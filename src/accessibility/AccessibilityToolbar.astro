@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * Premium Accessibility Toolbar Component - WenderMedia Astro Components
  *
@@ -222,7 +223,7 @@ const panelPositionClasses = position === 'left'
           aria-label={mergedLabels.close}
           data-a11y-close
         >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
@@ -524,6 +525,7 @@ const panelPositionClasses = position === 'left'
       <p class="text-xs text-gray-500 dark:text-gray-400 text-center">
         Press <kbd class="px-1.5 py-0.5 bg-gray-100 dark:bg-gray-800 rounded text-xs font-mono">Alt</kbd> + <kbd class="px-1.5 py-0.5 bg-gray-100 dark:bg-gray-800 rounded text-xs font-mono">A</kbd> to toggle
       </p>
+      <div class="sr-only" role="status" aria-live="polite" data-a11y-status></div>
     </div>
   </div>
 </div>
@@ -678,8 +680,16 @@ function initAccessibilityToolbar() {
   const position = toolbar.getAttribute('data-position') || 'right';
   const storageKey = toolbar.getAttribute('data-storage-key') || 'a11y-settings';
 
+  interface A11ySettings {
+    fontSize?: number;
+    contrast?: string | null;
+    letterSpacing?: number;
+    lineHeight?: number;
+    saturation?: string | null;
+    [key: string]: string | number | boolean | null | undefined;
+  }
   let isOpen = false;
-  let settings: Record<string, any> = {};
+  let settings: A11ySettings = {};
   let ttsEnabled = false;
 
   // Load saved settings
@@ -737,7 +747,6 @@ function initAccessibilityToolbar() {
     ];
 
     toggleFeatures.forEach(feature => {
-      const className = `a11y-${feature.replace(/-/g, '-')}`;
       const kebabClass = `a11y-${feature}`;
       body.classList.toggle(kebabClass, !!settings[feature]);
 
@@ -751,7 +760,7 @@ function initAccessibilityToolbar() {
       body.setAttribute('data-a11y-letter-spacing', '');
       body.style.setProperty('--a11y-letter-spacing', `${settings.letterSpacing * 0.05}em`);
       const range = toolbar.querySelector('[data-a11y-range="letter-spacing"]') as HTMLInputElement;
-      if (range) range.value = settings.letterSpacing;
+      if (range) range.value = String(settings.letterSpacing);
     } else {
       body.removeAttribute('data-a11y-letter-spacing');
     }
@@ -761,7 +770,7 @@ function initAccessibilityToolbar() {
       body.setAttribute('data-a11y-line-height', '');
       body.style.setProperty('--a11y-line-height', `${1.5 + settings.lineHeight * 0.1}`);
       const range = toolbar.querySelector('[data-a11y-range="line-height"]') as HTMLInputElement;
-      if (range) range.value = settings.lineHeight;
+      if (range) range.value = String(settings.lineHeight);
     } else {
       body.removeAttribute('data-a11y-line-height');
     }

@@ -40,7 +40,7 @@ const renderScreenReaderOnly = (args: Record<string, unknown>) => html`
     <!-- Icon button with sr-only label -->
     <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
       <button style="padding: 0.5rem; border: 1px solid #e2e8f0; border-radius: 0.375rem; background: white; cursor: pointer;">
-        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;">Close menu</span>
       </button>
       <span style="font-size: 0.875rem; color: #64748b;">&larr; Button has a visually hidden "Close menu" label</span>

@@ -78,6 +78,7 @@ const renderNewsletter = (args: Record<string, unknown>) => html`
           style="width: 100%; padding: 0.75rem; background: #3b82f6; color: white; font-weight: 600; border: none; border-radius: 0.5rem; font-size: 1rem; cursor: pointer;">
           ${args.buttonText}
         </button>
+        <div role="status" aria-live="polite" style="font-size: 0.875rem; color: #047857;"></div>
       </form>
     </div>
   </div>

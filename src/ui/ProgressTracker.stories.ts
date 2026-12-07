@@ -69,7 +69,7 @@ const sizeMap: Record<string, { indicator: string; font: string; descFont: strin
   lg: { indicator: '2.75rem', font: '1rem', descFont: '0.875rem', checkSize: '1.25rem' },
 };
 
-const checkSvg = (size: string) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>`;
+const checkSvg = (size: string) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>`;
 
 const renderTracker = (steps: StepData[], orientation: string, variant: string, size: string) => {
   const s = sizeMap[size] || sizeMap.md;

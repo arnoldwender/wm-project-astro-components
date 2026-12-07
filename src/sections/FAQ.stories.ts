@@ -37,7 +37,7 @@ const faqItem = (q: string, a: string, open = false) => html`
   <details style="border-bottom: 1px solid #e2e8f0;" ?open=${open}>
     <summary style="padding: 1.25rem 0; font-weight: 500; color: #1e293b; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;">
       ${q}
-      <svg width="20" height="20" fill="none" stroke="#94a3b8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      <svg width="20" height="20" fill="none" stroke="#94a3b8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
     </summary>
     <div style="padding: 0 0 1.25rem; color: #64748b; line-height: 1.6; font-size: 0.875rem;">${a}</div>
   </details>

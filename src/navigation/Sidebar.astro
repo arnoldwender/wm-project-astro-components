@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * Sidebar Component - WenderMedia Astro Components
  *
@@ -116,12 +117,13 @@ const icons: Record<string, string> = {
   <!-- Toggle Button -->
   {collapsible && (
     <button
+      type="button"
       id="sidebar-toggle"
       class="sidebar__toggle"
       aria-label="Toggle sidebar"
       aria-expanded={!collapsed}
     >
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <Fragment set:html={icons.chevron} />
       </svg>
     </button>
@@ -134,16 +136,16 @@ const icons: Record<string, string> = {
         <li class:list={['sidebar__item', isActive(item) && 'sidebar__item--active']}>
           {item.href && !item.children ? (
             <a
-              href={item.href}
+              href={item.disabled ? undefined : item.href}
               class:list={[
                 'sidebar__link',
                 item.disabled && 'sidebar__link--disabled'
               ]}
               {...(item.external && { target: '_blank', rel: 'noopener noreferrer' })}
-              {...(item.disabled && { 'aria-disabled': 'true', tabindex: '-1' })}
+              {...(item.disabled && { role: 'link', 'aria-disabled': 'true', tabindex: '-1' })}
             >
               {item.icon && (
-                <svg class="sidebar__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="sidebar__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <Fragment set:html={icons[item.icon] || ''} />
                 </svg>
               )}
@@ -157,17 +159,18 @@ const icons: Record<string, string> = {
           ) : (
             <div class="sidebar__group" data-group>
               <button
+                type="button"
                 class="sidebar__link sidebar__link--expandable"
                 aria-expanded={isActive(item)}
                 data-group-toggle
               >
                 {item.icon && (
-                  <svg class="sidebar__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg class="sidebar__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <Fragment set:html={icons[item.icon] || ''} />
                   </svg>
                 )}
                 <span class="sidebar__label">{item.label}</span>
-                <svg class="sidebar__chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="sidebar__chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <Fragment set:html={icons.chevron} />
                 </svg>
               </button>

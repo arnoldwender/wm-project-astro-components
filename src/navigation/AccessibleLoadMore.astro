@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * AccessibleLoadMore Component - WenderMedia Astro Components
  *
@@ -122,7 +123,7 @@ const instanceId = `alm-${Math.random().toString(36).slice(2, 9)}`;
   >
     {/* Spinner (hidden by default) */}
     <span class="load-more__spinner" aria-hidden="true" data-alm-spinner>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <circle cx="12" cy="12" r="10" stroke-dasharray="31.416" stroke-dashoffset="10" stroke-linecap="round" />
       </svg>
     </span>
@@ -317,7 +318,7 @@ const instanceId = `alm-${Math.random().toString(36).slice(2, 9)}`;
       const barFill = container.querySelector<HTMLElement>('[data-alm-bar-fill]');
       const progressbar = container.querySelector<HTMLElement>('[role="progressbar"]');
 
-      let total = parseInt(container.dataset.total || '0', 10);
+      const total = parseInt(container.dataset.total || '0', 10);
       let loaded = parseInt(container.dataset.loaded || '0', 10);
       const batch = parseInt(container.dataset.batch || '10', 10);
       const label = button.dataset.label || 'Mehr laden';

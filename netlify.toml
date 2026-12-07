@@ -18,7 +18,7 @@
   # scripts/storybook-static-landing.mjs Titel, Beschreibung, Canonical, Entität, den
   # Impressum-Link und den <noscript>-Text in storybook-static/index.html (bricht ab,
   # wenn die Shell nicht passt).
-  command = "npm run tokens:build && npm run build-storybook && node scripts/storybook-static-landing.mjs"
+  command = "npm run styles:build && npm run tokens:build && npm run build-storybook && node scripts/storybook-static-landing.mjs"
   publish = "storybook-static"
 
 [build.environment]

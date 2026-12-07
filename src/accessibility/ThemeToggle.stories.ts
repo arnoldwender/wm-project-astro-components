@@ -50,7 +50,7 @@ const renderThemeToggle = (args: Record<string, unknown>) => {
       <div style="padding: 1rem; background: white; border-radius: 0.5rem; border: 1px solid #e2e8f0;">
         <button style="padding: ${s.pad}; border-radius: 0.5rem; border: none; background: transparent; cursor: pointer; color: #64748b; transition: all 200ms;"
                 aria-label="Toggle dark mode" title="Toggle dark mode">
-          <svg width="${s.icon}" height="${s.icon}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg width="${s.icon}" height="${s.icon}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
           </svg>
         </button>
@@ -60,7 +60,7 @@ const renderThemeToggle = (args: Record<string, unknown>) => {
       <div style="padding: 1rem; background: #1e293b; border-radius: 0.5rem;">
         <button style="padding: ${s.pad}; border-radius: 0.5rem; border: none; background: transparent; cursor: pointer; color: #94a3b8; transition: all 200ms;"
                 aria-label="Toggle light mode" title="Toggle light mode">
-          <svg width="${s.icon}" height="${s.icon}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg width="${s.icon}" height="${s.icon}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
           </svg>
         </button>
@@ -154,7 +154,7 @@ const renderDropdownToggle = (args: Record<string, unknown>) => {
             <option value="dark">Dark</option>
             <option value="system">System</option>
           </select>
-          <svg style="position: absolute; right: 0.5rem; top: 50%; transform: translateY(-50%); pointer-events: none; width: 1rem; height: 1rem; color: #94a3b8;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg style="position: absolute; right: 0.5rem; top: 50%; transform: translateY(-50%); pointer-events: none; width: 1rem; height: 1rem; color: #94a3b8;" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
           </svg>
         </div>
@@ -169,7 +169,7 @@ const renderDropdownToggle = (args: Record<string, unknown>) => {
             <option value="dark" selected>Dark</option>
             <option value="system">System</option>
           </select>
-          <svg style="position: absolute; right: 0.5rem; top: 50%; transform: translateY(-50%); pointer-events: none; width: 1rem; height: 1rem; color: #94a3b8;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg style="position: absolute; right: 0.5rem; top: 50%; transform: translateY(-50%); pointer-events: none; width: 1rem; height: 1rem; color: #94a3b8;" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
           </svg>
         </div>

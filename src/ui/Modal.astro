@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * Modal/Dialog Component
  *
@@ -141,7 +142,7 @@ const descriptionId = `${id}-description`;
           data-modal-close
           aria-label="Close dialog"
         >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
@@ -365,8 +366,13 @@ const descriptionId = `${id}-description`;
     modal.addEventListener('keydown', handleKeydown);
 
     // Expose API
-    (modal as any).openModal = openModal;
-    (modal as any).closeModal = closeModal;
+    interface ModalEl extends HTMLElement {
+      openModal?: () => void;
+      closeModal?: () => void;
+    }
+    const modalEl = modal as ModalEl;
+    modalEl.openModal = openModal;
+    modalEl.closeModal = closeModal;
 
     // Open triggers
     document.querySelectorAll(`[data-modal-open="${modal.id}"]`).forEach(trigger => {
@@ -388,14 +394,20 @@ const descriptionId = `${id}-description`;
 
   onPageReady(initAllModals);
 
+  interface ModalWindow extends Window {
+    openModal?: (id: string) => void;
+    closeModal?: (id: string) => void;
+  }
+  const mdWin = window as ModalWindow;
+
   // Global API
-  (window as any).openModal = (id: string) => {
-    const modal = document.getElementById(id) as any;
+  mdWin.openModal = (id: string) => {
+    const modal = document.getElementById(id) as (HTMLElement & { openModal?: () => void }) | null;
     modal?.openModal?.();
   };
 
-  (window as any).closeModal = (id: string) => {
-    const modal = document.getElementById(id) as any;
+  mdWin.closeModal = (id: string) => {
+    const modal = document.getElementById(id) as (HTMLElement & { closeModal?: () => void }) | null;
     modal?.closeModal?.();
   };
 </script>

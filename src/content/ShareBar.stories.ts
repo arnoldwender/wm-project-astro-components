@@ -66,7 +66,7 @@ const renderShareBar = (args: Record<string, unknown>) => html`
     ${sharePlatforms.map(p => html`
       <button class="sb-btn" aria-label="${p.name}"
         style="${args.variant === 'default' ? `background: ${p.color};` : args.variant === 'outline' ? `border: 1px solid ${p.color}; color: ${p.color};` : `color: ${p.color};`}">
-        <svg class="sb-icon" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="8"/></svg>
+        <svg class="sb-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg>
         ${args.showLabels ? html`<span class="sb-label">${p.name}</span>` : ''}
       </button>
     `)}

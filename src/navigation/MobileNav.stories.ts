@@ -57,7 +57,7 @@ const renderMobileNav = (args: Record<string, unknown>) => {
         <!-- Close Button -->
         <div style="display: flex; justify-content: flex-end; margin-bottom: 2rem;">
           <button style="padding: 0.5rem; background: none; border: none; color: white; cursor: pointer;">
-            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
         </div>
 

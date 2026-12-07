@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 import { serializeJsonLd } from '../lib/jsonld';
 /**
  * Breadcrumbs Component - WenderMedia Astro Components
@@ -66,21 +67,32 @@ const breadcrumbItems = showHome && items[0]?.href !== homeHref
   : items;
 
 const separatorIcons: Record<string, string> = {
-  chevron: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg>',
+  chevron: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
   slash: '<span>/</span>',
-  arrow: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>',
+  arrow: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>',
 };
 
 // Schema.org structured data
+const baseUrl = Astro.site ?? Astro.url;
 const schemaData = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
-  itemListElement: breadcrumbItems.map((item, index) => ({
-    '@type': 'ListItem',
-    position: index + 1,
-    name: item.label,
-    ...(item.href && { item: new URL(item.href, Astro.site).href }),
-  })),
+  itemListElement: breadcrumbItems.map((item, index) => {
+    let resolvedItem: string | undefined;
+    if (item.href) {
+      try {
+        resolvedItem = baseUrl ? new URL(item.href, baseUrl).href : item.href;
+      } catch {
+        resolvedItem = item.href;
+      }
+    }
+    return {
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.label,
+      ...(resolvedItem && { item: resolvedItem }),
+    };
+  }),
 };
 ---
 

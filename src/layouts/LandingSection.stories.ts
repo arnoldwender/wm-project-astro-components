@@ -88,7 +88,7 @@ export const DarkBackground: Story = {
 
 export const CTASection: Story = {
   args: { variant: 'cta', columns: 1, background: 'primary', padding: 'xl' },
-  render: (args) => html`
+  render: (_args) => html`
     <section style="padding: 7rem 2rem; background: #3b82f6; color: white; font-family: system-ui, sans-serif;">
       <div style="max-width: 48rem; margin: 0 auto; text-align: center;">
         <h2 style="font-size: 2.25rem; font-weight: 700; margin: 0 0 1rem;">Ready to get started?</h2>

@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * Progress Component - WenderMedia Astro Components
  *
@@ -127,12 +128,10 @@ const strokeDashoffset = circumference - (percentage / 100) * circumference;
     data-progress
     style={`width: ${circularSize.size}px; height: ${circularSize.size}px`}
   >
-    <svg
-      class:list={['progress-svg', indeterminate && 'progress-circular-indeterminate']}
+    <svg class:list={['progress-svg', indeterminate && 'progress-circular-indeterminate']}
       width={circularSize.size}
       height={circularSize.size}
-      viewBox={`0 0 ${circularSize.size} ${circularSize.size}`}
-    >
+      viewBox={`0 0 ${circularSize.size} ${circularSize.size}`} aria-hidden="true">
       <!-- Background track -->
       <circle
         class="stroke-background-muted"

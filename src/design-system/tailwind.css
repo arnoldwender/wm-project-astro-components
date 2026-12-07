@@ -1,0 +1,114 @@
+/**
+ * Tailwind CSS v4 Theme Mapping for @wendermedia/astro-components
+ *
+ * Maps the library's semantic CSS custom properties into Tailwind v4 `@theme inline`
+ * tokens so utilities like `bg-primary`, `text-primary-text`, `divide-border-subtle`,
+ * and `border-border-default` resolve automatically.
+ *
+ * Consumers using Tailwind v4 can import this file directly in their stylesheet:
+ *   @import "tailwindcss";
+ *   @import "@wendermedia/astro-components/tailwind.css";
+ *
+ * @copyright 2007-2026 Arnold Wender · Wender Media. License: MIT
+ */
+
+@source "../../src/**/*.astro";
+@source "../../templates/**/*.astro";
+@source "../../utilities/**/*.astro";
+
+@theme inline {
+  --color-background: var(--color-background);
+  --color-background-default: var(--color-background-default);
+  --color-background-subtle: var(--color-background-subtle);
+  --color-background-muted: var(--color-background-muted);
+  --color-background-emphasis: var(--color-background-emphasis);
+  --color-background-inverse: var(--color-background-inverse);
+
+  --color-surface: var(--color-surface);
+  --color-surface-raised: var(--color-surface-raised);
+  --color-surface-overlay: var(--color-surface-overlay);
+  --color-surface-sunken: var(--color-surface-sunken);
+  --color-surface-secondary: var(--color-surface-secondary);
+  --color-surface-inverse: var(--color-surface-inverse);
+
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-tertiary: var(--color-text-tertiary);
+  --color-text-muted: var(--color-text-muted);
+  --color-text-inverse: var(--color-text-inverse);
+  --color-text-disabled: var(--color-text-disabled);
+
+  --color-border: var(--color-border-default);
+  --color-border-default: var(--color-border-default);
+  --color-border-subtle: var(--color-border-subtle);
+  --color-border-strong: var(--color-border-strong);
+  --color-border-inverse: var(--color-border-inverse);
+
+  --color-interactive: var(--color-interactive);
+  --color-interactive-hover: var(--color-interactive-hover);
+  --color-interactive-active: var(--color-interactive-active);
+  --color-interactive-muted: var(--color-interactive-muted);
+
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-active: var(--color-primary-active);
+  --color-primary-dark: var(--color-primary-dark);
+  --color-primary-subtle: var(--color-primary-subtle);
+  --color-primary-muted: var(--color-primary-muted);
+  --color-primary-text: var(--color-primary-text);
+  --color-primary-50: var(--color-primary-50);
+  --color-primary-100: var(--color-primary-100);
+  --color-primary-300: var(--color-primary-300);
+  --color-primary-400: var(--color-primary-400);
+  --color-primary-600: var(--color-primary-600);
+  --color-primary-800: var(--color-blue-800);
+  --color-brand-primary: var(--color-primary);
+  --color-brand-primary-hover: var(--color-primary-hover);
+
+  --color-secondary: var(--color-secondary);
+  --color-secondary-hover: var(--color-secondary-hover);
+  --color-secondary-active: var(--color-secondary-active);
+  --color-secondary-subtle: var(--color-secondary-subtle);
+  --color-secondary-muted: var(--color-secondary-muted);
+  --color-secondary-text: var(--color-secondary-text);
+
+  --color-success: var(--color-success);
+  --color-success-hover: var(--color-success-hover);
+  --color-success-active: var(--color-success-active);
+  --color-success-dark: var(--color-success-dark);
+  --color-success-subtle: var(--color-success-subtle);
+  --color-success-muted: var(--color-success-muted);
+  --color-success-text: var(--color-success-text);
+
+  --color-warning: var(--color-warning);
+  --color-warning-hover: var(--color-warning-hover);
+  --color-warning-active: var(--color-warning-active);
+  --color-warning-dark: var(--color-warning-dark);
+  --color-warning-subtle: var(--color-warning-subtle);
+  --color-warning-muted: var(--color-warning-muted);
+  --color-warning-text: var(--color-warning-text);
+
+  --color-error: var(--color-error);
+  --color-error-hover: var(--color-error-hover);
+  --color-error-active: var(--color-error-active);
+  --color-error-dark: var(--color-error-dark);
+  --color-error-subtle: var(--color-error-subtle);
+  --color-error-muted: var(--color-error-muted);
+  --color-error-text: var(--color-error-text);
+
+  --color-info: var(--color-info);
+  --color-info-hover: var(--color-info-hover);
+  --color-info-active: var(--color-info-active);
+  --color-info-dark: var(--color-info-dark);
+  --color-info-subtle: var(--color-info-subtle);
+  --color-info-muted: var(--color-info-muted);
+  --color-info-text: var(--color-info-text);
+
+  --color-focus-ring: var(--color-focus-ring);
+  --color-focus-ring-offset: var(--color-focus-ring-offset);
+  --color-offset-surface: var(--color-background);
+  --color-link: var(--color-link);
+  --color-link-hover: var(--color-link-hover);
+  --color-link-visited: var(--color-link-visited);
+  --color-gray-750: var(--color-gray-750);
+}

@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * FooterSection Component - WenderMedia Astro Components
  *
@@ -28,8 +29,8 @@
  *   tagline="Building better tools for modern teams."
  *   copyright="2025 Acme Corp. All rights reserved."
  *   socials={[
- *     { platform: 'Twitter', href: 'https://twitter.com/acmecorp', icon: '<svg>...</svg>' },
- *     { platform: 'LinkedIn', href: 'https://linkedin.com/company/acmecorp', icon: '<svg>...</svg>' },
+ *     { platform: 'Twitter', href: 'https://twitter.com/acmecorp', icon: '<svg aria-hidden="true">...</svg>' },
+ *     { platform: 'LinkedIn', href: 'https://linkedin.com/company/acmecorp', icon: '<svg aria-hidden="true">...</svg>' },
  *   ]}
  *   bottomLinks={[
  *     { label: 'Impressum', href: '/impressum' },
@@ -122,6 +123,7 @@ const copyrightText = copyright || `© ${currentYear} ${companyName || 'Company'
           <button type="submit" class="newsletter-button">
             Abonnieren
           </button>
+          <div class="sr-only" role="status" aria-live="polite" data-newsletter-status></div>
         </form>
       </div>
     </div>

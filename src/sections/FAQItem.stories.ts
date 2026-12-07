@@ -44,7 +44,7 @@ const renderFAQItem = (args: Record<string, unknown>) => html`
       <summary style="padding: ${args.variant === 'minimal' ? '1rem 0' : '1.25rem'}; font-weight: 500; color: #1e293b; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;">
         ${args.question}
         <span style="width: 1.5rem; height: 1.5rem; flex-shrink: 0; display: flex; align-items: center; justify-content: center; ${(args.variant === 'card' || args.variant === 'bordered') ? 'background: #f1f5f9; border-radius: 50%;' : ''}">
-          <svg width="14" height="14" fill="none" stroke="#94a3b8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          <svg width="14" height="14" fill="none" stroke="#94a3b8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
         </span>
       </summary>
       <div style="padding: 0 ${args.variant === 'minimal' ? '0' : '1.25rem'} 1.25rem; color: #64748b; line-height: 1.6; font-size: 0.875rem;">

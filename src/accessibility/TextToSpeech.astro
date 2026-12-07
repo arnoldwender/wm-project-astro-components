@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * Premium Text-to-Speech Component - WenderMedia Astro Components
  *
@@ -111,10 +112,10 @@ const mergedLabels = { ...defaultLabels, ...labels };
             aria-label={mergedLabels.play}
             data-tts-play
           >
-            <svg class="w-5 h-5" data-icon-play fill="currentColor" viewBox="0 0 24 24">
+            <svg class="w-5 h-5" data-icon-play fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M8 5v14l11-7z" />
             </svg>
-            <svg class="w-5 h-5 hidden" data-icon-pause fill="currentColor" viewBox="0 0 24 24">
+            <svg class="w-5 h-5 hidden" data-icon-pause fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
             </svg>
           </button>
@@ -125,7 +126,7 @@ const mergedLabels = { ...defaultLabels, ...labels };
             aria-label={mergedLabels.stop}
             data-tts-stop
           >
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M6 6h12v12H6z" />
             </svg>
           </button>
@@ -163,7 +164,7 @@ const mergedLabels = { ...defaultLabels, ...labels };
               class="w-20 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer dark:bg-gray-700"
               data-tts-rate
             />
-            <span class="text-xs text-gray-500 w-8" data-tts-rate-value>{defaultRate}x</span>
+            <output class="text-xs text-gray-500 w-8" data-tts-rate-value>{defaultRate}x</output>
           </div>
         )}
 
@@ -217,10 +218,10 @@ const mergedLabels = { ...defaultLabels, ...labels };
         aria-label={mergedLabels.play}
         data-tts-play
       >
-        <svg class="w-4 h-4" data-icon-play fill="currentColor" viewBox="0 0 24 24">
+        <svg class="w-4 h-4" data-icon-play fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M8 5v14l11-7z" />
         </svg>
-        <svg class="w-4 h-4 hidden" data-icon-pause fill="currentColor" viewBox="0 0 24 24">
+        <svg class="w-4 h-4 hidden" data-icon-pause fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
         </svg>
       </button>
@@ -231,7 +232,7 @@ const mergedLabels = { ...defaultLabels, ...labels };
         aria-label={mergedLabels.stop}
         data-tts-stop
       >
-        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M6 6h12v12H6z" />
         </svg>
       </button>
@@ -271,10 +272,10 @@ const mergedLabels = { ...defaultLabels, ...labels };
           aria-label={mergedLabels.play}
           data-tts-play
         >
-          <svg class="w-6 h-6" data-icon-play fill="currentColor" viewBox="0 0 24 24">
+          <svg class="w-6 h-6" data-icon-play fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M8 5v14l11-7z" />
           </svg>
-          <svg class="w-6 h-6 hidden" data-icon-pause fill="currentColor" viewBox="0 0 24 24">
+          <svg class="w-6 h-6 hidden" data-icon-pause fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
           </svg>
         </button>
@@ -285,7 +286,7 @@ const mergedLabels = { ...defaultLabels, ...labels };
           aria-label={mergedLabels.stop}
           data-tts-stop
         >
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M6 6h12v12H6z" />
           </svg>
         </button>

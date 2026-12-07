@@ -43,13 +43,13 @@ const renderFontResizer = (args: Record<string, unknown>) => html`
       <span style="font-size: 0.875rem; font-weight: 500; color: #374151; margin-right: 0.5rem;">${args.label || 'Font Size:'}</span>
 
       <button style="padding: 0.25rem; border-radius: 0.375rem; border: none; background: transparent; color: #4b5563; cursor: pointer;" aria-label="Decrease font size" title="Decrease font size">
-        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"/></svg>
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"/></svg>
       </button>
 
       <span style="font-size: 0.875rem; font-weight: 500; color: #111827; min-width: 3rem; text-align: center;">${args.defaultSize || 100}%</span>
 
       <button style="padding: 0.25rem; border-radius: 0.375rem; border: none; background: transparent; color: #4b5563; cursor: pointer;" aria-label="Increase font size" title="Increase font size">
-        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
       </button>
 
       <button style="padding: 0.25rem 0.5rem; border-radius: 0.375rem; border: 1px solid #d1d5db; background: transparent; color: #4b5563; cursor: pointer; font-size: 0.75rem; margin-left: 0.25rem;">Reset</button>

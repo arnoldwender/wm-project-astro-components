@@ -9,7 +9,7 @@ import { html } from 'lit';
 const posterPlaceholder = (label: string): string =>
   'data:image/svg+xml,' +
   encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">` +
+    `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" aria-hidden="true">` +
       `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">` +
       `<stop offset="0" stop-color="#0369a1"/><stop offset="1" stop-color="#0f172a"/></linearGradient></defs>` +
       `<rect width="800" height="450" fill="url(#g)"/>` +
@@ -106,14 +106,14 @@ const renderVideoPlayer = (args: Record<string, unknown>) => {
           ` : ''}
           <div class="video-player__consent-overlay">
             <div class="video-player__consent-content">
-              <svg class="video-player__consent-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <svg class="video-player__consent-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
                 <line x1="12" y1="8" x2="12" y2="12"/>
                 <line x1="12" y1="16" x2="12.01" y2="16"/>
               </svg>
               <p class="video-player__consent-message">${args.consentMessage}</p>
               <button type="button" class="video-player__consent-btn">
-                <svg viewBox="0 0 24 24" fill="currentColor">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <polygon points="5 3 19 12 5 21 5 3"/>
                 </svg>
                 ${args.consentButtonText}

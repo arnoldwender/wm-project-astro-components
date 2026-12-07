@@ -56,7 +56,7 @@ const renderPagination = (args: Record<string, unknown>) => {
         <!-- Prev -->
         <a href="#" style="display: flex; align-items: center; gap: 0.25rem; padding: 0.5rem 0.75rem; border: 1px solid #e2e8f0; border-radius: 0.375rem; text-decoration: none; font-size: 0.875rem;
                           ${current === 1 ? 'opacity: 0.5; pointer-events: none; color: #9ca3af;' : 'color: #374151;'}">
-          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
           <span>Zur\u00FCck</span>
         </a>
 
@@ -72,7 +72,7 @@ const renderPagination = (args: Record<string, unknown>) => {
         <a href="#" style="display: flex; align-items: center; gap: 0.25rem; padding: 0.5rem 0.75rem; border: 1px solid #e2e8f0; border-radius: 0.375rem; text-decoration: none; font-size: 0.875rem;
                           ${current === total ? 'opacity: 0.5; pointer-events: none; color: #9ca3af;' : 'color: #374151;'}">
           <span>Weiter</span>
-          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
         </a>
       </nav>
     </div>

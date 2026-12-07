@@ -98,12 +98,12 @@ const renderAccordion = (args: Record<string, unknown>) => {
         <h3>
           <button type="button" class="accordion-trigger icon-${iconPos} ${sizeClass}" aria-expanded="true">
             ${iconPos === 'left' ? html`
-              <svg class="accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg class="accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
               </svg>` : ''}
             <span style="flex:1; text-align:left;">What services do you offer?</span>
             ${iconPos === 'right' ? html`
-              <svg class="accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg class="accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
               </svg>` : ''}
           </button>
@@ -119,12 +119,12 @@ const renderAccordion = (args: Record<string, unknown>) => {
         <h3>
           <button type="button" class="accordion-trigger icon-${iconPos} ${sizeClass}" aria-expanded="false">
             ${iconPos === 'left' ? html`
-              <svg class="accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg class="accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
               </svg>` : ''}
             <span style="flex:1; text-align:left;">How long does a project take?</span>
             ${iconPos === 'right' ? html`
-              <svg class="accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg class="accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
               </svg>` : ''}
           </button>
@@ -134,12 +134,12 @@ const renderAccordion = (args: Record<string, unknown>) => {
         <h3>
           <button type="button" class="accordion-trigger icon-${iconPos} ${sizeClass}" aria-expanded="false">
             ${iconPos === 'left' ? html`
-              <svg class="accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg class="accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
               </svg>` : ''}
             <span style="flex:1; text-align:left;">Do you offer ongoing support?</span>
             ${iconPos === 'right' ? html`
-              <svg class="accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg class="accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
               </svg>` : ''}
           </button>

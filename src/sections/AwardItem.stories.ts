@@ -55,7 +55,7 @@ const renderAwardItem = (args: Record<string, unknown>) => html`
     ` : args.variant === 'featured' ? html`
       <div style="background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 1px solid #fde68a; border-radius: 1rem; padding: 2rem; text-align: center;">
         <div style="width: 5rem; height: 5rem; margin: 0 auto 1rem; background: rgba(245,158,11,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-          <svg width="40" height="40" fill="#d97706" viewBox="0 0 24 24"><path d="M5 4h14v2h-1v4c0 1.9-1.16 3.5-2.8 4.2l.3.8H14v4h2v2H8v-2h2v-4h-.5l.3-.8C8.16 13.5 7 11.9 7 10V6H6V4H5zm4 2v4c0 1.1.9 2 2 2s2-.9 2-2V6H9z"/></svg>
+          <svg width="40" height="40" fill="#d97706" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v2h-1v4c0 1.9-1.16 3.5-2.8 4.2l.3.8H14v4h2v2H8v-2h2v-4h-.5l.3-.8C8.16 13.5 7 11.9 7 10V6H6V4H5zm4 2v4c0 1.1.9 2 2 2s2-.9 2-2V6H9z"/></svg>
         </div>
         <span style="display: inline-block; padding: 0.125rem 0.5rem; font-size: 0.75rem; font-weight: 600; background: #f59e0b; color: #fff; border-radius: 9999px; margin-bottom: 0.5rem;">${args.year}</span>
         <h3 style="font-size: 1.25rem; font-weight: 600; color: #1e293b; margin: 0 0 0.5rem;">${args.title}</h3>

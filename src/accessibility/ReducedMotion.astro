@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * Reduced Motion Preference Component - WenderMedia Astro Components
  *
@@ -68,11 +69,11 @@ const {
     data-label-enable={labels.enable}
     data-label-disable={labels.disable}
   >
-    <svg class="w-5 h-5" data-motion-icon-on fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <svg class="w-5 h-5" data-motion-icon-on fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
     </svg>
-    <svg class="w-5 h-5 hidden" data-motion-icon-off fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <svg class="w-5 h-5 hidden" data-motion-icon-off fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z" />
     </svg>
     <span data-motion-label>{labels.disable}</span>
@@ -167,7 +168,7 @@ function initReducedMotion() {
     if (stored !== null) {
       storedPreference = stored === 'true';
     }
-  } catch (e) {
+  } catch {
     // localStorage not available
   }
 
@@ -207,7 +208,7 @@ function initReducedMotion() {
   function savePreference() {
     try {
       localStorage.setItem(storageKey, isReduced.toString());
-    } catch (e) {
+    } catch {
       // localStorage not available
     }
   }
@@ -228,7 +229,9 @@ function initReducedMotion() {
     reset: () => {
       try {
         localStorage.removeItem(storageKey);
-      } catch (e) {}
+      } catch {
+        // localStorage not available
+      }
       isReduced = systemPrefersReduced;
       document.documentElement.classList.remove('reduced-motion', 'force-motion');
       applyPreference();

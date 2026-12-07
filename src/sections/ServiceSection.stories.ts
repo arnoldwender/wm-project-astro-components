@@ -33,7 +33,7 @@ export const Grid: Story = {
             <h3 style="font-size:1.25rem;font-weight:700;margin:0 0 0.5rem;">${s.title}</h3>
             <p style="font-size:0.875rem;color:#64748b;margin:0 0 1.5rem;">${s.desc}</p>
             <ul style="list-style:none;padding:0;margin:0;text-align:left;">
-              ${s.features.map(f => html`<li style="display:flex;align-items:center;gap:0.5rem;padding:0.25rem 0;font-size:0.875rem;color:#64748b;"><svg width="16" height="16" fill="none" stroke="#22c55e" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>${f}</li>`)}
+              ${s.features.map(f => html`<li style="display:flex;align-items:center;gap:0.5rem;padding:0.25rem 0;font-size:0.875rem;color:#64748b;"><svg width="16" height="16" fill="none" stroke="#22c55e" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>${f}</li>`)}
             </ul>
           </div>
         `)}

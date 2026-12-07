@@ -98,7 +98,7 @@ export const FeatureGrid: Story = {
           ${['Fast Builds', 'Auto Deploy', 'Edge CDN', 'Analytics'].map(feat => html`
             <div style="text-align: center;">
               <div style="width: 3rem; height: 3rem; background: #eff6ff; border-radius: 0.75rem; margin: 0 auto 0.75rem; display: flex; align-items: center; justify-content: center;">
-                <svg width="24" height="24" fill="none" stroke="#3b82f6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                <svg width="24" height="24" fill="none" stroke="#3b82f6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
               </div>
               <span style="font-size: 0.875rem; font-weight: 600; color: #1e293b;">${feat}</span>
             </div>
@@ -124,7 +124,7 @@ export const SplitVisual: Story = {
           <ul style="list-style: none; padding: 0; margin: 0 0 2rem; display: flex; flex-direction: column; gap: 0.75rem;">
             ${['99.99% uptime guarantee', 'Global edge network', 'Built-in CI/CD pipeline', 'Real-time analytics'].map(b => html`
               <li style="display: flex; align-items: center; gap: 0.75rem; font-size: 0.9375rem; color: #475569;">
-                <svg width="20" height="20" fill="none" stroke="#22c55e" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                <svg width="20" height="20" fill="none" stroke="#22c55e" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                 ${b}
               </li>
             `)}

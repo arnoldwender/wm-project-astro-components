@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * DSGVO-Compliant OpenStreetMap Component - WenderMedia Astro Components
  *
@@ -155,7 +156,7 @@ const osmUrl = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=${zoo
   <div class="map-placeholder" id={`${mapId}-placeholder`}>
     <div class="placeholder-bg">
       <!-- SVG Map Pattern Background -->
-      <svg class="pattern-bg" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <svg class="pattern-bg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <pattern id={`grid-${mapId}`} width="10" height="10" patternUnits="userSpaceOnUse">
             <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#d1d5db" stroke-width="0.5"/>
@@ -165,7 +166,7 @@ const osmUrl = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=${zoo
       </svg>
     </div>
     <div class="placeholder-content">
-      <svg class="map-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <svg class="map-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
         <circle cx="12" cy="10" r="3" />
       </svg>
@@ -200,7 +201,7 @@ const osmUrl = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=${zoo
     rel="noopener noreferrer"
     class="osm-link"
   >
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
       <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
       <polyline points="15 3 21 3 21 9" />
       <line x1="10" y1="14" x2="21" y2="3" />
@@ -476,7 +477,20 @@ const osmUrl = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=${zoo
           placeholder.style.display = 'none';
           mapWrapper.style.display = 'block';
 
-          const L = (window as any).L;
+          interface LeafletLib {
+            map: (el: HTMLElement) => {
+              setView: (coords: [number, number], z: number) => {
+                invalidateSize: () => void;
+              };
+            };
+            tileLayer: (url: string, opts: { attribution: string; maxZoom: number }) => {
+              addTo: (m: unknown) => void;
+            };
+            marker: (coords: [number, number], opts: { title: string }) => {
+              addTo: (m: unknown) => { bindPopup: (txt: string) => { openPopup: () => void } };
+            };
+          }
+          const L = (window as unknown as { L: LeafletLib }).L;
           const map = L.map(mapWrapper).setView([lat, lng], zoom);
 
           L.tileLayer(tileUrl, {

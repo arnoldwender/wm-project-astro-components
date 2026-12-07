@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * Tooltip Component - WenderMedia Astro Components
  *
@@ -315,7 +316,7 @@ const id = `tooltip-${Math.random().toString(36).slice(2, 9)}`;
     trigger.addEventListener('focusout', hide);
 
     // Touch devices
-    trigger.addEventListener('touchstart', (e) => {
+    trigger.addEventListener('touchstart', (_e) => {
       if (isVisible) {
         hide();
       } else {

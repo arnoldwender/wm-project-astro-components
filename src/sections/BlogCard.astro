@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * BlogCard Component - WenderMedia Astro Components
  *
@@ -202,7 +203,7 @@ const formattedDate = date ? new Date(date).toLocaleDateString('de-DE', {
         )}
         {readingTime && (
           <span class="text-sm flex items-center gap-1">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             {readingTime}
@@ -218,7 +219,7 @@ const formattedDate = date ? new Date(date).toLocaleDateString('de-DE', {
         class="inline-flex items-center gap-1 text-sm font-medium text-primary mt-3 hover:gap-2 transition-all"
       >
         Weiterlesen
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
         </svg>
       </a>

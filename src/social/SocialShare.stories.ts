@@ -63,7 +63,7 @@ const renderSocialShare = (args: Record<string, unknown>) => html`
     <div class="ss-buttons">
       ${shareTargets.map(t => html`
         <button class="ss-btn" style="--c: ${t.color};" title="${t.name}">
-          <svg class="ss-icon" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          <svg class="ss-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/></svg>
           ${args.variant === 'buttons' ? html`<span>${t.name}</span>` : ''}
         </button>
       `)}

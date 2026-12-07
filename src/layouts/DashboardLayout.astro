@@ -1,4 +1,5 @@
 ---
+import '../design-system/styles.css';
 /**
  * DashboardLayout Component - WenderMedia Astro Components
  *
@@ -118,15 +119,13 @@ const headerHeightClasses = {
       data-collapse-sidebar
       aria-label="Toggle sidebar"
     >
-      <svg
-        class:list={[
+      <svg class:list={[
           'w-4 h-4 transition-transform',
           sidebarCollapsed && 'rotate-180',
         ]}
         fill="none"
         stroke="currentColor"
-        viewBox="0 0 24 24"
-      >
+        viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={sidebarPosition === 'left' ? 'M15 19l-7-7 7-7' : 'M9 5l7 7-7 7'} />
       </svg>
     </button>
@@ -161,7 +160,7 @@ const headerHeightClasses = {
             data-mobile-menu-toggle
             aria-label="Open menu"
           >
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </button>
