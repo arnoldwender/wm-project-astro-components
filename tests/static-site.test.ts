@@ -34,7 +34,7 @@ describe('the legal page', () => {
     'Inh. Arnold Wender',
     'Franckestraße 3a',
     '06110 Halle (Saale)',
-    'Telefon: 0345 6867-6857',
+    'Telefon: 0151 4193-2856',
     'info@wendermedia.com',
     'DE253389445',
     '§ 18 Abs. 2 MStV',
